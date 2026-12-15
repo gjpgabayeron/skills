@@ -1,0 +1,19 @@
+# Godot .gitattributes — .uid sidecar variant (Godot 4.4+)
+# Community recipe (not an official Godot feature): keep the first-seen
+# .uid file for a resource and discard the conflicting duplicate, so UIDs
+# stay stable across machines. Requires, PER CLONE (Git config is local):
+#   git config merge.ours.driver true
+# Document that step in onboarding (README / AGENTS.md), or teammates will
+# merge .uid files by hand.
+
+* text=auto eol=lf
+
+*.gd text eol=lf
+*.cs text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+
+# .uid sidecars: ours-wins merge, always committed with their source
+*.uid text eol=lf merge=ours

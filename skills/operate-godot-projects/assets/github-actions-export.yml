@@ -1,0 +1,62 @@
+# Example GitHub Actions workflow for a Godot 4.x project.
+# HOW TO USE: copy to .github/workflows/export.yml, then replace EVERY
+# placeholder (version, preset name, output paths). Pin the Godot version
+# exactly — export templates must match version AND flavour (mono/.NET).
+# See references/export-ci-security.md before enabling encryption options.
+name: export
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+env:
+  # TODO: exact editor version, e.g. "4.8.0" (setup-godot wants full x.y.z).
+  GODOT_VERSION: "4.8.0"
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true # TODO: remove if the project does not use Git LFS
+
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          # use-dotnet defaults to true in setup-godot v2 (needed for C#).
+          # include-templates is enabled by default; keep explicit:
+          install-templates: true
+
+      # Fresh-clone import first (class cache / .import generation).
+      - name: Import project
+        run: godot --headless --path . --import
+
+      - name: Parse check
+        run: godot --headless --path . --check-only
+
+      # TODO: enable once gdtoolkit is pinned in the repo toolchain:
+      # - run: pip install 'gdtoolkit==4.*'
+      # - run: gdformat --check .
+      # - run: gdlint .
+
+      # TODO: insert the project's headless test command here and assert the
+      # test COUNT (GUT exits 0 when zero tests ran). See references/testing.md.
+
+      - name: Boot smoke
+        run: godot --headless --path . --quit-after 120
+
+      # TODO: one step per preset in export_presets.cfg. Preset names must
+      # match exactly. Credentials come from CI secrets — never commit
+      # export_credentials.cfg. For encrypted PCK builds, custom templates
+      # plus the SCRIPT_AES256_ENCRYPTION_KEY secret are required.
+      - name: Export Linux
+        run: |
+          mkdir -p build/linux
+          godot --headless --path . --export-release "Linux" build/linux/game.x86_64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-linux
+          path: build/linux/

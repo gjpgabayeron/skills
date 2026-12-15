@@ -8,6 +8,11 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
 
 ### Added
 
+- First skill: `operate-godot-projects` — audit-first repo operations for
+  existing Godot 4.x projects (version/layout/language detection, VCS/LFS/
+  `.tscn`-merge setup, headless quality gates, export/CI and PCK-encryption
+  security, `CODEOWNERS`, project `AGENTS.md`, tool governance), shipped as
+  a slim core with on-demand references and adapt-after-detection templates.
 - Initial repository scaffold: `README.md`, `LICENSE` (MIT), authoring
   standards (`AUTHORING.md`), contribution and security policies, and this
   changelog. No skills published yet.

@@ -1,0 +1,11 @@
+{
+  "groups": [
+    {
+      "name": "game-development",
+      "description": "Game-development skills: engine project operations, tooling, and workflow governance.",
+      "skills": [
+        "operate-godot-projects"
+      ]
+    }
+  ]
+}

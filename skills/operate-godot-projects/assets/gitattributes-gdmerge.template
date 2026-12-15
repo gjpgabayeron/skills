@@ -1,0 +1,17 @@
+# Godot .gitattributes — gdmerge variant
+# For teams that adopt hyprtuna/gdmerge (v0.3.x, Dec 2026 — NEW, single
+# author, pre-1.0, unproven at scale: adopt only as an explicit team choice).
+# Setup: `cargo install gdmerge` (Rust 1.85+) or a prebuilt binary, then
+# `gdmerge git-install` registers the driver. The driver is a PER-TEAMMATE
+# local install; if the binary is missing, Git falls back to text merge.
+# If you keep this file, document the gdmerge install step in onboarding.
+
+* text=auto eol=lf
+
+*.gd text eol=lf
+*.cs text eol=lf
+*.tscn text eol=lf merge=gdmerge
+*.tres text eol=lf merge=gdmerge
+*.godot text eol=lf
+*.import text eol=lf
+*.uid text eol=lf

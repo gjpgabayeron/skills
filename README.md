@@ -11,13 +11,29 @@ working with AI coding agents such as OpenCode and Claude Code.
 
 ## Catalogue
 
-No skills published yet.
+### operate-godot-projects
 
-When a skill is published, it will be listed here with what it does, when to use
-it, example prompts, and its install command:
+Audit and set up operations for existing Godot 4.x projects: detect engine
+version, layout, language and addons, then configure version control
+(Git LFS, `.tscn` merge, `.uid`), quality gates (headless import/check,
+gdformat/gdlint, headless tests), export/CI and PCK-encryption security,
+`CODEOWNERS`, project `AGENTS.md`, and MCP/headless tool governance.
+
+Use it in a repo containing `project.godot`, `.tscn`/`.gd` files or a Godot
+`.csproj` when asked to audit a project or fix its repo/VCS/export/CI/gate
+configuration — not for designing game systems or code patterns from scratch.
+
+Example prompts:
+
+- "Audit this Godot repo before we restructure — what shouldn't we commit,
+  and are our gates actually running?"
+- "Set up `.gitignore`, `.gitattributes` and LFS for our new Godot 4.4
+  project."
+- "Our export works on my machine but the GitHub Action can't find the
+  templates. Fix the workflow."
 
 ```bash
-npx skills add gjpgabayeron/skills@<skill-name>
+npx skills add gjpgabayeron/skills@operate-godot-projects
 ```
 
 ## Authoring and publishing standards

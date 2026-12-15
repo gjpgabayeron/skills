@@ -1,0 +1,21 @@
+# Godot .gitattributes — plain variant (no merge driver)
+# The editor generates only the first line; the explicit LF lines below are
+# common extensions that prevent CRLF churn in text scenes/scripts.
+# Use this variant when the team uses plain-text merging + editor workflow.
+
+* text=auto eol=lf
+
+*.gd text eol=lf
+*.cs text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.uid text eol=lf
+
+# Binary assets handled by Git LFS where configured (see version-control ref):
+# *.png binary
+# *.wav binary
+
+# Pick ONE line-ending mechanism per repo: these attributes OR
+# `git config core.autocrlf input` — not both.

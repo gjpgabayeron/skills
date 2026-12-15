@@ -1,0 +1,34 @@
+# Godot .gitignore template — adapt after detection (see references/version-control.md)
+# The editor itself generates only the .godot/ (+ android/) lines; the rest is
+# docs-recommended practice for Godot repos. Verify generated-file locations
+# against your project before committing to these patterns.
+
+# Godot cache/import products and export credentials — NEVER commit
+.godot/
+
+# Exported builds
+/build/
+exports/
+*.apk
+*.ipa
+*.exe
+*.pck
+
+# Secrets / keys — NEVER commit (treat godot.gdkey as a private key)
+godot.gdkey
+*.keystore
+*.jks
+.env*
+
+# Generated translation imports (source .csv/.po files ARE committed)
+*.translation
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Note: do NOT ignore *.import or *.uid sidecars (Godot 4.4+) — they are
+# committed alongside their sources.
