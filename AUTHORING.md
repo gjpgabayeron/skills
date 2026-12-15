@@ -25,7 +25,7 @@ Work on exactly **one skill** per session. Before drafting:
 
 ## 2. Repository layout
 
-```
+```text
 skills/
 └── <skill-name>/            # directory name MUST equal frontmatter `name`
     ├── SKILL.md             # required
@@ -130,9 +130,16 @@ published, regardless of schedule pressure.
 4. **Trigger tests on two agents** — OpenCode (primary) and Claude Code
    (secondary). For each agent record: a positive trigger prompt (skill loads
    and the task completes), and a near-miss prompt (skill correctly does
-   *not* load). Note agent name/version and date in your session report.
+   _not_ load). Note agent name/version and date in your session report.
 5. **Collision check** — confirm the name is not one already widely installed
    from other publishers in a way that would shadow/confuse users.
+6. **Format and lint** — `npm run format` (Prettier) applied and
+   `npm run lint` (markdownlint-cli2) passing over the whole repo; CI
+   (`.github/workflows/ci.yml`) re-runs both as check-only gates on every
+   push and PR. Hand-written prose stays wrapped at ~80 columns
+   (`proseWrap: preserve`); see `.markdownlint-cli2.yaml` for the rule set
+   and scope (standalone documents only — `skills/*/assets/` fragments are
+   excluded).
 
 ## 8. Git handoff and commit titles
 
@@ -189,6 +196,25 @@ the same lint (run `npm install` once per clone to activate Husky).
 5. Report back to the maintainer: staged files and suggested title, then —
    once the maintainer has committed/pushed/tagged — the commit, tag, test
    evidence (both agents), and skills.sh status.
+
+What is and is not automatic (no step below publishes on commit):
+
+- **Commit** publishes nothing. It is a local object until the maintainer
+  pushes (§8: agents never commit or push).
+- **Push to `main`** makes the skill immediately installable from GitHub —
+  skills are plain files in this repo, so there is no build or release step
+  (`npx skills add gjpgabayeron/skills@<skill-name>` clones the repo). End
+  users' already-installed copies do _not_ auto-update; they pull new
+  versions only when they run `npx skills update`.
+- **Tag** is a manual maintainer action (step 3) that pins a stable snapshot
+  users can install (`.../skills@<tag> --skill <name>`). Nothing tags itself.
+- **skills.sh listing** is not triggered by a push or a tag. Indexing (and
+  the automated security audits) begins only after first installs with
+  telemetry on (step 4) and lags by days. No CI job performs an install or
+  sends telemetry.
+- **CI** (`.github/workflows/ci.yml`) validates only: format check,
+  Markdown lint, and commitlint over the pushed/PR range. CI failing means
+  the change is not merged; CI passing does not publish anything.
 
 ## 10. Maintenance
 

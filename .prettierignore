@@ -1,0 +1,12 @@
+# Dependencies and generated lockfile are not hand-formatted.
+node_modules/
+package-lock.json
+
+# Private session handoff context — gitignored, never commit.
+.handoff-context.local.md
+
+# ADR/spec/plan/RFC templates: the HTML comment must stay directly above the
+# frontmatter `---` so deleting the comment leaves valid frontmatter at the
+# top of the copied file. Prettier inserts a blank line there, which breaks
+# that, so these templates keep their hand-authored layout.
+skills/standardize-markdown-docs/assets/

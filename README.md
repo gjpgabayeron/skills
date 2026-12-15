@@ -4,10 +4,10 @@ Public collection of portable [Agent Skills](https://agentskills.io/specificatio
 (`SKILL.md`) by [@gjpgabayeron](https://github.com/gjpgabayeron), for developers
 working with AI coding agents such as OpenCode and Claude Code.
 
-> **Status: launching incrementally.** The repository itself is being set up first;
-> no skills are published yet. Each skill is authored, tested, and published one at
-> a time. Installation commands for each skill will appear in the catalogue below
-> when it ships.
+> **Status: launching incrementally.** The repository itself is being set up
+> first; no skills are published yet. Each skill is authored, tested, and
+> published one at a time. Installation commands for each skill will appear in
+> the catalogue below when it ships.
 
 ## Catalogue
 
@@ -134,6 +134,10 @@ and publishing procedure. Contributors should read it together with
 [CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repository must
 also follow [AGENTS.md](AGENTS.md) — in particular, agents stage changes for
 maintainer review and never commit or push.
+
+Repository tooling: Markdown is formatted with Prettier and linted with
+markdownlint (`npm run format`, `npm run lint`); CI re-runs both checks plus
+commitlint on every push and PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 

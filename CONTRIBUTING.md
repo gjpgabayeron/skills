@@ -21,6 +21,10 @@ In short:
 - Include gate evidence in the PR: `skills-ref validate` output, discovery
   check, and trigger tests (positive + near-miss) on OpenCode and Claude Code.
 - Update the root `README.md` catalogue and `CHANGELOG.md` in the same PR.
+- Format and lint before opening the PR: run `npm install` once per clone
+  (activates Husky, including the `lint-staged` pre-commit hook), then
+  `npm run format` (Prettier) and `npm run lint` (markdownlint-cli2). VS
+  Code users get format-on-save/paste automatically from `.vscode/`.
 - Commit titles must pass commitlint: run `npm install` once per clone to
   activate the Husky hook, and use a scoped one-line title such as
   `feat(<skill-name>): <lowercase imperative subject>` — no body, no footer

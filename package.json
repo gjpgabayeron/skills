@@ -2,13 +2,26 @@
   "name": "gjpgabayeron-skills",
   "version": "0.0.0",
   "private": true,
-  "description": "Development tooling (commit linting) for the skills collection repository. Not published to npm.",
+  "description": "Development tooling (commit linting, Markdown lint/format) for the skills collection repository. Not published to npm.",
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "markdownlint-cli2"
+  },
+  "lint-staged": {
+    "*.md": [
+      "markdownlint-cli2 --fix",
+      "prettier --write"
+    ],
+    "*.{cjs,json,yml,yaml}": "prettier --write"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "lint-staged": "17.7.0",
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.3"
   }
 }

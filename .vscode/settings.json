@@ -1,0 +1,39 @@
+{
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "markdownlint.config": {
+    "default": true,
+    "MD003": { "style": "atx" },
+    "MD013": {
+      "line_length": 80,
+      "heading_line_length": 80,
+      "code_block_line_length": 80,
+      "headings": true,
+      "code_blocks": false,
+      "tables": false
+    },
+    "MD060": { "style": "aligned" }
+  },
+  "markdownlint.ignoredFiles": [
+    "skills/*/assets/**",
+    ".handoff-context.local.md"
+  ]
+}

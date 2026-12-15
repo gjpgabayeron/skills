@@ -1,0 +1,31 @@
+# Markdown lint configuration (markdownlint-cli2).
+#
+# Scope: standalone documents only. Fragments under skills/*/assets/ are
+# copy/adapt templates (HTML-comment preambles, <placeholder> text), not
+# documents, so document rules (e.g. MD041 first-line heading) must not be
+# applied to them. The private, gitignored handoff file is never linted.
+globs:
+  - '**/*.md'
+ignores:
+  - 'node_modules/**'
+  - '.handoff-context.local.md'
+  - 'skills/*/assets/**'
+config:
+  default: true
+  # ATX headings (`#`) everywhere, including templates that carry frontmatter.
+  MD003:
+    style: atx
+  # Hand-wrapped ~80-column prose is this repo's convention. Tables and code
+  # blocks are exempt: table rows cannot be wrapped, and code samples carry
+  # their own lengths. (markdownlint already skips YAML frontmatter, so the
+  # single-line `description:` in each SKILL.md is not flagged.)
+  MD013:
+    line_length: 80
+    heading_line_length: 80
+    code_block_line_length: 80
+    headings: true
+    code_blocks: false
+    tables: false
+  # Tables are formatted by Prettier (aligned style); keep lint in sync.
+  MD060:
+    style: aligned

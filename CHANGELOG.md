@@ -8,6 +8,20 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
 
 ### Added
 
+- Repository maintenance tooling: Prettier formatting (`npm run format` /
+  `format:check`, exact-pinned, `proseWrap: preserve`), markdownlint-cli2
+  (`npm run lint`, config in `.markdownlint-cli2.yaml`; standalone documents
+  only, `skills/*/assets/` template fragments excluded), Husky +
+  lint-staged pre-commit hook formatting/linting staged files, root
+  `.editorconfig`, `.nvmrc`, VS Code format-on-save/paste settings
+  (`.vscode/`), and GitHub Actions CI (`.github/workflows/ci.yml`) running
+  format check, Markdown lint, and commitlint on push/PR. Existing Markdown
+  was formatted once (tables aligned, emphasis normalised); the
+  `standardize-markdown-docs` templates keep their hand-authored frontmatter
+  layout via `.prettierignore`. CI validates only — pushing to `main` makes
+  skills installable from GitHub, while tags stay manual and skills.sh
+  indexing still begins with first telemetry-on installs (see
+  `AUTHORING.md` §9).
 - Fourth skill: `standardize-markdown-docs` — format-only standard for
   AI-generated Markdown planning documents (ADRs, specs, implementation
   plans, RFC/design docs): uniform frontmatter/status/naming/headings,
