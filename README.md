@@ -25,7 +25,9 @@ npx skills add gjpgabayeron/skills@<skill-name>
 Skills in this collection follow the standards in
 [AUTHORING.md](AUTHORING.md) — naming, frontmatter, structure, security, testing,
 and publishing procedure. Contributors should read it together with
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repository must
+also follow [AGENTS.md](AGENTS.md) — in particular, agents stage changes for
+maintainer review and never commit or push.
 
 ## Security
 

@@ -134,26 +134,63 @@ published, regardless of schedule pressure.
 5. **Collision check** — confirm the name is not one already widely installed
    from other publishers in a way that would shadow/confuse users.
 
-## 8. Publishing a skill
+## 8. Git handoff and commit titles
 
-1. Commit to `main` directly after all gates pass (maintainer workflow;
-   external contributors use PR branches — see [CONTRIBUTING.md](CONTRIBUTING.md)).
-   The commit includes: the skill folder, the root `README.md` catalogue
-   entry (name, what/when, example prompts summary, install command), a
+Agents working in this repository **never commit or push**. An agent must not
+run `git commit`, `git push`, amend commits, create or delete tags, or alter
+remotes. The maintainer reviews and owns every commit, push, and tag. (See
+the binding short form in [AGENTS.md](AGENTS.md).)
+
+An agent may edit files and stage only the intended files with `git add`.
+Before handing off, verify with `git status --short` and
+`git diff --cached` (stat minimum, full diff when needed) that exactly the
+intended changes are staged — never the private `.handoff-context.local.md`,
+never `node_modules/`, never unrelated working-tree changes.
+
+When the work is ready, the agent stops and suggests **exactly one commit
+title, with no body or footer**:
+
+```text
+<type>(<scope>): <lowercase imperative subject>
+```
+
+- Type: a conventional-commit type (`feat`, `fix`, `docs`, `chore`, …).
+- Scope is **required**, lowercase kebab-case — typically the skill name
+  (e.g. `feat(write-safe-powershell): add initial skill`) or an area such as
+  `repo`, `authoring`, `docs`, or `ci`.
+- Subject: concise lowercase imperative phrase, no trailing period,
+  header ≤ 72 characters. No body, no footer — the title is the whole
+  message.
+
+Titles are enforced locally by commitlint (Husky `commit-msg` hook;
+`commitlint.config.cjs`). Never bypass the hook with `--no-verify`; if a
+title fails lint, suggest a corrected title instead. External human
+contributors on PR branches are responsible for their own commits passing
+the same lint (run `npm install` once per clone to activate Husky).
+
+## 9. Publishing a skill
+
+1. After all gates pass, the authoring session stages the complete change
+   set for `main`: the skill folder, the root `README.md` catalogue entry
+   (name, what/when, example prompts summary, install command), a
    `CHANGELOG.md` entry, and create/update root `skills.sh.json` grouping
-   (thematic groups, e.g. by workflow area, rather than a flat dump).
-2. Push `main`.
-3. Tag the release: repo-level semver-style tags — `v0.1.0` for the first
-   skill, minor bump per published skill/milestone, patch for fixes
-   (e.g. `npx skills add gjpgabayeron/skills@v0.1.0 --skill <name>` must work).
-4. Trigger skills.sh indexing: install the skill once yourself with telemetry
-   on (do **not** set `DISABLE_TELEMETRY`/`DO_NOT_TRACK` for this install).
+   (thematic groups, e.g. by workflow area, rather than a flat dump). Per
+   §8, the agent then suggests one commit title and stops — the maintainer
+   reviews the staged diff and commits.
+2. The maintainer pushes `main`.
+3. The maintainer tags the release: repo-level semver-style tags — `v0.1.0`
+   for the first skill, minor bump per published skill/milestone, patch for
+   fixes (e.g. `npx skills add gjpgabayeron/skills@v0.1.0 --skill <name>`
+   must work).
+4. Trigger skills.sh indexing: install the skill once with telemetry on
+   (do **not** set `DISABLE_TELEMETRY`/`DO_NOT_TRACK` for this install).
    Indexing and security audits are automatic after first installs; expect
    days of lag, then verify the repo/skill on skills.sh.
-5. Report back to the maintainer: commit, tag, test evidence (both agents),
-   and skills.sh status.
+5. Report back to the maintainer: staged files and suggested title, then —
+   once the maintainer has committed/pushed/tagged — the commit, tag, test
+   evidence (both agents), and skills.sh status.
 
-## 9. Maintenance
+## 10. Maintenance
 
 - `main` is the source of truth users install from; tags are stable snapshots.
 - Every user-visible skill change gets a `CHANGELOG.md` entry in the same
