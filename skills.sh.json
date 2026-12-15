@@ -20,6 +20,13 @@
       "skills": [
         "init-scaffold"
       ]
+    },
+    {
+      "name": "documentation",
+      "description": "Markdown planning-document standards: ADRs, specs, implementation plans, and RFC/design docs.",
+      "skills": [
+        "standardize-markdown-docs"
+      ]
     }
   ]
 }

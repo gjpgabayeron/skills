@@ -8,6 +8,15 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
 
 ### Added
 
+- Fourth skill: `standardize-markdown-docs` — format-only standard for
+  AI-generated Markdown planning documents (ADRs, specs, implementation
+  plans, RFC/design docs): uniform frontmatter/status/naming/headings,
+  lightweight-by-default tiers escalating on stakes triggers, and
+  generate / retrofit-preserving-facts / audit-only modes. ADR core
+  adapted from Matt Pocock's ADR Format (MIT) with full-tier annexes and
+  a retain-superseded deviation from upstream; local project conventions
+  always win, and workflow skills keep ownership of gated spec-driven
+  processes and domain-modeling interviews.
 - Third skill: `init-scaffold` — detect-first operations baseline for
   new or existing Node/TypeScript/React and Rust projects (Git init-if-absent,
   ignore/editor rules, commitlint + hooks, lint/format/typecheck wiring,

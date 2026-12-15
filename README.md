@@ -95,6 +95,37 @@ Example prompts:
 npx skills add gjpgabayeron/skills@init-scaffold
 ```
 
+### standardize-markdown-docs
+
+Standardize the Markdown planning documents AI generates — ADRs, specs,
+implementation plans, and RFC/design docs — with one format-only standard:
+uniform frontmatter, status lifecycle, naming, and headings, plus
+per-type templates in lightweight (default) and full (stakes-triggered)
+tiers. Three modes: generate a new document, retrofit an existing one
+without changing its facts or decisions, or audit one PASS/FAIL without
+editing. The ADR core follows Matt Pocock's ADR Format (MIT), improved
+with optional full-tier annexes and a retain-superseded lifecycle;
+workflow (gated spec-driven flows, domain-modeling interviews) stays with
+the skills that own it.
+
+Use it when drafting an ADR, spec, implementation plan, or RFC/design doc,
+when normalizing an existing planning doc's format, or when auditing one
+against a standard. Not for implementing code, README/tutorial/changelog
+authoring from scratch (universal rules only), Godot `AGENTS.md` ops,
+scaffold-time PR templates, or Figma component docs.
+
+Example prompts:
+
+- "Record this hard-to-reverse Postgres decision as a lightweight ADR."
+- "Write a lightweight spec for passwordless email login — FRs, acceptance
+  scenarios, success criteria."
+- "Audit `docs/specs/checkout.md` against your standard. Don't edit it —
+  PASS/FAIL per check."
+
+```bash
+npx skills add gjpgabayeron/skills@standardize-markdown-docs
+```
+
 ## Authoring and publishing standards
 
 Skills in this collection follow the standards in
