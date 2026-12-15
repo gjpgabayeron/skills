@@ -1,0 +1,165 @@
+# Authoring standards
+
+This document is the rulebook for authoring and publishing skills in this
+repository. It is written to be read cold by a fresh authoring session (human or
+agent) that has no other context from prior conversations.
+
+**Collection status:** repository scaffold only — no skills published yet.
+Skills are published incrementally, one at a time, each in its own dedicated
+session. There is no fixed launch date; a skill ships when it passes the gates
+below.
+
+## 1. Before you write anything
+
+Work on exactly **one skill** per session. Before drafting:
+
+1. Confirm the skill to build with the maintainer. Selection criterion:
+   highest genuine personal reuse for the maintainer, judged from their actual
+   current work — not predicted popularity.
+2. Search skills.sh and GitHub for the exact proposed name and for the closest
+   existing skills solving the same problem.
+3. Read the closest incumbent skill(s) in full.
+4. Record, in your session report to the maintainer (not as a new repo file),
+   why this skill is not a duplicate and what its differentiation angle is.
+   If you cannot state a credible differentiation, stop and say so.
+
+## 2. Repository layout
+
+```
+skills/
+└── <skill-name>/            # directory name MUST equal frontmatter `name`
+    ├── SKILL.md             # required
+    ├── scripts/             # optional: executable code
+    ├── references/          # optional: docs loaded on demand
+    └── assets/              # optional: templates, data, images
+```
+
+- Never place a `SKILL.md` at the repository root: a shallower skill shadows
+  nested skills during discovery.
+- One canonical multi-skill repo. Do not create per-skill repositories.
+- Keep reference links from `SKILL.md` relative to the skill root and one
+  level deep.
+
+## 3. Naming
+
+Skill `name` must satisfy the strict Agent Skills spec:
+
+- 1–64 characters; lowercase letters, digits, and hyphens only
+- Must not start or end with a hyphen; no consecutive hyphens
+- Must exactly match the parent directory name
+
+Collection convention (on top of the spec):
+
+- **Verb-led and task-descriptive** (e.g. `verify-design-fidelity`), because
+  some agents truncate or omit descriptions under context budget and leave the
+  name to carry the routing signal.
+- **Distinctive.** Registry IDs (`owner/repo/skill`) never collide, but local
+  installs into `<skills-dir>/<name>/` do. Avoid generic names already in wide
+  use (`tdd`, `code-review`, `pdf`, …). Run the §1 collision check before
+  committing to a name.
+
+## 4. Frontmatter
+
+Use the strict portable minimum. Required by the spec:
+
+```yaml
+---
+name: example-skill
+description: <what it does> AND <when to use it, with trigger keywords>
+license: MIT
+---
+```
+
+- `description` is the routing signal agents see at startup: state both what
+  the skill does and when to use it, with the keywords a user would actually
+  say. 1–1024 characters, non-empty.
+- `license: MIT` travels with the skill when installed standalone; the repo
+  root `LICENSE` is the canonical text.
+- Omit `allowed-tools` and agent-specific extension fields by default (e.g.
+  Claude-only fields). `allowed-tools` is experimental, support varies by
+  agent, and pre-approving tools — especially shell — is a security smell.
+  An exception requires a documented, per-skill justification reported to the
+  maintainer before publishing.
+- Do not use namespace prefixes in names (e.g. `org/skill`); they are invalid
+  under the spec and silently fail to load in some agents.
+
+## 5. Body and progressive disclosure
+
+- Keep the `SKILL.md` body **under 500 lines** (spec guidance: under ~5,000
+  tokens on activation). Metadata is always loaded; the body loads on
+  activation; `scripts/`/`references/`/`assets/` load only as needed.
+- Push detail into `references/` rather than bloating the body. If a section
+  is only needed for an edge case, it probably belongs in a reference file
+  linked at the relevant step.
+- Include example/trigger prompts for the skill inside the skill package
+  (a short “Examples” section in `SKILL.md` or a referenced file). There is
+  no per-skill `README.md` — the root README catalogue (what/when/install)
+  plus in-package examples are the documentation. Avoid duplicating content
+  that can drift.
+- Write for the target user of the skill: developers using AI coding agents.
+  Prefer instructions an agent can execute and verify over background essays.
+
+## 6. Scripts and security
+
+Scripts are allowed only when deterministic logic genuinely beats prose
+instructions. Every bundled script must:
+
+- Be cross-platform, **or** declare its required OS/tooling up front in
+  `SKILL.md` (and via `compatibility` if used exceptionally)
+- Make no network calls, access no secrets/credentials, and perform no
+  admin/elevated actions without prominent disclosure in `SKILL.md` before
+  the user would run it
+- Be auditable at a glance: no downloads-and-execute patterns, no obfuscation
+
+When in doubt, ship instruction-only. See [SECURITY.md](SECURITY.md).
+
+## 7. Mandatory gates before publishing
+
+All gates, in order, for every skill. A skill that fails a gate is not
+published, regardless of schedule pressure.
+
+1. **Name/incumbent check** (§1) — exact-name search on skills.sh + GitHub,
+   closest incumbent read, differentiation recorded to the maintainer.
+2. **Spec validation** — install the current official validator per
+   <https://agentskills.io/specification> (`skills-ref`) if unavailable, then
+   run `skills-ref validate ./skills/<skill-name>`. It must pass.
+3. **Discovery check** — confirm the skills CLI discovers the skill (e.g.
+   `npx skills add gjpgabayeron/skills --list` once pushed, or the equivalent
+   local-path form before that; re-check `npx skills add --help` for current
+   flags). Confirm no root `SKILL.md` shadows it.
+4. **Trigger tests on two agents** — OpenCode (primary) and Claude Code
+   (secondary). For each agent record: a positive trigger prompt (skill loads
+   and the task completes), and a near-miss prompt (skill correctly does
+   *not* load). Note agent name/version and date in your session report.
+5. **Collision check** — confirm the name is not one already widely installed
+   from other publishers in a way that would shadow/confuse users.
+
+## 8. Publishing a skill
+
+1. Commit to `main` directly after all gates pass (maintainer workflow;
+   external contributors use PR branches — see [CONTRIBUTING.md](CONTRIBUTING.md)).
+   The commit includes: the skill folder, the root `README.md` catalogue
+   entry (name, what/when, example prompts summary, install command), a
+   `CHANGELOG.md` entry, and create/update root `skills.sh.json` grouping
+   (thematic groups, e.g. by workflow area, rather than a flat dump).
+2. Push `main`.
+3. Tag the release: repo-level semver-style tags — `v0.1.0` for the first
+   skill, minor bump per published skill/milestone, patch for fixes
+   (e.g. `npx skills add gjpgabayeron/skills@v0.1.0 --skill <name>` must work).
+4. Trigger skills.sh indexing: install the skill once yourself with telemetry
+   on (do **not** set `DISABLE_TELEMETRY`/`DO_NOT_TRACK` for this install).
+   Indexing and security audits are automatic after first installs; expect
+   days of lag, then verify the repo/skill on skills.sh.
+5. Report back to the maintainer: commit, tag, test evidence (both agents),
+   and skills.sh status.
+
+## 9. Maintenance
+
+- `main` is the source of truth users install from; tags are stable snapshots.
+- Every user-visible skill change gets a `CHANGELOG.md` entry in the same
+  commit.
+- Issues and PRs are welcome; the maintainer is the sole merger. External PRs
+  must pass the same §7 gates, with evidence in the PR description (§1
+  differentiation note included).
+- If a skill becomes stale, unmaintainable, or superseded, say so in its
+  README catalogue entry rather than silently abandoning it.

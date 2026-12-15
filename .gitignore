@@ -1,0 +1,16 @@
+# Private session handoff context — never commit
+.handoff-context.local.md
+
+# Local skill-install test artifacts (test installs belong in a scratch
+# project or temp dir, not in this repo)
+skills-lock.json
+/.agents/skills/
+/.claude/skills/
+/.opencode/skills/
+
+# Tooling / OS noise
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
