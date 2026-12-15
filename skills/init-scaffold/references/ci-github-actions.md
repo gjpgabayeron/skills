@@ -34,7 +34,7 @@ check → lint → typecheck → tests (if script exists) → build.
   `cache:` option requires the lockfile it keys on (`cache-dependency-path`
   when non-default) — no lockfile, no cache option.
 - **pnpm setup — pick exactly one path:** `pnpm/action-setup` **before**
-  setup-node, *or* setup-node's built-in `cache: pnpm` (which installs pnpm
+  setup-node, _or_ setup-node's built-in `cache: pnpm` (which installs pnpm
   via Corepack under the hood). Running both is a known conflict; choose one
   and say which. ⚠ Dec 2026 snapshot: Corepack is not bundled with Node ≥25 —
   another reason the explicit action is usually the safer pick. Re-verify.
@@ -58,7 +58,7 @@ Order: checkout → toolchain (one route) → fmt check → Clippy → test → 
      third-party — never label it official).
   3. Never `actions-rs/toolchain` — archived since 2023.
 - **Caching — exactly one mechanism:** setup-rust-toolchain's built-in
-  cache *or* `Swatinem/rust-cache@v2` after the toolchain step. Stacking
+  cache _or_ `Swatinem/rust-cache@v2` after the toolchain step. Stacking
   both doubles restore time for nothing.
 - Local commands mirrored: `cargo fmt --all --check`,
   `cargo clippy --all-targets --all-features -- -D warnings` (adapt flags

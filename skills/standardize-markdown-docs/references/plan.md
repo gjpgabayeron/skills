@@ -18,10 +18,10 @@ Lightweight and full share one skeleton; full-tier sections are marked.
 4. **Phases and tasks** — see below.
 5. **Dependencies and blockers** — external waits, ordering constraints,
    what unblocks what.
-6. **Risks** *(full)* — table: risk, likelihood, impact, mitigation,
+6. **Risks** _(full)_ — table: risk, likelihood, impact, mitigation,
    owner. Owner is a role only if detection found one; never invented.
-7. **Rollout and rollback** *(full when release, migration, or data risk
-   exists; otherwise one line saying why not)* — deploy order, migration
+7. **Rollout and rollback** _(full when release, migration, or data risk
+   exists; otherwise one line saying why not)_ — deploy order, migration
    steps, the rollback trigger and procedure.
 8. **Verification and definition of done** — the gates that prove each
    phase and the whole plan; done means these ran, not that code was

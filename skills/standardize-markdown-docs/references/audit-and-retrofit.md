@@ -1,37 +1,38 @@
 # Audit and retrofit reference
 
 Modes C (audit-only), B (retrofit), and D (lifecycle) from `SKILL.md`.
-Audit judges the document against the standard *for its correct type and
-tier* — a lightweight ADR is not failed for lacking a full ADR's annexes.
+Audit judges the document against the standard _for its correct type and
+tier_ — a lightweight ADR is not failed for lacking a full ADR's annexes.
 
 ## Audit checklist
 
 Report each applicable check as `PASS | FAIL | N/A` with line evidence.
 
-| # | Dimension | Check |
-|---|---|---|
-| 1 | Classification | Type matches intent (ADR decided / RFC open / spec verifiable / plan sequenced); no wrong-type skeleton |
-| 2 | Tier | Lightweight unless a stakes trigger fires; full sections present only where triggered |
-| 3 | Frontmatter | `status` in vocabulary, `date` ISO and immutable-looking, `owner` present-or-honestly-absent (never invented), title is H1 not duplicated, supersession fields consistent |
-| 4 | Skeleton | Mandatory core sections for the type present (per its reference); optional sections earn their place |
-| 5 | Spec testability | Every `FR-###` singular and testable; acceptance scenarios cover FRs; `SC-###` measurable; no `shall`/lowercase-normative-`should`; ambiguities marked `NEEDS CLARIFICATION`, not hidden |
-| 6 | Taskability (plan) | Tasks are checkable units with exact paths; `[P]` only where truly parallel; phases have entry/exit criteria |
-| 7 | Naming/links | Filename follows local convention or suggested default; cross-links to spec/plan/ADR set resolve; descriptive link text; no broken relative links |
-| 8 | GFM/style | One H1, sentence-case headings, no skipped levels, language-tagged fences, tables only for tabular data |
-| 9 | Lifecycle | Status matches reality (a `completed` plan still checked as live truth fails); superseded docs retained and cross-linked; no reused numbers/IDs |
-| 10 | Honesty | No invented owners, dates, paths, metrics, or requirements; unknowns marked, not filled |
+| #   | Dimension          | Check                                                                                                                                                                                    |
+| --- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Classification     | Type matches intent (ADR decided / RFC open / spec verifiable / plan sequenced); no wrong-type skeleton                                                                                  |
+| 2   | Tier               | Lightweight unless a stakes trigger fires; full sections present only where triggered                                                                                                    |
+| 3   | Frontmatter        | `status` in vocabulary, `date` ISO and immutable-looking, `owner` present-or-honestly-absent (never invented), title is H1 not duplicated, supersession fields consistent                |
+| 4   | Skeleton           | Mandatory core sections for the type present (per its reference); optional sections earn their place                                                                                     |
+| 5   | Spec testability   | Every `FR-###` singular and testable; acceptance scenarios cover FRs; `SC-###` measurable; no `shall`/lowercase-normative-`should`; ambiguities marked `NEEDS CLARIFICATION`, not hidden |
+| 6   | Taskability (plan) | Tasks are checkable units with exact paths; `[P]` only where truly parallel; phases have entry/exit criteria                                                                             |
+| 7   | Naming/links       | Filename follows local convention or suggested default; cross-links to spec/plan/ADR set resolve; descriptive link text; no broken relative links                                        |
+| 8   | GFM/style          | One H1, sentence-case headings, no skipped levels, language-tagged fences, tables only for tabular data                                                                                  |
+| 9   | Lifecycle          | Status matches reality (a `completed` plan still checked as live truth fails); superseded docs retained and cross-linked; no reused numbers/IDs                                          |
+| 10  | Honesty            | No invented owners, dates, paths, metrics, or requirements; unknowns marked, not filled                                                                                                  |
 
 ## Report shape
 
 ```md
 ## Audit: <path> (classified: <type>, tier: <lightweight|full>)
 
-| # | Check | Result | Evidence |
-|---|---|---|---|
-| 1 | Classification | PASS | … |
-| 5 | Spec testability | FAIL | L42: FR-003 bundles three obligations |
+| #   | Check            | Result | Evidence                              |
+| --- | ---------------- | ------ | ------------------------------------- |
+| 1   | Classification   | PASS   | …                                     |
+| 5   | Spec testability | FAIL   | L42: FR-003 bundles three obligations |
 
 Deviations:
+
 - … (what, where, which rule)
 
 Verdict: conformant | conformant-with-deviations | non-conformant

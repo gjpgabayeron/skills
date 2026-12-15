@@ -8,12 +8,12 @@ roles, the gate, or the lifecycle.
 
 ## 2.1 File role (convention)
 
-| File role | Permitted writes | Prohibited writes |
-|---|---|---|
-| **Foundations library** | Variables, text/effect styles, theme modes | Components, product screens |
-| **Components library** | Published production components bound to Foundations variables | Explorations, product layouts, one-off frames |
-| **Patterns / Documentation** | Composed layouts, usage examples, do/don't specimens | Main components, variables |
-| **App / product file** | Instances of library components, app-specific compositions | Main components, detached library copies |
+| File role                    | Permitted writes                                               | Prohibited writes                             |
+| ---------------------------- | -------------------------------------------------------------- | --------------------------------------------- |
+| **Foundations library**      | Variables, text/effect styles, theme modes                     | Components, product screens                   |
+| **Components library**       | Published production components bound to Foundations variables | Explorations, product layouts, one-off frames |
+| **Patterns / Documentation** | Composed layouts, usage examples, do/don't specimens           | Main components, variables                    |
+| **App / product file**       | Instances of library components, app-specific compositions     | Main components, detached library copies      |
 
 Main components belong in a Components library. Explorations belong outside a
 published Components library. When the role is unclear, stop and ask — do not
@@ -30,13 +30,13 @@ split second.
 
 ## 2.3 Release gate
 
-| Check | Required evidence |
-|---|---|
-| **Branch merged** | Figma-enforced: libraries publish only from the main file — merge the branch first; there is no direct branch publishing |
-| **Version described** | The publish dialog requires/asks a description of purpose or changes; it appears in version history and to consumers accepting updates. There is no publish-dialog *title* field — titles live in Save-to-Version-History (title + description) |
-| **Breaking-change assessment** | Removed or renamed variants, properties, or structure flagged for downstream consumers (convention; Figma guidance recommends communication and labels such as `[BREAKING]`) |
-| **Deprecation links** | Retired assets carry a replacement reference and stay searchable |
-| **Publish authority** | Confirm with the library owner that publish rights are held by the core design-system group before initiating a publish (org convention) |
+| Check                          | Required evidence                                                                                                                                                                                                                               |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Branch merged**              | Figma-enforced: libraries publish only from the main file — merge the branch first; there is no direct branch publishing                                                                                                                        |
+| **Version described**          | The publish dialog requires/asks a description of purpose or changes; it appears in version history and to consumers accepting updates. There is no publish-dialog _title_ field — titles live in Save-to-Version-History (title + description) |
+| **Breaking-change assessment** | Removed or renamed variants, properties, or structure flagged for downstream consumers (convention; Figma guidance recommends communication and labels such as `[BREAKING]`)                                                                    |
+| **Deprecation links**          | Retired assets carry a replacement reference and stay searchable                                                                                                                                                                                |
+| **Publish authority**          | Confirm with the library owner that publish rights are held by the core design-system group before initiating a publish (org convention)                                                                                                        |
 
 ## 2.4 Deprecation lifecycle (convention over verified mechanics)
 

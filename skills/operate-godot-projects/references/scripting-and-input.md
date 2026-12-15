@@ -1,8 +1,8 @@
 # Scripting style gates and input audit
 
 Loaded for: wiring `gdformat`/`gdlint`, GDScript style-gate config, the C#
-branch decisions, and Input Map / focus audits. This file covers *gates and
-configuration*, not code-pattern teaching.
+branch decisions, and Input Map / focus audits. This file covers _gates and
+configuration_, not code-pattern teaching.
 
 ## GDScript style — what the official guide actually says
 
@@ -42,7 +42,7 @@ to common folklore are marked ⚠.
   for Godot 4 (`==3.*` for Godot 3), or `pipx`. ⚠ There is an unrelated
   Rust crate also called `gdlint` — always pin the Scony package by name,
   never a bare `gdlint`.
-- `gdformat --check .` is the format gate (bare `gdformat` *rewrites* —
+- `gdformat --check .` is the format gate (bare `gdformat` _rewrites_ —
   never run it unscoped on a legacy codebase without approval; it exits 1
   when changes would be made).
 - `gdlint .` exits 0 only when clean. Config: `.gdlintrc` for gdlint;
@@ -60,7 +60,7 @@ to common folklore are marked ⚠.
   the generated project targets `net8.0` for Godot 4.4–4.7 (4.7 Android-only
   targets `net9.0`) and **`net10.0` for 4.8-stable** (.NET 10+, VS 2026).
   Do not hand-edit the generated target framework to "upgrade" it.
-- ⚠ With `<Nullable>enable</Nullable>` projects, the *generated* csproj has
+- ⚠ With `<Nullable>enable</Nullable>` projects, the _generated_ csproj has
   **no** `<Nullable>` element (engine proposal #8475 still open Dec 2026) —
   audit for the setting in `Directory.Build.props`/editor settings instead
   of expecting it in the csproj.
@@ -77,7 +77,7 @@ to common folklore are marked ⚠.
 - Inventory actions from `project.godot` `[input]`; prefer named actions
   everywhere in code (`Input.is_action_pressed("jump")`,
   `Input.get_vector("move_left", "move_right", "move_up", "move_down")`).
-  ⚠ Avoiding raw keycodes (`KEY_W`, `InputEventKey`) is docs-*recommended*,
+  ⚠ Avoiding raw keycodes (`KEY_W`, `InputEventKey`) is docs-_recommended_,
   not a hard ban (physical-vs-keycode and device contexts exist) — flag it
   as a review point, not a build error.
 - Dispatch order: `_input` → GUI → `_unhandled_input`; call

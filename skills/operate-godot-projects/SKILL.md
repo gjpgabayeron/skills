@@ -29,18 +29,18 @@ official docs disagree, the official docs win (see
 
 Read, don't assume. Minimum detection pass:
 
-| Signal | File / probe | What it decides |
-|---|---|---|
-| Engine version | `project.godot` → `config/features` (e.g. `4.3`, `4.4`, …) | Which rules apply; ⚠-gated deltas |
-| Language | `*.csproj` / `*.sln` present? `.gd` only? | GDScript path vs C# branch |
-| Layout | scene/script folders, `addons/` inventory | Follow existing pattern; never impose one |
-| Autoloads | `project.godot` → `[autoload]` | Inventory, order, ownership |
-| Input | `project.godot` → `[input]` actions | Inventory; `ui_*` builtins |
-| Tests | `addons/gut` or `addons/gdUnit4`, test folders | Existing framework + version pin |
-| VCS state | `.gitignore`, `.gitattributes`, `.git/lfs`, git history | What is (not) committed/tracked |
-| Export | `export_presets.cfg`, `.github/workflows/` | Presets, CI lane, template needs |
-| Team size | `CODEOWNERS`, contributor count, branch protection | Solo / small (2–4) / larger rules (§ team matrix) |
-| Toolchain | `godot --version` on PATH? template dir per OS? | Whether gates can run at all |
+| Signal         | File / probe                                               | What it decides                                   |
+| -------------- | ---------------------------------------------------------- | ------------------------------------------------- |
+| Engine version | `project.godot` → `config/features` (e.g. `4.3`, `4.4`, …) | Which rules apply; ⚠-gated deltas                 |
+| Language       | `*.csproj` / `*.sln` present? `.gd` only?                  | GDScript path vs C# branch                        |
+| Layout         | scene/script folders, `addons/` inventory                  | Follow existing pattern; never impose one         |
+| Autoloads      | `project.godot` → `[autoload]`                             | Inventory, order, ownership                       |
+| Input          | `project.godot` → `[input]` actions                        | Inventory; `ui_*` builtins                        |
+| Tests          | `addons/gut` or `addons/gdUnit4`, test folders             | Existing framework + version pin                  |
+| VCS state      | `.gitignore`, `.gitattributes`, `.git/lfs`, git history    | What is (not) committed/tracked                   |
+| Export         | `export_presets.cfg`, `.github/workflows/`                 | Presets, CI lane, template needs                  |
+| Team size      | `CODEOWNERS`, contributor count, branch protection         | Solo / small (2–4) / larger rules (§ team matrix) |
+| Toolchain      | `godot --version` on PATH? template dir per OS?            | Whether gates can run at all                      |
 
 In an existing project, **deliver the audit findings before making edits**
 unless the user explicitly asked for a specific fix. Ask the user only about
@@ -55,7 +55,7 @@ never re-ask what the repo already answers.
 - Test framework (none / GUT / gdUnit4) and where tests live.
 - Autoload set and registration order.
 - Dependency policy: vendored addons vs submodules vs package manager;
-  installing *tooling* (gdtoolkit, gdmerge, MCP servers) needs approval.
+  installing _tooling_ (gdtoolkit, gdmerge, MCP servers) needs approval.
 - `.tscn` hand-edit policy (editor-first by default).
 - Team size / ownership model.
 - Whether LFS is wanted, and which asset types (before first commit).
@@ -101,7 +101,7 @@ never re-ask what the repo already answers.
 1. Detect version/language first; templates below are version-parameterised —
    adapt, don't copy blind. Confirm editor version pin and team size.
 2. Install `assets/gitignore.template` and the `.gitattributes` variant that
-   matches the chosen merge strategy; enable LFS patterns *before* the first
+   matches the chosen merge strategy; enable LFS patterns _before_ the first
    asset commit if the team opts in.
 3. Add `.gdignore` only where a folder must be invisible to Godot's
    filesystem/importer (it is a scalpel, not a default).
@@ -122,7 +122,7 @@ Detail: `references/testing.md`, `references/scripting-and-input.md`,
 ### D. Export, CI, and PCK security
 
 Confirm preset matrix and exact engine version (export templates must match
-version *and* flavour, e.g. mono). Commit `export_presets.cfg`; keep
+version _and_ flavour, e.g. mono). Commit `export_presets.cfg`; keep
 credentials out. Treat encryption keys as private keys: generate outside the
 repo, store in a secrets manager, rotate by rebuilding. Encryption deters
 casual extraction — it is not DRM.
@@ -149,28 +149,28 @@ Detail: `references/tooling-and-agents.md`.
 
 ## Reference load map
 
-| Task | Load |
-|---|---|
-| Layout, scenes, autoload inventory, addons, `.gdignore` | `references/structure-scenes-autoloads.md` |
-| GDScript style gates, `gdlint`/`gdformat` config, C# branch, Input Map/focus audit | `references/scripting-and-input.md` |
-| Test framework detection, pinned headless commands, CI wiring | `references/testing.md` |
-| `.gitignore`/`.gitattributes`, LFS, `.uid`, `.tscn` merge playbook, branching | `references/version-control.md` |
-| Export templates/CLI, CI, credentials, PCK/script encryption, secret audit | `references/export-ci-security.md` |
-| MCP/tooling matrix, editor cooperation, `AGENTS.md` authoring | `references/tooling-and-agents.md` |
-| Team-size matrix, `CODEOWNERS`, review ops checklist, onboarding | `references/team-collaboration.md` |
-| Gate ladder with exact commands; anti-pattern lookup | `references/gates-and-antipatterns.md` |
-| Version matrix 4.3–4.8, sources, Dec 2026 corrections log | `references/provenance-and-versions.md` |
+| Task                                                                               | Load                                       |
+| ---------------------------------------------------------------------------------- | ------------------------------------------ |
+| Layout, scenes, autoload inventory, addons, `.gdignore`                            | `references/structure-scenes-autoloads.md` |
+| GDScript style gates, `gdlint`/`gdformat` config, C# branch, Input Map/focus audit | `references/scripting-and-input.md`        |
+| Test framework detection, pinned headless commands, CI wiring                      | `references/testing.md`                    |
+| `.gitignore`/`.gitattributes`, LFS, `.uid`, `.tscn` merge playbook, branching      | `references/version-control.md`            |
+| Export templates/CLI, CI, credentials, PCK/script encryption, secret audit         | `references/export-ci-security.md`         |
+| MCP/tooling matrix, editor cooperation, `AGENTS.md` authoring                      | `references/tooling-and-agents.md`         |
+| Team-size matrix, `CODEOWNERS`, review ops checklist, onboarding                   | `references/team-collaboration.md`         |
+| Gate ladder with exact commands; anti-pattern lookup                               | `references/gates-and-antipatterns.md`     |
+| Version matrix 4.3–4.8, sources, Dec 2026 corrections log                          | `references/provenance-and-versions.md`    |
 
 ## Assets (adapt after detection — never copy blind)
 
-| Asset | Use when |
-|---|---|
-| `assets/gitignore.template` | Setting up/fixing repo ignore rules |
-| `assets/gitattributes-plain.template` | No merge driver; explicit LF lines |
-| `assets/gitattributes-uid-ours.template` | 4.4+ `.uid` sidecars with `merge=ours` strategy |
-| `assets/gitattributes-gdmerge.template` | Team adopts the gdmerge `.tscn` driver |
-| `assets/agents-md-godot-snippet.md` | Inserting the ops section into a project `AGENTS.md` |
-| `assets/github-actions-export.yml` | Starting from a known-good Godot export workflow |
+| Asset                                    | Use when                                             |
+| ---------------------------------------- | ---------------------------------------------------- |
+| `assets/gitignore.template`              | Setting up/fixing repo ignore rules                  |
+| `assets/gitattributes-plain.template`    | No merge driver; explicit LF lines                   |
+| `assets/gitattributes-uid-ours.template` | 4.4+ `.uid` sidecars with `merge=ours` strategy      |
+| `assets/gitattributes-gdmerge.template`  | Team adopts the gdmerge `.tscn` driver               |
+| `assets/agents-md-godot-snippet.md`      | Inserting the ops section into a project `AGENTS.md` |
+| `assets/github-actions-export.yml`       | Starting from a known-good Godot export workflow     |
 
 ## Examples
 
@@ -198,6 +198,6 @@ Near-miss prompts (this skill should **not** load):
 
 Fresh clone order matters: `--import` first, then parse (`--check-only`),
 format (`gdformat --check`), lint (`gdlint`), tests (headless, assert the
-test *count* — GUT exits 0 when no tests ran), boot smoke (`--quit-after`),
+test _count_ — GUT exits 0 when no tests ran), boot smoke (`--quit-after`),
 then export. Full commands, exit-code traps, and the anti-pattern lookup
 table: `references/gates-and-antipatterns.md`.

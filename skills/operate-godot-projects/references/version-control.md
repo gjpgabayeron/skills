@@ -24,7 +24,7 @@ Never commit:
 - Exported binaries/builds, encryption keys (`godot.gdkey`, keystores),
   OS/editor junk. ⚠ Generated `.translation` outputs, if they appear in the
   worktree, are import products — gitignore them (fresh, verify location
-  first); the CSV/PO *sources* are committed.
+  first); the CSV/PO _sources_ are committed.
 
 ## `.gitignore` / `.gitattributes` — official vs template
 
@@ -52,7 +52,7 @@ ordering churn. Options, in increasing investment:
    note it in onboarding). ⚠ This recipe is community practice, not an
    official Godot feature — label it as such.
 3. **gdmerge** (`hyprtuna/gdmerge`, v0.3.6 Dec 2026 — ⚠ created Aug 2026,
-   single-author, pre-1.0, *unproven at scale*): semantic scene merge via
+   single-author, pre-1.0, _unproven at scale_): semantic scene merge via
    `cargo install gdmerge` (Rust 1.85+ build or prebuilt binary); its
    installer writes `merge=gdmerge` for `*.tscn`/`*.tres`. The driver is a
    **per-teammate local install**; a missing binary falls back to text

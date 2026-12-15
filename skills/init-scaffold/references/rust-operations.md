@@ -58,7 +58,7 @@ hygiene around code the generator or user already created.
   and may be deprecated — only touch it when it already exists or an MSRV
   (`msrv = "1.xx"`) setting is genuinely needed.
 - Verification command: `cargo clippy --all-targets --all-features --
-  -D warnings` for applications whose features all build; on retrofit,
+-D warnings` for applications whose features all build; on retrofit,
   `--all-features` can surface pre-existing broken feature combos — report,
   don't paper over. Exactly one warnings-denial mechanism per gate (the
   Cargo-lints level **or** the CLI `-D warnings`, not silent stacks of both).
@@ -66,7 +66,7 @@ hygiene around code the generator or user already created.
 ## Commit messages (Rust-only projects)
 
 - Offer Cocogitto as the optional Rust-native path: `cargo install
-  cocogitto` (disclose the install), then `cog check` validates
+cocogitto` (disclose the install), then `cog check` validates
   Conventional Commits in CI. Only on explicit confirmation.
 - `git-cliff` is changelog generation (its `require_conventional` option,
   since 2.9.0, embeds a check — it is not a dedicated message linter);

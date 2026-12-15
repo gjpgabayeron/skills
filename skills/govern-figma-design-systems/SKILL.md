@@ -1,6 +1,6 @@
 ---
 name: govern-figma-design-systems
-description: "Govern Figma design systems: token/variable architecture (tiers, modes, scoping, code syntax), Auto Layout, component properties, variants, instance swaps and slots, file/library roles, publishing and deprecation, with an eight-check pre-publish audit and refusal/deferral rules. Use for any Figma design-system or library governance work — governing, auditing, or releasing libraries, components, variables and styles, checking token drift, or deciding where an asset belongs and whether it may publish. Do not use for designing product screens or prototypes from scratch, executing Figma build mechanics via use_figma (defer to figma-use / figma-generate-library), FigJam/Make/Slides, or implementing token/component code."
+description: 'Govern Figma design systems: token/variable architecture (tiers, modes, scoping, code syntax), Auto Layout, component properties, variants, instance swaps and slots, file/library roles, publishing and deprecation, with an eight-check pre-publish audit and refusal/deferral rules. Use for any Figma design-system or library governance work — governing, auditing, or releasing libraries, components, variables and styles, checking token drift, or deciding where an asset belongs and whether it may publish. Do not use for designing product screens or prototypes from scratch, executing Figma build mechanics via use_figma (defer to figma-use / figma-generate-library), FigJam/Make/Slides, or implementing token/component code.'
 license: MIT
 ---
 
@@ -10,7 +10,7 @@ Governance gate for Figma design-system assets: **build, compose, place, and
 release** them only where the file role permits, with every visual value bound
 to a token or named style, every flexible region under a declared composition
 contract, and every publish passing an ordered audit. This skill decides
-*whether and where* — execution mechanics (tool calls, Plugin API sequences)
+_whether and where_ — execution mechanics (tool calls, Plugin API sequences)
 belong to the host's Figma execution skills (officially `figma-use` and
 `figma-generate-library`); this skill never replaces them and is not a
 mechanics tutorial. Rules labelled **convention** are this skill's governance
@@ -22,11 +22,11 @@ properties are how every design decision becomes a named, governable contract.
 Governance is the checkpoint that stops a contract from becoming a permanent
 mistake.
 
-| Part | Answers | Weight |
-|---|---|---|
+| Part                          | Answers                                                  | Weight  |
+| ----------------------------- | -------------------------------------------------------- | ------- |
 | **1 — Structural primitives** | How are values, layout, and the component API expressed? | Primary |
-| **2 — Governance & release** | Where does this belong, and how does it ship? | Gate |
-| **3 — Validation & refusal** | How do we know it's correct, and when do we stop? | Gate |
+| **2 — Governance & release**  | Where does this belong, and how does it ship?            | Gate    |
+| **3 — Validation & refusal**  | How do we know it's correct, and when do we stop?        | Gate    |
 
 ## Precedence (highest first)
 
@@ -37,7 +37,7 @@ mistake.
    Figma-enforced.
 
 Figma product behaviour (help centre / Plugin API reference) is the authority
-for *facts*: where this skill states a Figma fact that current primary sources
+for _facts_: where this skill states a Figma fact that current primary sources
 contradict, the primary source wins and the provenance log is corrected
 (see `references/provenance-and-versions.md`). This skill never overrides a
 library owner's documented deviation; it reports it as accepted-with-owner.
@@ -76,34 +76,34 @@ library owner's documented deviation; it reports it as accepted-with-owner.
 
 1. **Classify.** Name the file role (`references/governance-and-release.md`
    §2.1) and confirm a permitted page.
-   *Done when:* the role is stated and the target page is permitted for it.
+   _Done when:_ the role is stated and the target page is permitted for it.
 2. **Build (under contract).** Bind values (`references/variables-and-modes.md`);
    lay out with Auto Layout (`references/auto-layout.md`); design the property
    API and composition mechanism (`references/properties-and-slots.md`).
    Execution mechanics defer to the host's execution skills.
-   *Done when:* no raw value remains in library assets, no library frame lacks
+   _Done when:_ no raw value remains in library assets, no library frame lacks
    Auto Layout, and every flexible region has a declared mechanism with stated
    intent.
 3. **Validate.** Run the eight checks below, in order.
-   *Done when:* every check passes, or each exception is reported with its
+   _Done when:_ every check passes, or each exception is reported with its
    accepted-deviation owner.
 4. **Release.** Publish only through the release gate
    (`references/governance-and-release.md` §2.3).
-   *Done when:* the merged branch, described version, and documented breaking
+   _Done when:_ the merged branch, described version, and documented breaking
    changes exist — and any deprecation has both publishes behind it.
 
 ## Pre-publish validation (eight checks, in order)
 
-| # | Check | Question |
-|---|---|---|
-| 1 | **File role** | Is the asset in a file role that permits this write? |
-| 2 | **Token binding** | Does every fill, stroke, spacing, and radius resolve to a semantic or component variable, with code syntax where it ships to code, and no raw values or bound primitives? Do typography and effects resolve to named styles? |
-| 3 | **Auto Layout** | Does every frame and component use Auto Layout with variable-backed spacing, deliberate sizing, and one layout version? |
-| 4 | **Composition contract** | Does every flexible region declare its mechanism (swap / variant / slot), intent, and limits? |
-| 5 | **Slot limits** | Does `limitViolations` return an empty array, with any intentional exception documented? |
-| 6 | **Property audit** | Are variant axes orthogonal, better-expressed variability in boolean/swap/text/slot properties, names in code terminology, SLOT descriptions present via API (other property intent documented in the component description), and every property key captured rather than hardcoded? |
-| 7 | **Deprecation** | Do retired assets carry `[DEPRECATED]` and a replacement link, with no active asset removed before a deprecation phase? |
-| 8 | **Release gate** | Does the change come from the main file or a merged branch, with a described version and flagged breaking changes? |
+| #   | Check                    | Question                                                                                                                                                                                                                                                                             |
+| --- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **File role**            | Is the asset in a file role that permits this write?                                                                                                                                                                                                                                 |
+| 2   | **Token binding**        | Does every fill, stroke, spacing, and radius resolve to a semantic or component variable, with code syntax where it ships to code, and no raw values or bound primitives? Do typography and effects resolve to named styles?                                                         |
+| 3   | **Auto Layout**          | Does every frame and component use Auto Layout with variable-backed spacing, deliberate sizing, and one layout version?                                                                                                                                                              |
+| 4   | **Composition contract** | Does every flexible region declare its mechanism (swap / variant / slot), intent, and limits?                                                                                                                                                                                        |
+| 5   | **Slot limits**          | Does `limitViolations` return an empty array, with any intentional exception documented?                                                                                                                                                                                             |
+| 6   | **Property audit**       | Are variant axes orthogonal, better-expressed variability in boolean/swap/text/slot properties, names in code terminology, SLOT descriptions present via API (other property intent documented in the component description), and every property key captured rather than hardcoded? |
+| 7   | **Deprecation**          | Do retired assets carry `[DEPRECATED]` and a replacement link, with no active asset removed before a deprecation phase?                                                                                                                                                              |
+| 8   | **Release gate**         | Does the change come from the main file or a merged branch, with a described version and flagged breaking changes?                                                                                                                                                                   |
 
 **Refuse to publish** when 1, 2, 3, 4, 6, 7, or 8 fail in a library file.
 Check 5 is a refusal condition for instances that must conform; report it as a
@@ -113,13 +113,13 @@ deviation is the only path to a warning.
 
 ## Reference load map
 
-| Task | Load |
-|---|---|
-| Token tiers, code syntax, scoping, modes, extended collections, styles binding | `references/variables-and-modes.md` |
-| Auto Layout flows, sizing, July 2026 layout version, spacing discipline | `references/auto-layout.md` |
-| Property types/keys, variant discipline, composition spectrum, slot contract + `limitViolations` | `references/properties-and-slots.md` |
-| File roles, library structure, release gate, deprecation lifecycle, validation-report shape | `references/governance-and-release.md` |
-| Sources, plan-limit/version date-stamps, corrections log, convention-vs-enforced list | `references/provenance-and-versions.md` |
+| Task                                                                                             | Load                                    |
+| ------------------------------------------------------------------------------------------------ | --------------------------------------- |
+| Token tiers, code syntax, scoping, modes, extended collections, styles binding                   | `references/variables-and-modes.md`     |
+| Auto Layout flows, sizing, July 2026 layout version, spacing discipline                          | `references/auto-layout.md`             |
+| Property types/keys, variant discipline, composition spectrum, slot contract + `limitViolations` | `references/properties-and-slots.md`    |
+| File roles, library structure, release gate, deprecation lifecycle, validation-report shape      | `references/governance-and-release.md`  |
+| Sources, plan-limit/version date-stamps, corrections log, convention-vs-enforced list            | `references/provenance-and-versions.md` |
 
 ## Examples
 

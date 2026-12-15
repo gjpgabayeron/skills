@@ -8,17 +8,17 @@ column) — safe for solo, not burdensome for a small team.
 
 ## Size matrix
 
-| Practice | Solo | Small (2–4) — default when unknown | Larger |
-|---|---|---|---|
-| Merge strategy for `.tscn` | Plain text; editor-first | Plain text + split scenes by owner; `.uid` driver if 4.4+; gdmerge only by explicit team choice | Driver (`.uid` or gdmerge) mandatory; scene-owner review required |
-| Ownership | `CODEOWNERS` optional (self) | `CODEOWNERS` for `project.godot`, `export_presets.cfg`, CI, autoload bootstrap | `CODEOWNERS` per area (features/scenes by folder) + required reviews |
-| LFS | Optional; still set up *early* if assets large (retrofit rewrites history) | Set up before first asset commits; document patterns | Mandatory patterns + quota owner |
-| Gates | Run ladder locally before push | Pre-commit fast subset + CI full ladder | CI required checks; no direct-to-main |
-| Engine upgrades | Own branch/PR to self | Dedicated upgrade PR; review `.import` diff | Upgrade branch + freeze window; backport discipline |
+| Practice                   | Solo                                                                       | Small (2–4) — default when unknown                                                              | Larger                                                               |
+| -------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Merge strategy for `.tscn` | Plain text; editor-first                                                   | Plain text + split scenes by owner; `.uid` driver if 4.4+; gdmerge only by explicit team choice | Driver (`.uid` or gdmerge) mandatory; scene-owner review required    |
+| Ownership                  | `CODEOWNERS` optional (self)                                               | `CODEOWNERS` for `project.godot`, `export_presets.cfg`, CI, autoload bootstrap                  | `CODEOWNERS` per area (features/scenes by folder) + required reviews |
+| LFS                        | Optional; still set up _early_ if assets large (retrofit rewrites history) | Set up before first asset commits; document patterns                                            | Mandatory patterns + quota owner                                     |
+| Gates                      | Run ladder locally before push                                             | Pre-commit fast subset + CI full ladder                                                         | CI required checks; no direct-to-main                                |
+| Engine upgrades            | Own branch/PR to self                                                      | Dedicated upgrade PR; review `.import` diff                                                     | Upgrade branch + freeze window; backport discipline                  |
 
 ## `CODEOWNERS` starter (adapt handles/areas)
 
-```
+```text
 /project.godot                 @owner
 /export_presets.cfg            @owner
 /.github/workflows/            @owner
@@ -29,7 +29,7 @@ column) — safe for solo, not burdensome for a small team.
 ```
 
 Rules: one accountable owner per sensitive path; `CODEOWNERS` describes
-*review ownership of operations surfaces*, not code authorship. Keep the
+_review ownership of operations surfaces_, not code authorship. Keep the
 file at repo root (or `.github/CODEOWNERS`) so GitHub enforces it.
 
 ## Scene ownership (the merge-conflict lever)

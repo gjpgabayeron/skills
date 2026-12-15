@@ -8,13 +8,13 @@ creating properties) defer to the host's execution skills (`figma-use`,
 
 ## Five property types
 
-| Property type | Controls | Use when | API note |
-|---|---|---|---|
-| **Variant** | Structural or visual alternatives (size, state, hierarchy, emphasis) | Only axes that genuinely change layout or colour | Finite semantic axes; keep axes orthogonal |
-| **Boolean** | Layer visibility — currently the only supported boolean-property behaviour (Figma-enforced) | Toggling an attribute without a variant per state | Attach via `visible` reference |
-| **Instance swap** | Swapping a nested component | Bounded single-instance slots; set `preferredValues` to curate candidates | Curation ≠ restriction: users can still pick non-preferred components |
-| **Text** | Editable copy | Labels, headings, anything that varies per instance | Linked to child text nodes via `characters` |
-| **Slot** | Heterogeneous content drop zone | Content the component must accept without knowing its shape | `SLOT`; configured via `slotSettings` (§ Slot configuration contract) |
+| Property type     | Controls                                                                                    | Use when                                                                  | API note                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Variant**       | Structural or visual alternatives (size, state, hierarchy, emphasis)                        | Only axes that genuinely change layout or colour                          | Finite semantic axes; keep axes orthogonal                            |
+| **Boolean**       | Layer visibility — currently the only supported boolean-property behaviour (Figma-enforced) | Toggling an attribute without a variant per state                         | Attach via `visible` reference                                        |
+| **Instance swap** | Swapping a nested component                                                                 | Bounded single-instance slots; set `preferredValues` to curate candidates | Curation ≠ restriction: users can still pick non-preferred components |
+| **Text**          | Editable copy                                                                               | Labels, headings, anything that varies per instance                       | Linked to child text nodes via `characters`                           |
+| **Slot**          | Heterogeneous content drop zone                                                             | Content the component must accept without knowing its shape               | `SLOT`; configured via `slotSettings` (§ Slot configuration contract) |
 
 Boolean **variables** are a different mechanism (layer visibility + variant
 mapping + prototyping expressions); boolean **component properties** control
@@ -87,11 +87,11 @@ code-side counterpart.
 Instance swap, variants, and slots are all component property types. They
 differ in **how much freedom** the instance is given.
 
-| Mechanism | Variability type | Permits | Prevents | Correct use |
-|---|---|---|---|---|
-| **Instance swap** | Bounded single-instance slot | Swapping one nested component from a curated set | Layout changes; multiple children | Icon, avatar, badge, single action slot |
-| **Variant** | Bounded semantic axis | Finite states/types (default/hover/disabled, sm/md/lg) | Arbitrary content addition | Action states, sizes, hierarchy levels |
-| **Slot** | Heterogeneous content | Adding, editing, resizing, rearranging arbitrary content without detaching | Nothing (boundable via `slotSettings`) | Card body, modal content, repeating lists, sidebar |
+| Mechanism         | Variability type             | Permits                                                                    | Prevents                               | Correct use                                        |
+| ----------------- | ---------------------------- | -------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------- |
+| **Instance swap** | Bounded single-instance slot | Swapping one nested component from a curated set                           | Layout changes; multiple children      | Icon, avatar, badge, single action slot            |
+| **Variant**       | Bounded semantic axis        | Finite states/types (default/hover/disabled, sm/md/lg)                     | Arbitrary content addition             | Action states, sizes, hierarchy levels             |
+| **Slot**          | Heterogeneous content        | Adding, editing, resizing, rearranging arbitrary content without detaching | Nothing (boundable via `slotSettings`) | Card body, modal content, repeating lists, sidebar |
 
 **Decision rule:** bounded single instance → instance swap; finite semantic
 axis → variant; heterogeneous content → slot. Variants manage state and type;
@@ -101,14 +101,14 @@ they are never a workaround for repeating content.
 
 Every slot must satisfy this contract. A slot without it is incomplete.
 
-| Contract element | API field |
-|---|---|
-| Stated intent (what belongs inside) | `description` on the SLOT property |
-| Preferred instances (curated approved components) | `preferredValues` |
-| Preferred-only enforcement (predictable misuse) | `allowPreferredValuesOnly: true` |
+| Contract element                                   | API field                                                                                                       |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Stated intent (what belongs inside)                | `description` on the SLOT property                                                                              |
+| Preferred instances (curated approved components)  | `preferredValues`                                                                                               |
+| Preferred-only enforcement (predictable misuse)    | `allowPreferredValuesOnly: true`                                                                                |
 | Child-count bounds (layout breaks outside a range) | `minChildren` / `maxChildren`; `null` = "not set" (docs wording; semantically no bound, equivalent to omitting) |
-| Empty-state visibility | `displayEmptyByDefault` |
-| Stretch behaviour | `stretchChildOnInsert` |
+| Empty-state visibility                             | `displayEmptyByDefault`                                                                                         |
+| Stretch behaviour                                  | `stretchChildOnInsert`                                                                                          |
 
 All fields are set through `editComponentProperty()` on the `SLOT` property.
 `preferredValues` and `description` are siblings in the options object, not

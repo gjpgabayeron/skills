@@ -2,7 +2,7 @@
 
 The shared standard every document under this skill obeys, whatever its
 type. Project conventions (precedence 2–3 in `SKILL.md`) override any rule
-here — adapt the *values* into the project's existing metadata place,
+here — adapt the _values_ into the project's existing metadata place,
 template, and directory.
 
 ## Classification first
@@ -10,14 +10,14 @@ template, and directory.
 Pick the type before picking sections. When two fit, the deciding question
 is in the right-hand column.
 
-| Type | Use when | Deciding question |
-|---|---|---|
-| ADR | One decision, already made, is being recorded | Is the choice settled and costly to reverse? |
-| RFC / design doc | A design is proposed and still open for debate | Does this need discussion *before* anyone decides? |
-| Spec | What must the system do, verifiably? | Are there testable requirements / acceptance criteria? |
-| Plan | How and in what order will agreed work happen? | Are there sequenced tasks with owners/files? |
+| Type                  | Use when                                                         | Deciding question                                        |
+| --------------------- | ---------------------------------------------------------------- | -------------------------------------------------------- |
+| ADR                   | One decision, already made, is being recorded                    | Is the choice settled and costly to reverse?             |
+| RFC / design doc      | A design is proposed and still open for debate                   | Does this need discussion _before_ anyone decides?       |
+| Spec                  | What must the system do, verifiably?                             | Are there testable requirements / acceptance criteria?   |
+| Plan                  | How and in what order will agreed work happen?                   | Are there sequenced tasks with owners/files?             |
 | Research report / PRD | Findings, or product outcomes without technical requirements yet | Universal rules only in v1 (PRD → lightweight Spec tier) |
-| Any other markdown | README, runbook, changelog, tutorial… | Universal rules only; no template here owns these |
+| Any other markdown    | README, runbook, changelog, tutorial…                            | Universal rules only; no template here owns these        |
 
 Wrong-type documents are the most common audit failure: a spec written as
 a narrative essay, a plan with no tasks, an ADR arguing a proposal that was
@@ -59,6 +59,7 @@ One regime, stated once per document that needs it:
 
   Prefer `MUST` for testable requirements; `SHOULD` only where deviation
   is acceptable, and then the rationale for deviating belongs in the text.
+
 - Everywhere else, plain words: "must" (required), "recommend" (advised),
   "can"/"optional" (allowed).
 - `shall` and lowercase normative `should` are banned in requirements —
@@ -73,12 +74,12 @@ universal frontmatter standard — this is the skill's minimal owned schema,
 not a site-system key set (never emit Docusaurus/MkDocs-specific keys
 unless the project already uses that system, and then its keys win).
 
-| Field | Rule |
-|---|---|
-| `status` | From the vocabulary table below. Required for new docs. |
-| `date` | Creation date, `YYYY-MM-DD`. Immutable. |
-| `owner` | Accountable person or team. Never invented — omit or ask. (ADRs use `decision-makers` instead; see `adr.md`.) |
-| `updated` | Optional, full tier only. Set only on material change (status, scope, decision) — not typos. |
+| Field                          | Rule                                                                                                                  |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `status`                       | From the vocabulary table below. Required for new docs.                                                               |
+| `date`                         | Creation date, `YYYY-MM-DD`. Immutable.                                                                               |
+| `owner`                        | Accountable person or team. Never invented — omit or ask. (ADRs use `decision-makers` instead; see `adr.md`.)         |
+| `updated`                      | Optional, full tier only. Set only on material change (status, scope, decision) — not typos.                          |
 | `supersedes` / `superseded-by` | Relative link or document ID of the predecessor/successor. Required when applicable; both directions kept consistent. |
 
 Title is the H1, never duplicated into a `title:` key unless the local
@@ -91,20 +92,20 @@ One core lifecycle, per-type extras. Values are lowercase single words;
 successor identity goes in `superseded-by`, never embedded in the status
 string.
 
-| Value | Meaning | ADR | RFC | Spec | Plan |
-|---|---|---|---|---|---|
-| `draft` | Being written, not yet reviewed | —¹ | ✓ | ✓ | ✓ |
-| `in-review` | Out for comment/decision | —¹ | ✓ | ✓ | ✓ |
-| `proposed` | Awaiting a decision (ADR records: covers draft/in-review) | ✓ | | | |
-| `accepted` | Decided / baselined; implementation may proceed | ✓ | ✓ | ✓ | |
-| `implemented` | Spec's requirements are delivered | | | ✓ | |
-| `active` | Work is executing against this plan | | | | ✓ |
-| `completed` | Plan executed; historical record | | | | ✓ |
-| `cancelled` | Plan will not be executed | | | | ✓ |
-| `rejected` | Formally considered and turned down | ✓ | ✓ | | |
-| `withdrawn` | Author pulled it before a decision (distinct from `rejected`) | | ✓ | | |
-| `deprecated` | No longer current; successors preferred | ✓ | ✓ | ✓ | ✓ |
-| `superseded` | Replaced by a linked successor document | ✓ | ✓ | ✓ | ✓ |
+| Value         | Meaning                                                       | ADR | RFC | Spec | Plan |
+| ------------- | ------------------------------------------------------------- | --- | --- | ---- | ---- |
+| `draft`       | Being written, not yet reviewed                               | —¹  | ✓   | ✓    | ✓    |
+| `in-review`   | Out for comment/decision                                      | —¹  | ✓   | ✓    | ✓    |
+| `proposed`    | Awaiting a decision (ADR records: covers draft/in-review)     | ✓   |     |      |      |
+| `accepted`    | Decided / baselined; implementation may proceed               | ✓   | ✓   | ✓    |      |
+| `implemented` | Spec's requirements are delivered                             |     |     | ✓    |      |
+| `active`      | Work is executing against this plan                           |     |     |      | ✓    |
+| `completed`   | Plan executed; historical record                              |     |     |      | ✓    |
+| `cancelled`   | Plan will not be executed                                     |     |     |      | ✓    |
+| `rejected`    | Formally considered and turned down                           | ✓   | ✓   |      |      |
+| `withdrawn`   | Author pulled it before a decision (distinct from `rejected`) |     | ✓   |      |      |
+| `deprecated`  | No longer current; successors preferred                       | ✓   | ✓   | ✓    | ✓    |
+| `superseded`  | Replaced by a linked successor document                       | ✓   | ✓   | ✓    | ✓    |
 
 ¹ ADRs created from an already-made decision start at `accepted`; an ADR
 recorded while the decision is pending is `proposed` until decided.
@@ -115,7 +116,7 @@ document never moves back to `draft` to hide its history — supersede it.
 ## Lifecycle by type
 
 - **ADR / accepted RFC — frozen records.** After acceptance, substantive
-  change means a *new* document that supersedes the old. Permitted edits
+  change means a _new_ document that supersedes the old. Permitted edits
   to the frozen record: status, successor links, typos, broken-link fixes.
 - **Spec — living until baselined, then controlled.** While `draft` /
   `in-review` it changes freely. Once `accepted`, material changes are
@@ -135,12 +136,12 @@ both directions.
 Suggested only — local convention wins, and existing files are never
 renamed to match. All filenames lowercase kebab-case.
 
-| Type | Suggested default when the project has none |
-|---|---|
-| ADR | `docs/adr/NNNN-slug.md` — see `adr.md` for lazy creation, scan-and-increment, multi-context placement |
-| RFC | `docs/rfcs/NNNN-slug.md`, same numbering discipline |
-| Spec | `docs/specs/<feature-slug>.md` |
-| Plan | Shares the spec's feature slug: `docs/specs/<feature-slug>-plan.md` beside its spec |
+| Type | Suggested default when the project has none                                                           |
+| ---- | ----------------------------------------------------------------------------------------------------- |
+| ADR  | `docs/adr/NNNN-slug.md` — see `adr.md` for lazy creation, scan-and-increment, multi-context placement |
+| RFC  | `docs/rfcs/NNNN-slug.md`, same numbering discipline                                                   |
+| Spec | `docs/specs/<feature-slug>.md`                                                                        |
+| Plan | Shares the spec's feature slug: `docs/specs/<feature-slug>-plan.md` beside its spec                   |
 
 Indexes: update an existing index whenever this skill adds or transitions
 a document it lists. Do not create a competing index, and do not create an

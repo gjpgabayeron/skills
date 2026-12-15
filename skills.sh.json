@@ -3,30 +3,22 @@
     {
       "name": "game-development",
       "description": "Game-development skills: engine project operations, tooling, and workflow governance.",
-      "skills": [
-        "operate-godot-projects"
-      ]
+      "skills": ["operate-godot-projects"]
     },
     {
       "name": "design-systems",
       "description": "Figma design-system governance: tokens, components, libraries, publishing.",
-      "skills": [
-        "govern-figma-design-systems"
-      ]
+      "skills": ["govern-figma-design-systems"]
     },
     {
       "name": "project-setup",
       "description": "Project initialization: Git, hooks, lint/format/typecheck, and CI baselines for Node/TypeScript/React and Rust projects.",
-      "skills": [
-        "init-scaffold"
-      ]
+      "skills": ["init-scaffold"]
     },
     {
       "name": "documentation",
       "description": "Markdown planning-document standards: ADRs, specs, implementation plans, and RFC/design docs.",
-      "skills": [
-        "standardize-markdown-docs"
-      ]
+      "skills": ["standardize-markdown-docs"]
     }
   ]
 }

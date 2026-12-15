@@ -8,18 +8,18 @@ without adopting either's mandated directory layout or workflow gates.
 
 ## Tiers
 
-| Section | Lightweight (~1 page) | Full |
-|---|---|---|
-| Context and scope | ✓ | ✓ |
-| Out of scope | ✓ (one line suffices) | ✓ |
-| User stories (prioritized P1/P2/P3) | — | ✓ |
-| Acceptance scenarios (`Given/When/Then`) | ✓ | ✓ |
-| Functional requirements (`FR-###`) | ✓ | ✓ |
-| Edge cases | ✓ | ✓ |
-| Success criteria (`SC-###`) | ✓ | ✓ |
-| Key entities / data | — | ✓ when data is shaped |
-| Assumptions and dependencies | — | ✓ |
-| Traceability (story → FR → scenario → SC) | — | ✓ |
+| Section                                   | Lightweight (~1 page) | Full                  |
+| ----------------------------------------- | --------------------- | --------------------- |
+| Context and scope                         | ✓                     | ✓                     |
+| Out of scope                              | ✓ (one line suffices) | ✓                     |
+| User stories (prioritized P1/P2/P3)       | —                     | ✓                     |
+| Acceptance scenarios (`Given/When/Then`)  | ✓                     | ✓                     |
+| Functional requirements (`FR-###`)        | ✓                     | ✓                     |
+| Edge cases                                | ✓                     | ✓                     |
+| Success criteria (`SC-###`)               | ✓                     | ✓                     |
+| Key entities / data                       | —                     | ✓ when data is shaped |
+| Assumptions and dependencies              | —                     | ✓                     |
+| Traceability (story → FR → scenario → SC) | —                     | ✓                     |
 
 Lightweight is for bugfixes and small, reversible changes. Escalate on the
 `SKILL.md` Step 0 triggers, not on document length.
@@ -34,18 +34,19 @@ Lightweight is for bugfixes and small, reversible changes. Escalate on the
   yet a requirement — rewrite or move it to prose context.
 - EARS phrasing guide (adapted to `MUST`, never `shall`):
 
-  | Pattern | Form |
-  |---|---|
-  | Ubiquitous | "The system MUST …" |
-  | Event-driven | "When ⟨trigger⟩, the system MUST …" |
-  | State-driven | "While ⟨state⟩, the system MUST …" |
-  | Optional feature | "Where ⟨feature flag/context⟩, the system MUST …" |
-  | Unwanted behaviour | "If ⟨undesired condition⟩, the system MUST …" |
+  | Pattern            | Form                                              |
+  | ------------------ | ------------------------------------------------- |
+  | Ubiquitous         | "The system MUST …"                               |
+  | Event-driven       | "When ⟨trigger⟩, the system MUST …"               |
+  | State-driven       | "While ⟨state⟩, the system MUST …"                |
+  | Optional feature   | "Where ⟨feature flag/context⟩, the system MUST …" |
+  | Unwanted behaviour | "If ⟨undesired condition⟩, the system MUST …"     |
 
   EARS fits behavioural requirements. Constraints and measurable quality
   levels are stated as `MUST` with the metric ("MUST respond within
   200 ms at p95 under ⟨load⟩") or as `SC-###` criteria — not forced into
   clause patterns.
+
 - Ambiguity is marked, never papered over: inline
   `NEEDS CLARIFICATION: <question>` plus an entry under Unresolved
   questions. Never invent the answer to make the template look complete.

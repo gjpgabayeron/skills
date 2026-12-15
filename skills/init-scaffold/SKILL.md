@@ -1,6 +1,6 @@
 ---
 name: init-scaffold
-description: "Initialize project operations for new or existing Node/TypeScript/React and Rust repositories: detect the current state, initialise Git when absent, and add only the missing baseline — .gitignore/.editorconfig, commitlint and Git hooks, lint/format/typecheck wiring, and GitHub Actions CI that runs the same local commands. Use alongside create-vite/create-next-app/cargo new, when asked to scaffold or set up a new project or repo, initialise Git for a project, or add standard CI, commitlint, hooks, linting, formatting, or typecheck gates to a Node/TypeScript/React or Rust project — greenfield or retrofit, never generating application code. Do not use for building apps, UI, or skills from scratch, for Godot projects (use operate-godot-projects), or to audit an existing setup you are not asked to build."
+description: 'Initialize project operations for new or existing Node/TypeScript/React and Rust repositories: detect the current state, initialise Git when absent, and add only the missing baseline — .gitignore/.editorconfig, commitlint and Git hooks, lint/format/typecheck wiring, and GitHub Actions CI that runs the same local commands. Use alongside create-vite/create-next-app/cargo new, when asked to scaffold or set up a new project or repo, initialise Git for a project, or add standard CI, commitlint, hooks, linting, formatting, or typecheck gates to a Node/TypeScript/React or Rust project — greenfield or retrofit, never generating application code. Do not use for building apps, UI, or skills from scratch, for Godot projects (use operate-godot-projects), or to audit an existing setup you are not asked to build.'
 license: MIT
 ---
 
@@ -39,23 +39,23 @@ first commit only on explicit opt-in, push never.
 
 ## Step 0 — Detect before writing (always)
 
-| Signal | File / probe | What it decides |
-|---|---|---|
-| Git state | `git rev-parse --is-inside-work-tree`, current branch, remotes | Init needed? Nested-repo risk? CI provider? |
-| Existing baseline | `.gitignore`, `.editorconfig`, PR template, `.github/workflows/` | What to merge vs add; duplicate-workflow risk |
-| Hosting remote | `git remote -v` host | GitHub Actions applies, or stop-and-ask (Workflow B) |
-| Node manager | `packageManager`/`devEngines` field, then lockfile (`pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `bun.lock*`) | Frozen-install and CI-cache form; multiple lockfiles = surface conflict, ask |
-| Node version | `.nvmrc`, `.node-version`, `engines`, `devEngines.runtime`, `volta` | The one version source of truth; CI mirrors it |
-| TypeScript | `typescript` dep major, `tsconfig*.json` chain | Greenfield/retrofit strictness path; TS 6 default-breaks (⚠) |
-| React framework | In precedence order: `next` dep → `react-router` + `@react-router/dev` → `@remix-run/*` → `vite` → `react-scripts` | Which reference branch applies; legacy = report-only |
-| Existing Node gates | ESLint/Prettier/Biome config, Husky/commitlint/lint-staged, package scripts (`typecheck`, `lint`, `format`, `test`, `build`) | Skip configured, keep deliberate alternatives, fill gaps only |
-| Rust shape | `Cargo.toml`, `cargo metadata --format-version=1 --no-deps` when Cargo exists | Workspace vs crate, root, resolved target dir, edition, `rust-version` |
-| Rust pin | `rust-toolchain.toml` / `rust-toolchain` | Respect untouched; CI installs what it says |
-| Hybrid (Tauri-pattern) | `src-tauri/tauri.conf.json` **plus** `tauri`/`tauri-build` in `src-tauri/Cargo.toml` (`@tauri-apps/*` deps corroborate, never suffice alone) | Compose Node + Rust references; framework config deferred |
-| Domain deferral | `project.godot` present | Stop: Godot → `operate-godot-projects` |
-| Platform | OS/shell of the session | Load `references/windows-powershell.md` on win32 |
+| Signal                 | File / probe                                                                                                                                 | What it decides                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Git state              | `git rev-parse --is-inside-work-tree`, current branch, remotes                                                                               | Init needed? Nested-repo risk? CI provider?                                  |
+| Existing baseline      | `.gitignore`, `.editorconfig`, PR template, `.github/workflows/`                                                                             | What to merge vs add; duplicate-workflow risk                                |
+| Hosting remote         | `git remote -v` host                                                                                                                         | GitHub Actions applies, or stop-and-ask (Workflow B)                         |
+| Node manager           | `packageManager`/`devEngines` field, then lockfile (`pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `bun.lock*`)                         | Frozen-install and CI-cache form; multiple lockfiles = surface conflict, ask |
+| Node version           | `.nvmrc`, `.node-version`, `engines`, `devEngines.runtime`, `volta`                                                                          | The one version source of truth; CI mirrors it                               |
+| TypeScript             | `typescript` dep major, `tsconfig*.json` chain                                                                                               | Greenfield/retrofit strictness path; TS 6 default-breaks (⚠)                 |
+| React framework        | In precedence order: `next` dep → `react-router` + `@react-router/dev` → `@remix-run/*` → `vite` → `react-scripts`                           | Which reference branch applies; legacy = report-only                         |
+| Existing Node gates    | ESLint/Prettier/Biome config, Husky/commitlint/lint-staged, package scripts (`typecheck`, `lint`, `format`, `test`, `build`)                 | Skip configured, keep deliberate alternatives, fill gaps only                |
+| Rust shape             | `Cargo.toml`, `cargo metadata --format-version=1 --no-deps` when Cargo exists                                                                | Workspace vs crate, root, resolved target dir, edition, `rust-version`       |
+| Rust pin               | `rust-toolchain.toml` / `rust-toolchain`                                                                                                     | Respect untouched; CI installs what it says                                  |
+| Hybrid (Tauri-pattern) | `src-tauri/tauri.conf.json` **plus** `tauri`/`tauri-build` in `src-tauri/Cargo.toml` (`@tauri-apps/*` deps corroborate, never suffice alone) | Compose Node + Rust references; framework config deferred                    |
+| Domain deferral        | `project.godot` present                                                                                                                      | Stop: Godot → `operate-godot-projects`                                       |
+| Platform               | OS/shell of the session                                                                                                                      | Load `references/windows-powershell.md` on win32                             |
 
-*Done when:* the detected state is stated from file evidence, absent and
+_Done when:_ the detected state is stated from file evidence, absent and
 contradictory signals are listed, and no decision the repo already answers
 gets re-asked. Ask one consequential question at a time only for genuinely
 absent decisions (greenfield package manager, non-GitHub CI, overwrites,
@@ -91,7 +91,7 @@ retrofit strict-flag opt-ins, Rust-only Cocogitto install).
    (`references/ci-github-actions.md`).
 5. Verify via Workflow D.
 
-*Done when:* baseline files exist, gates ran (or their absence is reported),
+_Done when:_ baseline files exist, gates ran (or their absence is reported),
 and `git status` shows the staged additions.
 
 ### B. Retrofit an existing project
@@ -105,7 +105,7 @@ and `git status` shows the staged additions.
    `references/roadmap-and-expansion.md`. Never transplant another stack's
    tooling rules by analogy.
 
-*Done when:* every pre-existing file is either untouched or shown in the
+_Done when:_ every pre-existing file is either untouched or shown in the
 approved plan, and pre-existing failures are reported as findings — never
 hidden by weakening a profile to pass.
 
@@ -119,7 +119,7 @@ hidden by weakening a profile to pass.
    step the framework itself defines); defer all framework behaviour config
    to the framework's own tooling and docs.
 
-*Done when:* both ecosystems' local gates ran and each workflow mirrors its
+_Done when:_ both ecosystems' local gates ran and each workflow mirrors its
 local commands.
 
 ### D. Verify and hand off
@@ -134,34 +134,34 @@ local commands.
 3. Offer the first commit as an explicit opt-in (conventional message, e.g.
    `chore: initial project setup`); stage only the agreed files. Never push.
 
-*Done when:* the user can see precisely what exists, what was verified, and
+_Done when:_ the user can see precisely what exists, what was verified, and
 what remains a known gap.
 
 ## Reference load map
 
-| Task | Load |
-|---|---|
-| Git init-if-absent, default branch, ignore/editorconfig merging, PR template, opt-in first commit | `references/git-baseline.md` |
-| Package-manager/Node-version detection, Corepack nuance, tsconfig strict greenfield vs retrofit, TS 6 breaks | `references/node-typescript.md` |
-| Framework detection precedence; Next.js vs Vite vs React Router lint wiring; CRA/Remix legacy handling | `references/react-web.md` |
-| ESLint flat + type-aware linting, Prettier pinning, Biome-alternative rule, Husky/lint-staged/commitlint wiring | `references/node-lint-format-hooks.md` |
-| Cargo probe, rustfmt/Clippy baselines, toolchain pin, Cargo.lock/target policy, Rust-only Cocogitto option | `references/rust-operations.md` |
-| Per-ecosystem GitHub Actions assembly, frozen installs, caching rules, matrix principle, verify-majors-at-scaffold-time | `references/ci-github-actions.md` |
-| win32 sessions: pwsh quoting, paths with spaces, POSIX-sh hook files on Windows, EOL mechanism | `references/windows-powershell.md` |
-| Unsupported stack encountered, or planning support for another stack/language | `references/roadmap-and-expansion.md` |
-| Version applicability, primary sources, ⚠ re-verify list, corrections log | `references/provenance-and-versions.md` |
+| Task                                                                                                                    | Load                                    |
+| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Git init-if-absent, default branch, ignore/editorconfig merging, PR template, opt-in first commit                       | `references/git-baseline.md`            |
+| Package-manager/Node-version detection, Corepack nuance, tsconfig strict greenfield vs retrofit, TS 6 breaks            | `references/node-typescript.md`         |
+| Framework detection precedence; Next.js vs Vite vs React Router lint wiring; CRA/Remix legacy handling                  | `references/react-web.md`               |
+| ESLint flat + type-aware linting, Prettier pinning, Biome-alternative rule, Husky/lint-staged/commitlint wiring         | `references/node-lint-format-hooks.md`  |
+| Cargo probe, rustfmt/Clippy baselines, toolchain pin, Cargo.lock/target policy, Rust-only Cocogitto option              | `references/rust-operations.md`         |
+| Per-ecosystem GitHub Actions assembly, frozen installs, caching rules, matrix principle, verify-majors-at-scaffold-time | `references/ci-github-actions.md`       |
+| win32 sessions: pwsh quoting, paths with spaces, POSIX-sh hook files on Windows, EOL mechanism                          | `references/windows-powershell.md`      |
+| Unsupported stack encountered, or planning support for another stack/language                                           | `references/roadmap-and-expansion.md`   |
+| Version applicability, primary sources, ⚠ re-verify list, corrections log                                               | `references/provenance-and-versions.md` |
 
 ## Assets (adapt after detection — never copy blind)
 
-| Asset | Use when |
-|---|---|
-| `assets/gitignore-node.template` | Node/TS/React ignore rules (merge into existing) |
-| `assets/gitignore-rust.template` | Rust target-dir ignore |
-| `assets/editorconfig.template` | Repo-wide editor rules (merge into existing) |
-| `assets/github-actions-node.yml` | Starting the Node CI workflow (verify action majors first) |
-| `assets/github-actions-rust.yml` | Starting the Rust CI workflow (pick one toolchain route) |
-| `assets/pull_request_template.md` | PR template when none exists |
-| `assets/rust-toolchain.toml` | Greenfield Rust toolchain pin |
+| Asset                             | Use when                                                   |
+| --------------------------------- | ---------------------------------------------------------- |
+| `assets/gitignore-node.template`  | Node/TS/React ignore rules (merge into existing)           |
+| `assets/gitignore-rust.template`  | Rust target-dir ignore                                     |
+| `assets/editorconfig.template`    | Repo-wide editor rules (merge into existing)               |
+| `assets/github-actions-node.yml`  | Starting the Node CI workflow (verify action majors first) |
+| `assets/github-actions-rust.yml`  | Starting the Rust CI workflow (pick one toolchain route)   |
+| `assets/pull_request_template.md` | PR template when none exists                               |
+| `assets/rust-toolchain.toml`      | Greenfield Rust toolchain pin                              |
 
 ## Examples
 

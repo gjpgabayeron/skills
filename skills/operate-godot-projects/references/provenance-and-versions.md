@@ -7,14 +7,14 @@ version and current upstream before relying on them.
 
 ## Version landscape (Dec 2026)
 
-| Version | Status (Dec 2026) | Notes for this skill |
-|---|---|---|
-| 4.8-stable | Latest (10 Dec 2026) | C# targets `net10.0`; stretch default `canvas_items`/`expand` |
-| 4.7.2 | Supported (18 Aug 2026) | New-project defaults changed; `show_focus_state_on_pointer_event` renamed in |
-| 4.6 | Supported (partial) | Focus decoupling landed (godotengine/godot#110250) |
-| 4.5 / 4.4 / 4.3 | End-of-life | Legacy-annotated only: 4.4 introduced `.uid` sidecars; 4.5 has no `.uid`→4.4 rule below it |
-| 4.9 (master) | In development (est. Q2/Q3 2027) | Treat master claims as unstable |
-| 3.6.3 | Supported, **out of scope** | Different syntax/APIs — this skill must refuse to apply 4.x advice |
+| Version         | Status (Dec 2026)                | Notes for this skill                                                                       |
+| --------------- | -------------------------------- | ------------------------------------------------------------------------------------------ |
+| 4.8-stable      | Latest (10 Dec 2026)             | C# targets `net10.0`; stretch default `canvas_items`/`expand`                              |
+| 4.7.2           | Supported (18 Aug 2026)          | New-project defaults changed; `show_focus_state_on_pointer_event` renamed in               |
+| 4.6             | Supported (partial)              | Focus decoupling landed (godotengine/godot#110250)                                         |
+| 4.5 / 4.4 / 4.3 | End-of-life                      | Legacy-annotated only: 4.4 introduced `.uid` sidecars; 4.5 has no `.uid`→4.4 rule below it |
+| 4.9 (master)    | In development (est. Q2/Q3 2027) | Treat master claims as unstable                                                            |
+| 3.6.3           | Supported, **out of scope**      | Different syntax/APIs — this skill must refuse to apply 4.x advice                         |
 
 Detection: `project.godot` → `config/features` is authoritative; editor
 `--version` on the machine may differ — report mismatches as findings.
@@ -59,7 +59,7 @@ Detection: `project.godot` → `config/features` is authoritative; editor
 5. Export template paths are per-OS (Linux path commonly misquoted as
    universal). `--import` precedes script/check runs on fresh clones;
    4.3+ `--export-*` auto-imports (earlier versions don't).
-6. Viewport 1920×1080/`canvas_items`/`expand` is a docs *recipe*, not a
+6. Viewport 1920×1080/`canvas_items`/`expand` is a docs _recipe_, not a
    default; defaults: ≤4.6 new projects `disabled`/`keep`, ≥4.7
    `canvas_items`/`expand`; existing projects keep stored values.
 7. PCK encryption needs custom templates; `godot.gdkey` is a private key;

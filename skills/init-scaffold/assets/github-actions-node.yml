@@ -19,7 +19,7 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     env:
-      HUSKY: "0"
+      HUSKY: '0'
     steps:
       - uses: actions/checkout@v<VERIFY-MAJOR>
 

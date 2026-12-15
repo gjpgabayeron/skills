@@ -8,13 +8,13 @@ table is updated in the same change.
 
 ## Status (Dec 2026)
 
-| Stack | Status | Scope |
-|---|---|---|
-| Node / TypeScript (React web: Vite, Next.js; React Router framework) | **Supported (v1)** | Ops baseline per `node-typescript.md`, `react-web.md`, `node-lint-format-hooks.md` |
-| Rust | **Supported (v1)** | Ops baseline only per `rust-operations.md` (no app generation) |
-| Python | Candidate — evaluate, not promised | Likely shape: `uv`/venv detection, formatter+lint wiring (`ruff`), typecheck, hooks, CI. Tool choices are *not* settled until the gate procedure below runs |
-| Go | Candidate — evaluate, not promised | Likely shape: `gofmt`/`go vet` or `golangci-lint` wiring, module-aware CI. Same caveat |
-| JVM, .NET, PHP, Elixir/Erlang, mobile/native toolchains, others | Unscheduled | Revisit only when the maintainer has repeated real projects in the stack |
+| Stack                                                                | Status                             | Scope                                                                                                                                                       |
+| -------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node / TypeScript (React web: Vite, Next.js; React Router framework) | **Supported (v1)**                 | Ops baseline per `node-typescript.md`, `react-web.md`, `node-lint-format-hooks.md`                                                                          |
+| Rust                                                                 | **Supported (v1)**                 | Ops baseline only per `rust-operations.md` (no app generation)                                                                                              |
+| Python                                                               | Candidate — evaluate, not promised | Likely shape: `uv`/venv detection, formatter+lint wiring (`ruff`), typecheck, hooks, CI. Tool choices are _not_ settled until the gate procedure below runs |
+| Go                                                                   | Candidate — evaluate, not promised | Likely shape: `gofmt`/`go vet` or `golangci-lint` wiring, module-aware CI. Same caveat                                                                      |
+| JVM, .NET, PHP, Elixir/Erlang, mobile/native toolchains, others      | Unscheduled                        | Revisit only when the maintainer has repeated real projects in the stack                                                                                    |
 
 ## Behaviour today for unsupported stacks
 
@@ -74,6 +74,6 @@ Driven by the repository's authoring standard (§1 differentiation gate):
   revisable when gate 1 evidence says otherwise.
 - One stack per change: each addition is reviewable, revertible, and its
   trigger surface never grows by more than one stack at a time.
-- If a gate fails mid-evaluation, record *which* gate and why in the
+- If a gate fails mid-evaluation, record _which_ gate and why in the
   session report, and leave this table unchanged. A failed evaluation is a
   successful outcome of the gate, not wasted work.

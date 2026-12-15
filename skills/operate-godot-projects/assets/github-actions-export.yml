@@ -7,12 +7,12 @@ name: export
 
 on:
   push:
-    tags: ["v*"]
+    tags: ['v*']
   workflow_dispatch:
 
 env:
   # TODO: exact editor version, e.g. "4.8.0" (setup-godot wants full x.y.z).
-  GODOT_VERSION: "4.8.0"
+  GODOT_VERSION: '4.8.0'
 
 jobs:
   export:

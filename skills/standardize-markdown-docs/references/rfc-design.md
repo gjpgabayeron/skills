@@ -15,16 +15,16 @@ proposal gets accepted locally.
 
 ## Skeleton
 
-| Section | Lightweight | Full | Purpose |
-|---|---|---|---|
-| Summary | ✓ | ✓ | The proposal in a paragraph; a reader who stops here knows what is asked |
-| Motivation | ✓ | ✓ | The problem, why now, cost of doing nothing |
-| Goals / Non-goals | ✓ | ✓ | Non-goals are plausible goals explicitly excluded — not negated goals ("shouldn't crash" is not a non-goal) |
-| Proposal | ✓ | ✓ | The design itself |
-| Alternatives considered | ✓ | ✓ | Genuine alternatives and why they lost; "do nothing" included |
-| Drawbacks / risks | — | ✓ | Honest costs, including cross-cutting ones (security, privacy, observability) |
-| Unresolved questions | ✓ | ✓ | Open issues blocking or not blocking acceptance — labelled each way |
-| Future possibilities | — | ✓ | Deliberately deferred follow-ups, so they stop haunting the present decision |
+| Section                 | Lightweight | Full | Purpose                                                                                                     |
+| ----------------------- | ----------- | ---- | ----------------------------------------------------------------------------------------------------------- |
+| Summary                 | ✓           | ✓    | The proposal in a paragraph; a reader who stops here knows what is asked                                    |
+| Motivation              | ✓           | ✓    | The problem, why now, cost of doing nothing                                                                 |
+| Goals / Non-goals       | ✓           | ✓    | Non-goals are plausible goals explicitly excluded — not negated goals ("shouldn't crash" is not a non-goal) |
+| Proposal                | ✓           | ✓    | The design itself                                                                                           |
+| Alternatives considered | ✓           | ✓    | Genuine alternatives and why they lost; "do nothing" included                                               |
+| Drawbacks / risks       | —           | ✓    | Honest costs, including cross-cutting ones (security, privacy, observability)                               |
+| Unresolved questions    | ✓           | ✓    | Open issues blocking or not blocking acceptance — labelled each way                                         |
+| Future possibilities    | —           | ✓    | Deliberately deferred follow-ups, so they stop haunting the present decision                                |
 
 ## The Proposal section
 

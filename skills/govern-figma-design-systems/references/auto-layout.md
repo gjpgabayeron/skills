@@ -17,11 +17,11 @@ Gap nuance (Figma-enforced): Grid exposes separate row-gap and column-gap.
 Horizontal/vertical flows expose both axes of gap only when Wrap is on;
 without Wrap there is effectively the single flow-axis gap.
 
-| Sizing rule | Behaviour | Use for |
-|---|---|---|
-| **Hug contents** | Shrinks or grows to fit children; only on auto-layout frames | Buttons, tags, labels — sized by content |
+| Sizing rule        | Behaviour                                                                                           | Use for                                        |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| **Hug contents**   | Shrinks or grows to fit children; only on auto-layout frames                                        | Buttons, tags, labels — sized by content       |
 | **Fill container** | Expands into space left after padding, gaps, fixed siblings; only on children of auto-layout frames | Flexible-width elements in a responsive parent |
-| **Fixed** | Keeps its size regardless of children | Dimensions that must not change |
+| **Fixed**          | Keeps its size regardless of children                                                               | Dimensions that must not change                |
 
 ## The July 2026 layout version (Figma-enforced; ⚠ date-stamped)
 

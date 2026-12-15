@@ -15,7 +15,7 @@ of scope — cross-reference a pattern skill (e.g. GodotPrompter's
   script beside it) — they overlap in practice.
 - ⚠ Audit rule: **follow the existing layout**; never impose one.
   Grouping purely by file type (`scripts/`, `scenes/`, `sprites/` silos) is
-  a common anti-pattern for *new* structure (features scatter), but if the
+  a common anti-pattern for _new_ structure (features scatter), but if the
   repo already uses it, don't restructure unasked.
 - Detection signals: folder names, where `class_name` scripts live, where
   tests sit relative to code, whether scenes reference scripts in the same
@@ -24,7 +24,7 @@ of scope — cross-reference a pattern skill (e.g. GodotPrompter's
 
 ## Scene operations audit points
 
-Pattern *teaching* is out of scope; these are the ops-relevant facts:
+Pattern _teaching_ is out of scope; these are the ops-relevant facts:
 
 - Scenes are the unit of ownership/versioning: one root node per scene file,
   composition via instanced child scenes (call down, signal up). Deep
@@ -50,12 +50,12 @@ Pattern *teaching* is out of scope; these are the ops-relevant facts:
 - ⚠ Official docs warn: **never `free()`/`queue_free()` an autoload at
   runtime** (can crash the engine). Hide, disable processing, or reset
   state instead.
-- ⚠ `Engine.register_singleton()` is a *different* mechanism (engine-level
+- ⚠ `Engine.register_singleton()` is a _different_ mechanism (engine-level
   singleton registry, used by platform/plugin code). Unregistering does
   not free the instance — unregister **and** free, in that order, and only
   for things you registered yourself.
 - Order fragility: if autoload B's `_ready` expects autoload A initialised,
-  that coupling is implicit. When *adding* autoloads to a project whose
+  that coupling is implicit. When _adding_ autoloads to a project whose
   order matters, propose a single bootstrap autoload that initialises
   subsystems explicitly — and ask first (decision point, never silent).
 - `PROCESS_MODE_ALWAYS` lets a node run while the tree is paused (menus,

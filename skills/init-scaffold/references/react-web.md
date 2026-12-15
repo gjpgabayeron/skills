@@ -6,14 +6,14 @@ run on Vite, so plain-Vite markers are tested **last**.
 
 ## Detection precedence
 
-| Framework | Decisive markers |
-|---|---|
-| Next.js | `next` dep; `next.config.{js,mjs,ts}` (`.cjs`/`.cts` unsupported upstream); `app/` or `pages/`; `next build` scripts |
+| Framework                                  | Decisive markers                                                                                                                                                                                                            |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js                                    | `next` dep; `next.config.{js,mjs,ts}` (`.cjs`/`.cts` unsupported upstream); `app/` or `pages/`; `next build` scripts                                                                                                        |
 | React Router framework (Remix's successor) | `react-router` **and** `@react-router/dev`; `vite.config.*` calling `reactRouter()`; `app/routes.ts`. `react-router.config.ts` is optional — its absence does not rule framework mode out; the Vite plugin + dev dep decide |
-| Remix v2 (legacy) | `@remix-run/*` deps, Remix Vite plugin |
-| Vite SPA (plain) | `vite` + usually `@vitejs/plugin-react`; root `index.html` with module entry script |
-| CRA (legacy) | `react-scripts` dep, `public/index.html`, no vite/next config |
-| React Router as library | `react-router` **without** `@react-router/dev`/plugin → treat as Vite SPA, never framework mode |
+| Remix v2 (legacy)                          | `@remix-run/*` deps, Remix Vite plugin                                                                                                                                                                                      |
+| Vite SPA (plain)                           | `vite` + usually `@vitejs/plugin-react`; root `index.html` with module entry script                                                                                                                                         |
+| CRA (legacy)                               | `react-scripts` dep, `public/index.html`, no vite/next config                                                                                                                                                               |
+| React Router as library                    | `react-router` **without** `@react-router/dev`/plugin → treat as Vite SPA, never framework mode                                                                                                                             |
 
 ⚠ Dec 2026 snapshot: Create React App is in long-term stasis upstream
 ("we recommend that you migrate"). Frameworks below the Vite row are

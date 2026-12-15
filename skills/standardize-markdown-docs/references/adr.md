@@ -40,8 +40,8 @@ The whole document:
 {1–3 sentences: what's the context, what did we decide, and why.}
 ```
 
-That's it. An ADR can be a single paragraph. The value is recording *that*
-a decision was made and *why*, not filling out sections.
+That's it. An ADR can be a single paragraph. The value is recording _that_
+a decision was made and _why_, not filling out sections.
 
 Leave-out guidance (upstream format gives none): target ≤ ~150 words of
 body. Detail beyond that — option analysis, diagrams, rollout mechanics —
@@ -71,13 +71,13 @@ non-obvious downstream effects need calling out.
 
 ## Frontmatter and status (improvement over upstream's none)
 
-| Field | Rule |
-|---|---|
-| `status` | `proposed` (decision pending; covers draft/in-review) \| `accepted` (made — the usual creation state) \| `rejected` (formally considered, turned down) \| `deprecated` \| `superseded` |
-| `date` | Creation date `YYYY-MM-DD`, immutable |
-| `decision-makers` | Full tier only. People/roles who decided. Never invented. |
-| `updated` | Full tier only, material changes only |
-| `superseded-by` | Link or `ADR-NNNN` of the successor; set with `superseded` |
+| Field             | Rule                                                                                                                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`          | `proposed` (decision pending; covers draft/in-review) \| `accepted` (made — the usual creation state) \| `rejected` (formally considered, turned down) \| `deprecated` \| `superseded` |
+| `date`            | Creation date `YYYY-MM-DD`, immutable                                                                                                                                                  |
+| `decision-makers` | Full tier only. People/roles who decided. Never invented.                                                                                                                              |
+| `updated`         | Full tier only, material changes only                                                                                                                                                  |
+| `superseded-by`   | Link or `ADR-NNNN` of the successor; set with `superseded`                                                                                                                             |
 
 No `owner` field for ADRs — decision-makers replaces it. No
 `consulted`/`informed` unless the project already tracks people that way.

@@ -24,16 +24,16 @@ Boolean. The Plugin API's resolved-type union is wider — six values:
   to a true/false variant property. They cannot be applied directly to a
   Boolean component property — use a variant property instead.
 - Boolean/other variables in **expressions and conditionals** are a
-  *prototyping* feature (Set variable / Conditional prototype actions). That
+  _prototyping_ feature (Set variable / Conditional prototype actions). That
   is not design-canvas conditional logic and is out of this skill's scope
   (near-miss trigger).
 
 ## Three tiers (convention)
 
-| Tier | Role | Example | Binding rule |
-|---|---|---|---|
-| **Primitives** | Raw values, no semantic meaning | `color/blue/600: #006BD9`, `space/4x: 16px` | Never bound to a layer; scoped out of every picker |
-| **Semantic** | Purpose-driven alias of a primitive | `color/action/primary` → `color/blue/600` | The tier designers and components bind to |
+| Tier                     | Role                                  | Example                                      | Binding rule                                               |
+| ------------------------ | ------------------------------------- | -------------------------------------------- | ---------------------------------------------------------- |
+| **Primitives**           | Raw values, no semantic meaning       | `color/blue/600: #006BD9`, `space/4x: 16px`  | Never bound to a layer; scoped out of every picker         |
+| **Semantic**             | Purpose-driven alias of a primitive   | `color/action/primary` → `color/blue/600`    | The tier designers and components bind to                  |
 | **Component** (optional) | Exact mapping to a component property | `button/background` → `color/action/primary` | Enterprise scale; each tier references only the tier below |
 
 **Alias chain (convention):** semantic aliases primitive, component aliases

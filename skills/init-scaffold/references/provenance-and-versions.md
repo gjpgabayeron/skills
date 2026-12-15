@@ -46,20 +46,20 @@ and action tags drift monthly.
 
 ## Date-stamped snapshot (⚠ re-verify before relying)
 
-| Claim | Snapshot (Dec 2026) |
-|---|---|
-| TypeScript 6 defaults | `strict: true`; `types: []` (no auto-`@types`); `rootDir` = config dir; legacy options removed |
-| typescript-eslint support | TS `>=4.8.4 <6.1.0`; TS 7 unsupported |
-| ESLint | v10 is flat-config only |
-| eslint-plugin-react peers | Latest compatible with ESLint ≤9.x range; ESLint 10 uncovered |
-| react-hooks v7 recommended | Includes React Compiler rules, not hooks-only |
-| Next.js lint | `next lint` removed (16); build does not lint |
-| pnpm × Corepack | pnpm docs: don't use Corepack to manage pnpm; Corepack absent from Node ≥25 bundles |
-| setup-node / checkout majors | Examples across official docs cite v4–v7; setup-node latest v7 |
-| Biome | Type-aware set smaller than typescript-eslint; TS support claimed through 5.9 |
-| rustfmt | `style_edition = "2027"` requires nightly; unstable options ignored on stable |
-| Clippy config | `clippy.toml` unstable / may be deprecated |
-| Toolchain actions | `actions-rs` archived (2023); setup-rust-toolchain v2 honours pin files; dtolnay active third-party |
+| Claim                        | Snapshot (Dec 2026)                                                                                 |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| TypeScript 6 defaults        | `strict: true`; `types: []` (no auto-`@types`); `rootDir` = config dir; legacy options removed      |
+| typescript-eslint support    | TS `>=4.8.4 <6.1.0`; TS 7 unsupported                                                               |
+| ESLint                       | v10 is flat-config only                                                                             |
+| eslint-plugin-react peers    | Latest compatible with ESLint ≤9.x range; ESLint 10 uncovered                                       |
+| react-hooks v7 recommended   | Includes React Compiler rules, not hooks-only                                                       |
+| Next.js lint                 | `next lint` removed (16); build does not lint                                                       |
+| pnpm × Corepack              | pnpm docs: don't use Corepack to manage pnpm; Corepack absent from Node ≥25 bundles                 |
+| setup-node / checkout majors | Examples across official docs cite v4–v7; setup-node latest v7                                      |
+| Biome                        | Type-aware set smaller than typescript-eslint; TS support claimed through 5.9                       |
+| rustfmt                      | `style_edition = "2027"` requires nightly; unstable options ignored on stable                       |
+| Clippy config                | `clippy.toml` unstable / may be deprecated                                                          |
+| Toolchain actions            | `actions-rs` archived (2023); setup-rust-toolchain v2 honours pin files; dtolnay active third-party |
 
 ## Corrections log (package claims → verified form, Dec 2026)
 

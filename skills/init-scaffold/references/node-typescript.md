@@ -16,7 +16,7 @@ Multiple lockfiles or a pin/lockfile mismatch: surface the conflict and ask —
 don't pick by guess. Respect an existing Corepack/`packageManager` pin as
 configured. ⚠ Dec 2026 snapshot: Corepack ships with Node up to (not
 including) 25 and must be installed manually beyond it, and pnpm's own CI
-docs currently say not to route pnpm through Corepack — so for a *new* pnpm
+docs currently say not to route pnpm through Corepack — so for a _new_ pnpm
 project do not impose Corepack; install pnpm natively and let
 `references/ci-github-actions.md` pick exactly one CI setup path. Re-verify
 both facts at scaffold time (`references/provenance-and-versions.md`).

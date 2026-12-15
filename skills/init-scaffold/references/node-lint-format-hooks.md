@@ -14,7 +14,7 @@ lint layers (Next/React plugin specifics) are in `react-web.md`.
   avoid TS config files on greenfield unless the project already uses one.
 - Install set (disclose before installing): `eslint`, `@eslint/js`,
   `typescript`, `typescript-eslint`. Greenfield base: `tseslint.configs
-  .recommendedTypeChecked` with `parserOptions.projectService: true`
+.recommendedTypeChecked` with `parserOptions.projectService: true`
   (type-aware). `strictTypeChecked` is the stricter opt-in. Retrofit
   fallback: plain `recommended` (no type-aware rules) when the codebase
   can't yet bear type-aware cost — say which was chosen and why.
@@ -39,7 +39,7 @@ lint layers (Next/React plugin specifics) are in `react-web.md`.
   it — never layer Prettier on top. Biome's docs are explicit that it is
   not a drop-in ESLint replacement (no JS plugins; a smaller type-aware
   rule set; TS coverage claimed through 5.9 at snapshot). Offer `biome
-  migrate` only as an explicit user request, then verify its output
+migrate` only as an explicit user request, then verify its output
   against `tsc`/tests before reporting.
 
 ## Hooks — Husky + lint-staged + commitlint

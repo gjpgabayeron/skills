@@ -13,7 +13,7 @@ credentials handling, PCK/script encryption, committed-secret audits.
 
 ## Export templates — exact match, per-OS paths
 
-- Templates must match the editor **exactly**: version *and* flavour
+- Templates must match the editor **exactly**: version _and_ flavour
   (standard vs .NET/mono build). A 4.7.1 editor with 4.7.2 templates fails.
 - ⚠ Install locations are OS-specific (linux path often quoted online):
   - Linux: `~/.local/share/godot/export_templates/<version>/`
