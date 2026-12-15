@@ -19,6 +19,11 @@
       "name": "documentation",
       "description": "Markdown planning-document standards: ADRs, specs, implementation plans, and RFC/design docs.",
       "skills": ["standardize-markdown-docs"]
+    },
+    {
+      "name": "code-audits",
+      "description": "Codebase audits: state-machine and lifecycle behaviour of named systems/subsystems, findings-only.",
+      "skills": ["audit-system-state-machine"]
     }
   ]
 }

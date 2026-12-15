@@ -11,7 +11,7 @@
 > Claude Code, Codex, Cursor, and 70+ more) behave the same careful way in
 > every repo, instead of improvising per project.
 
-**Status:** 5 skills live and installable today. They ship one at a time,
+**Status:** 6 skills live and installable today. They ship one at a time,
 each passing the gates in [AUTHORING.md](AUTHORING.md); this catalogue
 grows by one entry per release. (When you add a skill, bump this count and
 add its table row — see "Adding a skill" below.)
@@ -48,6 +48,7 @@ catalogue, registry file, and this README always tell the same story.
 | [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists |
 | [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos  |
 | [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                 |
+| [`audit-system-state-machine`](#audit-system-state-machine)   | Code audits      | Auditing a named subsystem's state machine, findings only       |
 
 ### 🎮 Game development
 
@@ -199,6 +200,39 @@ Example prompts:
 
 ```bash
 npx skills add gjpgabayeron/skills --skill standardize-markdown-docs
+```
+
+### 🔍 Code audits
+
+#### audit-system-state-machine
+
+Read-only audit of one named machine's state handling within a named
+system/subsystem: detects explicit and implicit machines (FSM/statechart
+code, status or enum fields, persisted lifecycles, flag clusters),
+reconstructs each as a mandatory Mermaid diagram plus transition table,
+then audits structural, semantic/safety, and verification layers with
+severity-graded, evidence-backed findings. Stage 1 is always a
+comprehensive chat report; Stage 2 optionally generates the audit
+document, using `standardize-markdown-docs` when available (soft
+dependency) or a built-in template otherwise.
+
+Use it when asked to audit, review, or analyze one named machine's state
+handling or lifecycle logic within a subsystem, or to find implicit state
+machines in a named subsystem. Not for designing or implementing a new
+state machine, fixing one known transition bug, formal/TLA+ verification,
+or reviewing code unrelated to state behaviour.
+
+Example prompts:
+
+- "Audit the state machine of the order subsystem — is the lifecycle
+  sound?"
+- "Find the implicit state machines in billing and check their
+  transitions."
+- "Review state handling in the payment lifecycle for dead ends and
+  untested transitions."
+
+```bash
+npx skills add gjpgabayeron/skills --skill audit-system-state-machine
 ```
 
 ## How publishing works
