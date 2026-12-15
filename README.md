@@ -1,27 +1,67 @@
 # skills
 
-Public collection of portable [Agent Skills](https://agentskills.io/specification)
-(`SKILL.md`) by [@gjpgabayeron](https://github.com/gjpgabayeron), for developers
-working with AI coding agents such as OpenCode and Claude Code.
+[![CI](https://github.com/gjpgabayeron/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/gjpgabayeron/skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/gjpgabayeron/skills)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/gjpgabayeron/skills?style=social)](https://github.com/gjpgabayeron/skills)
 
-> **Status: launching incrementally.** The repository itself is being set up
-> first; no skills are published yet. Each skill is authored, tested, and
-> published one at a time. Installation commands for each skill will appear in
-> the catalogue below when it ships.
+> **Configure once, correctly — in every project you touch.**
+> Portable [Agent Skills](https://agentskills.io/specification) (`SKILL.md`)
+> by [@gjpgabayeron](https://github.com/gjpgabayeron): audit-first,
+> gate-proven instruction sets that make AI coding agents (OpenCode,
+> Claude Code, Codex, Cursor, and 70+ more) behave the same careful way in
+> every repo, instead of improvising per project.
+
+**Status:** 4 skills live and installable today. They ship one at a time,
+each passing the gates in [AUTHORING.md](AUTHORING.md); this catalogue
+grows by one entry per release. (When you add a skill, bump this count and
+add its table row — see "Adding a skill" below.)
+
+## Quick start
+
+```bash
+# Browse what is available (clones the repo, installs nothing)
+npx skills add gjpgabayeron/skills --list
+
+# Install one skill into the current project
+npx skills add gjpgabayeron/skills --skill operate-godot-projects
+
+# Same, but globally for your user account (-g)
+npx skills add gjpgabayeron/skills --skill init-scaffold -g
+
+# Later: pull the latest version of everything you installed
+npx skills update
+```
+
+The CLI detects your agents, asks (or takes `-a`/`--agent`) where to link
+each skill, and records the source and commit in `skills-lock.json`.
+Installed copies never auto-update — `npx skills update` is how they move.
 
 ## Catalogue
 
-### operate-godot-projects
+Grouped by workflow area; the groups mirror `skills.sh.json` exactly, so
+catalogue, registry file, and this README always tell the same story.
+
+| Skill                                                         | Area             | Best for                                                       |
+| ------------------------------------------------------------- | ---------------- | -------------------------------------------------------------- |
+| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                   |
+| [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries             |
+| [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos |
+| [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                |
+
+### 🎮 Game development
+
+#### operate-godot-projects
 
 Audit and set up operations for existing Godot 4.x projects: detect engine
-version, layout, language and addons, then configure version control
-(Git LFS, `.tscn` merge, `.uid`), quality gates (headless import/check,
-gdformat/gdlint, headless tests), export/CI and PCK-encryption security,
-`CODEOWNERS`, project `AGENTS.md`, and MCP/headless tool governance.
+version, layout, language and addons, then fix the repo plumbing — version
+control (Git LFS, `.tscn` merge, `.uid`), quality gates (headless
+import/check, gdformat/gdlint, headless tests), export/CI and
+PCK-encryption security, `CODEOWNERS`, project `AGENTS.md`, and MCP/headless
+tool governance.
 
 Use it in a repo containing `project.godot`, `.tscn`/`.gd` files or a Godot
-`.csproj` when asked to audit a project or fix its repo/VCS/export/CI/gate
-configuration — not for designing game systems or code patterns from scratch.
+`.csproj`, when asked to audit a project or fix its repo/VCS/export/CI/gate
+configuration. Not for designing game systems or code patterns from scratch.
 
 Example prompts:
 
@@ -33,23 +73,25 @@ Example prompts:
   templates. Fix the workflow."
 
 ```bash
-npx skills add gjpgabayeron/skills@operate-godot-projects
+npx skills add gjpgabayeron/skills --skill operate-godot-projects
 ```
 
-### govern-figma-design-systems
+### 🎨 Design systems
 
-Govern Figma design systems: token/variable architecture (semantic tiers,
-modes, scoping, code syntax), Auto Layout, component properties, variants,
-instance swaps and slots, file/library roles, publishing and deprecation,
-with an eight-check pre-publish audit and refusal/deferral rules. Execution
-mechanics delegate to the official `figma-use` / `figma-generate-library`
-skills; this skill is the governance and release gate.
+#### govern-figma-design-systems
 
-Use it for Figma design-system or library work — governing, auditing, or
-releasing libraries, components, variables and styles, checking token drift,
-or deciding where an asset belongs and whether it may publish. Not for
-designing product screens or prototypes from scratch, FigJam/Make/Slides, or
-implementing token/component code.
+Govern Figma design systems end to end: token/variable architecture
+(semantic tiers, modes, scoping, code syntax), Auto Layout contracts,
+component properties, variants, instance swaps and slots, file/library
+roles, publishing and deprecation — gated by an eight-check pre-publish
+audit with refusal/deferral rules. Execution mechanics delegate to the
+official `figma-use` / `figma-generate-library` skills; this skill is the
+governance and release gate.
+
+Use it to govern, audit, or release design-system libraries, chase token
+drift, or decide where an asset belongs and whether it may publish. Not for
+designing product screens or prototypes from scratch, FigJam/Make/Slides,
+or implementing token/component code.
 
 Example prompts:
 
@@ -61,26 +103,27 @@ Example prompts:
   using it."
 
 ```bash
-npx skills add gjpgabayeron/skills@govern-figma-design-systems
+npx skills add gjpgabayeron/skills --skill govern-figma-design-systems
 ```
 
-### init-scaffold
+### 🛠️ Project setup
+
+#### init-scaffold
 
 Initialize repository operations for new or existing Node/TypeScript/React
 and Rust projects: detect the current state first, initialise Git when
 absent, then add only the missing baseline — `.gitignore`/`.editorconfig`,
 commitlint and Git hooks, lint/format/typecheck wiring, and GitHub Actions
-CI that runs the same commands verified locally (greenfield alongside
+CI that runs the same commands verified locally. Greenfield alongside
 `create-vite`/`create-next-app`/`cargo new`, or retrofit onto an existing
-repo without clobbering its config). A roadmap reference gates future
-support for other stacks/languages on genuine repeated personal use and
-incumbent differentiation — candidates are evaluated, never promised.
+repo without clobbering its config. A roadmap reference gates future
+support for other stacks/languages on genuine repeated personal use —
+candidates are evaluated, never promised.
 
 Use it when asked to scaffold or set up a new project/repo, initialise Git,
 or add standard CI, commitlint, hooks, linting, formatting, or typecheck
-gates to a Node/TypeScript/React or Rust project. Not for generating
-application code or UI, Godot projects (use `operate-godot-projects`), or
-auditing a setup you are not asked to build.
+gates. Not for generating application code or UI, Godot projects (use
+`operate-godot-projects`), or auditing a setup you are not asked to build.
 
 Example prompts:
 
@@ -92,10 +135,12 @@ Example prompts:
   sure target/ is gitignored."
 
 ```bash
-npx skills add gjpgabayeron/skills@init-scaffold
+npx skills add gjpgabayeron/skills --skill init-scaffold
 ```
 
-### standardize-markdown-docs
+### 📚 Documentation
+
+#### standardize-markdown-docs
 
 Standardize the Markdown planning documents AI generates — ADRs, specs,
 implementation plans, and RFC/design docs — with one format-only standard:
@@ -104,15 +149,15 @@ per-type templates in lightweight (default) and full (stakes-triggered)
 tiers. Three modes: generate a new document, retrofit an existing one
 without changing its facts or decisions, or audit one PASS/FAIL without
 editing. The ADR core follows Matt Pocock's ADR Format (MIT), improved
-with optional full-tier annexes and a retain-superseded lifecycle;
-workflow (gated spec-driven flows, domain-modeling interviews) stays with
-the skills that own it.
+with optional full-tier annexes and a retain-superseded lifecycle.
 
 Use it when drafting an ADR, spec, implementation plan, or RFC/design doc,
 when normalizing an existing planning doc's format, or when auditing one
 against a standard. Not for implementing code, README/tutorial/changelog
 authoring from scratch (universal rules only), Godot `AGENTS.md` ops,
-scaffold-time PR templates, or Figma component docs.
+scaffold-time PR templates, Figma component docs, gated spec-driven
+workflows, or domain-modeling interviews (the skills that own those keep
+them).
 
 Example prompts:
 
@@ -123,21 +168,46 @@ Example prompts:
   PASS/FAIL per check."
 
 ```bash
-npx skills add gjpgabayeron/skills@standardize-markdown-docs
+npx skills add gjpgabayeron/skills --skill standardize-markdown-docs
 ```
 
-## Authoring and publishing standards
+## How publishing works
 
-Skills in this collection follow the standards in
-[AUTHORING.md](AUTHORING.md) — naming, frontmatter, structure, security, testing,
-and publishing procedure. Contributors should read it together with
-[CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repository must
-also follow [AGENTS.md](AGENTS.md) — in particular, agents stage changes for
-maintainer review and never commit or push.
+No build step, no registry submission, no publish button:
+
+- **Push to `main` is publishing.** Skills are plain files, so the moment
+  the maintainer pushes, anyone can install them with the commands above.
+- **Updates are manual on the user's side.** Installed copies stay put
+  until `npx skills update` pulls the newest commit.
+- **Tags pin snapshots.** The maintainer cuts semver tags per release and
+  milestone; once a tag exists, users can pin to it with
+  `npx skills add gjpgabayeron/skills#<tag>@<skill-name>`.
+- **skills.sh listing is downstream.** The catalogue at
+  [skills.sh](https://skills.sh) indexes a repo only after its first
+  installs with telemetry on, and lags by days — listing affects
+  discoverability (`npx skills find`), never installability. Indexing for
+  this collection is still pending its first installs.
+
+## Adding a skill
+
+One skill at a time, following [AUTHORING.md](AUTHORING.md) end to end.
+Every addition updates, in the same change:
+
+1. `skills/<skill-name>/` — the skill itself (folder name == frontmatter
+   `name`).
+2. This README — a summary-table row, a catalogue entry under the matching
+   group (create the group here when it is a genuinely new area), and the
+   status count above.
+3. `skills.sh.json` — the same name under the same group.
+4. `CHANGELOG.md` — an Unreleased entry describing the skill.
+
+Contributors: see [CONTRIBUTING.md](CONTRIBUTING.md). Agents working in
+this repository must also follow [AGENTS.md](AGENTS.md) — in particular,
+agents stage changes for maintainer review and never commit or push.
 
 Repository tooling: Markdown is formatted with Prettier and linted with
-markdownlint (`npm run format`, `npm run lint`); CI re-runs both checks plus
-commitlint on every push and PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
+markdownlint (`npm run format`, `npm run lint`); CI re-runs both checks
+plus commitlint on every push and PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 

@@ -1,13 +1,23 @@
 # Changelog
 
 All notable changes to this collection are documented here, newest first.
-Skill releases use repo-level tags (first skill: `v0.1.0`); users can pin
-with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
+Skill releases use repo-level tags when the maintainer cuts them; once a
+tag exists, users can pin with
+`npx skills add gjpgabayeron/skills#<tag>@<name>`. Until the first tag,
+installs track `main`.
 
 ## Unreleased
 
 ### Added
 
+- Documentation refresh: `README.md` rebuilt around a grouped,
+  at-a-glance catalogue (summary table plus per-area sections mirroring
+  `skills.sh.json` groups, uniform `--skill` install commands, quick
+  start, and a plain-English "how publishing works"); stale "no skills
+  published yet" status corrected in `README.md` and `AUTHORING.md` (four
+  skills are live and installable from GitHub; skills.sh indexing still
+  pending its first telemetry-on installs); tag-pin syntax corrected to
+  `#<tag>@<skill>` in `AUTHORING.md` §9 and this file's header.
 - Repository maintenance tooling: Prettier formatting (`npm run format` /
   `format:check`, exact-pinned, `proseWrap: preserve`), markdownlint-cli2
   (`npm run lint`, config in `.markdownlint-cli2.yaml`; standalone documents
@@ -57,7 +67,7 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
   a slim core with on-demand references and adapt-after-detection templates.
 - Initial repository scaffold: `README.md`, `LICENSE` (MIT), authoring
   standards (`AUTHORING.md`), contribution and security policies, and this
-  changelog. No skills published yet.
+  changelog.
 - Agent Git handoff rule (`AGENTS.md`, `AUTHORING.md` §8): agents stage
   changes only and suggest one scoped one-line commit title; the maintainer
   reviews, commits, pushes, and tags. Commitlint + Husky enforcement added

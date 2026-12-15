@@ -10,9 +10,10 @@ you are about to run: read its `SKILL.md` (and any `scripts/`) before use.
   disclose network calls, secret/credential access, and admin actions
   prominently in `SKILL.md` before the user would run them.
 - No downloads-and-execute patterns, no obfuscated code.
-- After a skill is published, skills.sh runs automated security audits after
-  its first installs; a flagged skill is a release-blocking problem for this
-  repository.
+- Skills are installable from `main` as soon as they land; skills.sh
+  indexing (and its automated security audits) begins only after the first
+  installs with telemetry on. Once a skill is indexed, a flagged skill is a
+  release-blocking problem for this repository.
 
 ## Reporting a vulnerability
 

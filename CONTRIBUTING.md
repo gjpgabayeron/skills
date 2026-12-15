@@ -20,7 +20,10 @@ In short:
   disclosure of any network/secret/admin behaviour.
 - Include gate evidence in the PR: `skills-ref validate` output, discovery
   check, and trigger tests (positive + near-miss) on OpenCode and Claude Code.
-- Update the root `README.md` catalogue and `CHANGELOG.md` in the same PR.
+- Update the root `README.md` in the same PR (summary-table row, catalogue
+  entry under the matching group — create the group if it is a new area —
+  and the status count), plus `skills.sh.json` grouping and a
+  `CHANGELOG.md` entry.
 - Format and lint before opening the PR: run `npm install` once per clone
   (activates Husky, including the `lint-staged` pre-commit hook), then
   `npm run format` (Prettier) and `npm run lint` (markdownlint-cli2). VS

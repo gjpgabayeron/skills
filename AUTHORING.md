@@ -4,10 +4,14 @@ This document is the rulebook for authoring and publishing skills in this
 repository. It is written to be read cold by a fresh authoring session (human or
 agent) that has no other context from prior conversations.
 
-**Collection status:** repository scaffold only — no skills published yet.
-Skills are published incrementally, one at a time, each in its own dedicated
-session. There is no fixed launch date; a skill ships when it passes the gates
-below.
+**Collection status:** four skills are published and installable from
+GitHub — `operate-godot-projects`, `govern-figma-design-systems`,
+`init-scaffold`, and `standardize-markdown-docs`. Skills are published
+incrementally, one at a time, each in its own dedicated session. There is
+no fixed launch date; a skill ships when it passes the gates below.
+skills.sh catalogue indexing is still pending: it begins only after first
+installs with telemetry on and lags by days (§9). Keep this status line
+current whenever a skill ships.
 
 ## 1. Before you write anything
 
@@ -178,17 +182,21 @@ the same lint (run `npm install` once per clone to activate Husky).
 ## 9. Publishing a skill
 
 1. After all gates pass, the authoring session stages the complete change
-   set for `main`: the skill folder, the root `README.md` catalogue entry
-   (name, what/when, example prompts summary, install command), a
-   `CHANGELOG.md` entry, and create/update root `skills.sh.json` grouping
-   (thematic groups, e.g. by workflow area, rather than a flat dump). Per
-   §8, the agent then suggests one commit title and stops — the maintainer
-   reviews the staged diff and commits.
+   set for `main`: the skill folder; the root `README.md` updates — a
+   summary-table row, a catalogue entry under the matching group (name,
+   what/when, example prompts summary, install command; create the group
+   heading here when it is a genuinely new area), the status count, and
+   this file's collection-status line; a `CHANGELOG.md` entry; and
+   create/update root `skills.sh.json` grouping (thematic groups, e.g. by
+   workflow area, rather than a flat dump — same groups as the README
+   catalogue). Per §8, the agent then suggests one commit title and stops
+   — the maintainer reviews the staged diff and commits.
 2. The maintainer pushes `main`.
-3. The maintainer tags the release: repo-level semver-style tags — `v0.1.0`
-   for the first skill, minor bump per published skill/milestone, patch for
-   fixes (e.g. `npx skills add gjpgabayeron/skills@v0.1.0 --skill <name>`
-   must work).
+3. The maintainer tags releases: repo-level semver-style tags — minor bump
+   per published skill/milestone, patch for fixes. Until the first tag
+   exists, installs track `main` HEAD. Once tagged, pinning uses the
+   `#<ref>@<skill>` form (`npx skills add gjpgabayeron/skills#<tag>@<name>`);
+   smoke-test that exact command before announcing the tag.
 4. Trigger skills.sh indexing: install the skill once with telemetry on
    (do **not** set `DISABLE_TELEMETRY`/`DO_NOT_TRACK` for this install).
    Indexing and security audits are automatic after first installs; expect
@@ -203,11 +211,12 @@ What is and is not automatic (no step below publishes on commit):
   pushes (§8: agents never commit or push).
 - **Push to `main`** makes the skill immediately installable from GitHub —
   skills are plain files in this repo, so there is no build or release step
-  (`npx skills add gjpgabayeron/skills@<skill-name>` clones the repo). End
-  users' already-installed copies do _not_ auto-update; they pull new
-  versions only when they run `npx skills update`.
+  (`npx skills add gjpgabayeron/skills --skill <skill-name>` clones the
+  repo). End users' already-installed copies do _not_ auto-update; they
+  pull new versions only when they run `npx skills update`.
 - **Tag** is a manual maintainer action (step 3) that pins a stable snapshot
-  users can install (`.../skills@<tag> --skill <name>`). Nothing tags itself.
+  users can install (`npx skills add gjpgabayeron/skills#<tag>@<skill-name>`;
+  note `@<name>` alone is a skill filter, not a ref). Nothing tags itself.
 - **skills.sh listing** is not triggered by a push or a tag. Indexing (and
   the automated security audits) begins only after first installs with
   telemetry on (step 4) and lags by days. No CI job performs an install or
