@@ -8,6 +8,15 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
 
 ### Added
 
+- Second skill: `govern-figma-design-systems` — governance and release gate
+  for Figma design systems (token/variable architecture with tiers, modes,
+  scoping and code syntax; Auto Layout contracts incl. the July 2026 layout
+  version; component property/variant/slot contracts with `limitViolations`
+  detection; file/library roles; publish/deprecation mechanics; eight-check
+  pre-publish audit with refusal/deferral rules). Execution mechanics
+  delegate to official `figma-use` / `figma-generate-library`; Figma facts
+  verified against primary sources (Dec 2026) with a provenance/corrections
+  log.
 - First skill: `operate-godot-projects` — audit-first repo operations for
   existing Godot 4.x projects (version/layout/language detection, VCS/LFS/
   `.tscn`-merge setup, headless quality gates, export/CI and PCK-encryption

@@ -6,6 +6,13 @@
       "skills": [
         "operate-godot-projects"
       ]
+    },
+    {
+      "name": "design-systems",
+      "description": "Figma design-system governance: tokens, components, libraries, publishing.",
+      "skills": [
+        "govern-figma-design-systems"
+      ]
     }
   ]
 }

@@ -36,6 +36,34 @@ Example prompts:
 npx skills add gjpgabayeron/skills@operate-godot-projects
 ```
 
+### govern-figma-design-systems
+
+Govern Figma design systems: token/variable architecture (semantic tiers,
+modes, scoping, code syntax), Auto Layout, component properties, variants,
+instance swaps and slots, file/library roles, publishing and deprecation,
+with an eight-check pre-publish audit and refusal/deferral rules. Execution
+mechanics delegate to the official `figma-use` / `figma-generate-library`
+skills; this skill is the governance and release gate.
+
+Use it for Figma design-system or library work — governing, auditing, or
+releasing libraries, components, variables and styles, checking token drift,
+or deciding where an asset belongs and whether it may publish. Not for
+designing product screens or prototypes from scratch, FigJam/Make/Slides, or
+implementing token/component code.
+
+Example prompts:
+
+- "Audit this Figma library before we publish — are the tokens, slots and
+  variants actually safe to release?"
+- "Where does this new component belong — Foundations, Components, or the app
+  file? Set up its variables correctly."
+- "Deprecate the old button component without breaking every product screen
+  using it."
+
+```bash
+npx skills add gjpgabayeron/skills@govern-figma-design-systems
+```
+
 ## Authoring and publishing standards
 
 Skills in this collection follow the standards in
