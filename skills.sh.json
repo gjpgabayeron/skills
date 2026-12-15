@@ -7,8 +7,8 @@
     },
     {
       "name": "design-systems",
-      "description": "Figma design-system governance: tokens, components, libraries, publishing.",
-      "skills": ["govern-figma-design-systems"]
+      "description": "Figma design-system governance and creation: tokens, components, libraries, migration, publishing.",
+      "skills": ["govern-figma-design-systems", "implement-design-systems"]
     },
     {
       "name": "project-setup",

@@ -10,6 +10,18 @@ installs track `main`.
 
 ### Added
 
+- Fifth skill: `implement-design-systems` — creation/completion companion
+  to `govern-figma-design-systems`: existence-gated classification per
+  locus (none / partial / legacy / code-only), a lightweight adopt-check,
+  applied token/component decisions in context, project-level build
+  sequencing with govern's eight checks as stop-gates, legacy migration
+  and coexistence, and a govern-ready handoff with honest terminal labels
+  (governed / govern-ready-pending / advice-only / adoption). Platform-
+  agnostic core usable standalone; Figma contracts, audit, and release
+  stay with `govern-figma-design-systems`, Figma-internal build order
+  with `figma-generate-library`, and Plugin API mechanics with
+  `figma-use`. `govern-figma-design-systems` gained the mutual companion
+  pointer (description clause, body load rule, near-miss example).
 - Documentation refresh: `README.md` rebuilt around a grouped,
   at-a-glance catalogue (summary table plus per-area sections mirroring
   `skills.sh.json` groups, uniform `--skill` install commands, quick

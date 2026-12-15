@@ -1,6 +1,6 @@
 ---
 name: govern-figma-design-systems
-description: 'Govern Figma design systems: token/variable architecture (tiers, modes, scoping, code syntax), Auto Layout, component properties, variants, instance swaps and slots, file/library roles, publishing and deprecation, with an eight-check pre-publish audit and refusal/deferral rules. Use for any Figma design-system or library governance work — governing, auditing, or releasing libraries, components, variables and styles, checking token drift, or deciding where an asset belongs and whether it may publish. Do not use for designing product screens or prototypes from scratch, executing Figma build mechanics via use_figma (defer to figma-use / figma-generate-library), FigJam/Make/Slides, or implementing token/component code.'
+description: 'Govern Figma design systems: token/variable architecture (tiers, modes, scoping, code syntax), Auto Layout, component properties, variants, instance swaps and slots, file/library roles, publishing and deprecation, with an eight-check pre-publish audit and refusal/deferral rules. Use for any Figma design-system or library governance work — governing, auditing, or releasing libraries, components, variables and styles, checking token drift, or deciding where an asset belongs and whether it may publish. Do not use for designing product screens or prototypes from scratch, executing Figma build mechanics via use_figma (defer to figma-use / figma-generate-library), FigJam/Make/Slides, or implementing token/component code. For creating or completing a design system where none exists or only a partial or legacy one does, use implement-design-systems; this skill then companions its Figma steps.'
 license: MIT
 ---
 
@@ -72,6 +72,19 @@ library owner's documented deviation; it reports it as accepted-with-owner.
   exploratory work. A greenfield library may run one documented deviation
   (named owner, stated reason, stated expiry/migration) instead of a refusal.
 
+## Companion: creating what does not exist
+
+This skill governs systems that exist. When a task reveals **no
+governable design system** — none in the target locus, or only a partial,
+scattered, or legacy-ungoverned one — and the work is a multi-asset
+create, complete, or migrate project, load `implement-design-systems`
+first: it classifies the starting state, runs the adopt-check, and
+sequences the build. This skill then companions every Figma step (its
+contracts, eight-check audit, and release gate still rule, and its refusal
+is never overridden by the companion's sequence). Routine use, audit,
+publish, or single-asset extension of an existing governed system stays
+govern-only — the companion does not load.
+
 ## Workflow
 
 1. **Classify.** Name the file role (`references/governance-and-release.md`
@@ -142,6 +155,9 @@ Near-miss prompts (this skill should **not** load):
   changes." → prototyping expressions, out of scope.
 - "Write the CSS custom properties for these tokens." → code implementation.
 - "Mock up a brainstorm board in FigJam." → FigJam, out of scope.
+- "Create a design system from scratch — none exists yet." →
+  `implement-design-systems` (creation/completion); this skill companions
+  its Figma steps.
 
 ## Refusal and deferral
 

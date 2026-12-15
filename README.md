@@ -11,7 +11,7 @@
 > Claude Code, Codex, Cursor, and 70+ more) behave the same careful way in
 > every repo, instead of improvising per project.
 
-**Status:** 4 skills live and installable today. They ship one at a time,
+**Status:** 5 skills live and installable today. They ship one at a time,
 each passing the gates in [AUTHORING.md](AUTHORING.md); this catalogue
 grows by one entry per release. (When you add a skill, bump this count and
 add its table row — see "Adding a skill" below.)
@@ -41,12 +41,13 @@ Installed copies never auto-update — `npx skills update` is how they move.
 Grouped by workflow area; the groups mirror `skills.sh.json` exactly, so
 catalogue, registry file, and this README always tell the same story.
 
-| Skill                                                         | Area             | Best for                                                       |
-| ------------------------------------------------------------- | ---------------- | -------------------------------------------------------------- |
-| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                   |
-| [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries             |
-| [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos |
-| [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                |
+| Skill                                                         | Area             | Best for                                                        |
+| ------------------------------------------------------------- | ---------------- | --------------------------------------------------------------- |
+| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                    |
+| [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries              |
+| [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists |
+| [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos  |
+| [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                 |
 
 ### 🎮 Game development
 
@@ -104,6 +105,35 @@ Example prompts:
 
 ```bash
 npx skills add gjpgabayeron/skills --skill govern-figma-design-systems
+```
+
+#### implement-design-systems
+
+Create or complete a design system when none exists: classify the
+starting state per locus (Figma library, code tokens/components, legacy),
+run a lightweight adopt-check, make applied token/component decisions in
+context, and sequence the build and migration to a govern-ready handoff —
+Figma contracts, audit, and release stay with
+`govern-figma-design-systems`. Platform-agnostic and standalone-capable:
+without the govern companion, Figma output is labelled advice-only /
+govern-ready-pending, never executed.
+
+Use it when a project has no design system, only scattered styles or
+ad-hoc components, an ungoverned legacy library, or a code-only system
+that needs a Figma counterpart. Not for governing/auditing/publishing an
+existing Figma library (govern alone), designing or polishing product
+interfaces, executing Figma builds, or writing token/component code.
+
+Example prompts:
+
+- "Set up a design system for this app from scratch — we only have Figma
+  files with raw colours today."
+- "Turn our code design system into a governed Figma library."
+- "Migrate this legacy ungoverned Figma library to a governed system
+  without breaking the product screens using it."
+
+```bash
+npx skills add gjpgabayeron/skills --skill implement-design-systems
 ```
 
 ### 🛠️ Project setup
