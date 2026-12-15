@@ -1,0 +1,21 @@
+# HOW TO USE: merge into an existing .editorconfig (project rules win) or
+# create one from this template. Keep ONE indent story per file type; the
+# Rust section exists because .rs files conventionally indent by four even
+# when the JS/TS default is two.
+# See references/git-baseline.md.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.rs]
+indent_size = 4
+
+[Makefile]
+indent_style = tab

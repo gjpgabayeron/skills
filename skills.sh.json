@@ -13,6 +13,13 @@
       "skills": [
         "govern-figma-design-systems"
       ]
+    },
+    {
+      "name": "project-setup",
+      "description": "Project initialization: Git, hooks, lint/format/typecheck, and CI baselines for Node/TypeScript/React and Rust projects.",
+      "skills": [
+        "init-scaffold"
+      ]
     }
   ]
 }

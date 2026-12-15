@@ -1,0 +1,47 @@
+# Example GitHub Actions workflow for a Rust project.
+# HOW TO USE: copy to .github/workflows/rust.yml, then:
+#   1. Replace EVERY <VERIFY-MAJOR> with the current major (verify at
+#      scaffold time — see references/ci-github-actions.md).
+#   2. Pick exactly ONE toolchain route (pin-aware action OR rustup).
+#   3. Pick exactly ONE cache mechanism (built-in OR Swatinem/rust-cache).
+# Never use actions-rs/toolchain (archived 2023).
+name: rust
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v<VERIFY-MAJOR>
+
+      # Route A — pin file exists (rust-toolchain.toml). Cache on by default.
+      - uses: actions-rust-lang/setup-rust-toolchain@v<VERIFY-MAJOR>
+        with:
+          components: rustfmt, clippy
+
+      # Route B — no pin file: plain rustup (uncomment instead of Route A;
+      # if Route B is used, the Swatinem cache below is the one cache).
+      # - name: Install stable toolchain
+      #   run: rustup update stable && rustup component add rustfmt clippy
+
+      # Cache — only when Route B is used (Route A already caches).
+      # - uses: Swatinem/rust-cache@v<VERIFY-MAJOR>
+
+      - name: Format check
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Test
+        run: cargo test
+
+      # TODO: uncomment for shipped binaries only.
+      # - name: Build
+      #   run: cargo build --release

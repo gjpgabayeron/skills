@@ -64,6 +64,37 @@ Example prompts:
 npx skills add gjpgabayeron/skills@govern-figma-design-systems
 ```
 
+### init-scaffold
+
+Initialize repository operations for new or existing Node/TypeScript/React
+and Rust projects: detect the current state first, initialise Git when
+absent, then add only the missing baseline — `.gitignore`/`.editorconfig`,
+commitlint and Git hooks, lint/format/typecheck wiring, and GitHub Actions
+CI that runs the same commands verified locally (greenfield alongside
+`create-vite`/`create-next-app`/`cargo new`, or retrofit onto an existing
+repo without clobbering its config). A roadmap reference gates future
+support for other stacks/languages on genuine repeated personal use and
+incumbent differentiation — candidates are evaluated, never promised.
+
+Use it when asked to scaffold or set up a new project/repo, initialise Git,
+or add standard CI, commitlint, hooks, linting, formatting, or typecheck
+gates to a Node/TypeScript/React or Rust project. Not for generating
+application code or UI, Godot projects (use `operate-godot-projects`), or
+auditing a setup you are not asked to build.
+
+Example prompts:
+
+- "I just ran create-next-app — set up git init, commitlint, lint/format/
+  typecheck and CI, but don't change any app code."
+- "This Vite + pnpm repo has no CI, hooks or formatter. Add the standard
+  ops baseline without overwriting my eslint config."
+- "New Rust binary — wire rustfmt/clippy, a toolchain pin, CI, and make
+  sure target/ is gitignored."
+
+```bash
+npx skills add gjpgabayeron/skills@init-scaffold
+```
+
 ## Authoring and publishing standards
 
 Skills in this collection follow the standards in

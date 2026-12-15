@@ -1,0 +1,46 @@
+# HOW TO USE: merge into the project's .gitignore — append only the sections
+# matching the detected framework (Step 0). Never replace an existing file;
+# never unignore a committed lockfile. Sections marked OPTIONAL only apply
+# when that tooling exists in the project.
+# See references/git-baseline.md and references/react-web.md.
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# test / coverage output
+coverage/
+
+# build output
+dist/
+build/
+
+# environment (keep the example-file exception; do not create .env.example)
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# caches
+.eslintcache
+*.tsbuildinfo
+
+# OPTIONAL — package-manager stores (only the detected manager's)
+.pnpm-store/
+
+# OPTIONAL — framework-generated dirs (only for the detected framework)
+.next/
+out/
+.vite/
+.react-router/

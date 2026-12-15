@@ -8,6 +8,16 @@ with `npx skills add gjpgabayeron/skills@<tag> --skill <name>`.
 
 ### Added
 
+- Third skill: `init-scaffold` — detect-first operations baseline for
+  new or existing Node/TypeScript/React and Rust projects (Git init-if-absent,
+  ignore/editor rules, commitlint + hooks, lint/format/typecheck wiring,
+  per-ecosystem GitHub Actions CI running the locally verified commands;
+  greenfield alongside official generators, retrofit without clobbering).
+  Generates no application code; a roadmap reference gates future
+  stack/language support on genuine repeated personal reuse and incumbent
+  differentiation (Python/Go candidates, unscheduled others, no dates).
+  Facts verified against primary sources (Dec 2026) with snapshot/corrections
+  log; action majors/templates verified at scaffold time.
 - Second skill: `govern-figma-design-systems` — governance and release gate
   for Figma design systems (token/variable architecture with tiers, modes,
   scoping and code syntax; Auto Layout contracts incl. the July 2026 layout

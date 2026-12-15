@@ -1,0 +1,9 @@
+# HOW TO USE: greenfield only (no existing rust-toolchain file). rustup
+# honours this pin automatically; CI installs exactly this toolchain.
+# Existing pins are respected untouched — never overwrite one.
+# See references/rust-operations.md.
+
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

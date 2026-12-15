@@ -1,0 +1,60 @@
+# Example GitHub Actions workflow for a Node/TypeScript project.
+# HOW TO USE: copy to .github/workflows/ci.yml, then:
+#   1. Replace EVERY <VERIFY-MAJOR> with the action's current major
+#      (verify at scaffold time — majors drift; see references/ci-github-actions.md).
+#   2. Keep only the ONE install path matching the detected package manager
+#      (delete the commented alternatives).
+#   3. Delete steps for scripts the project does not have (test, build);
+#      never leave a step naming a missing script.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
+    steps:
+      - uses: actions/checkout@v<VERIFY-MAJOR>
+
+      # --- pnpm path (pick ONE of pnpm-action-setup / setup-node cache) ---
+      # - uses: pnpm/action-setup@v<VERIFY-MAJOR>  # before setup-node
+
+      - uses: actions/setup-node@v<VERIFY-MAJOR>
+        with:
+          node-version-file: .nvmrc
+          # cache: "pnpm"  # TODO: uncomment ONLY for the setup-node-cache path,
+          # with the matching lockfile present. npm/yarn: cache: "npm"/"yarn".
+
+      # --- frozen install: keep the detected manager's line only ---
+      - name: Install (npm)
+        run: npm ci
+      # - name: Install (pnpm)
+      #   run: pnpm install --frozen-lockfile
+      # - name: Install (yarn)
+      #   run: yarn install --immutable
+      # - name: Install (bun)
+      #   run: bun install --frozen-lockfile
+
+      - name: Format check
+        run: npm run format:check
+
+      # Next.js: lint is its own step — `next build` does not lint.
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # TODO: uncomment/delete per detected scripts.
+      # - name: Test
+      #   run: npm test
+
+      # - name: Build
+      #   run: npm run build
