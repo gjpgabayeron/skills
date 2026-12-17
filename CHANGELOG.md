@@ -25,6 +25,18 @@ installs track `main`.
 
 ### Added
 
+- `practice-game-design` initial skill (Dec 2026): an instruction-only
+  game-design and process field manual in original prose, with Godot 4.x as the
+  sole engine context. Covers
+  experience pillars and core loop, question-driven prototypes, evidence-based
+  playtesting, one-page GDD/decision log/acceptance proof, level design, game
+  feel and feedback, UI/UX, input, accessibility, localization, audio, AI,
+  saves, dialogue, assets, performance, genre starting points, scope/triage and
+  release readiness, plus a Godot design-to-engine mapping and verification
+  ladder. Defers Godot API and project operations to `operate-godot-projects`
+  and document formatting to `standardize-markdown-docs`; store-specific
+  publishing, non-Godot engines and Godot 3.x are out of scope. Ships nine
+  references under `references/`.
 - `operate-godot-projects` all-in-one expansion (Dec 2026): a patterns layer
   (`references/patterns/`, 16 references) condensed and reconciled against
   the skill's corrections log — the project version is preserved (4.3–4.8

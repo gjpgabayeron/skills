@@ -1,6 +1,6 @@
 ---
 name: operate-godot-projects
-description: All-in-one Godot 4.x context for coding agents — audit/set up project operations (detect version/layout/language/addons; Git LFS, .tscn merge, .uid; gdformat/gdlint/headless gates; export/CI and PCK security; CODEOWNERS; AGENTS.md; MCP governance) and write/debug engine patterns (GDScript/C#, nodes/signals, 2D/3D/physics, UI, animation, shaders, resources, audio, multiplayer, tilemaps, headless testing) with version-gated gotchas and runnable checks. Use in a repo containing project.godot, .tscn/.gd files or a Godot .csproj when building, debugging, testing, exporting, auditing, or setting up a Godot project. Do not use for pure game-design/balance work with no Godot implementation, non-Godot engines, or Godot 3.x.
+description: All-in-one Godot 4.x context for coding agents — audit/set up project operations (detect version/layout/language/addons; Git LFS, .tscn merge, .uid; gdformat/gdlint/headless gates; export/CI and PCK security; CODEOWNERS; AGENTS.md; MCP governance) and write/debug engine patterns (GDScript/C#, nodes/signals, 2D/3D/physics, UI, animation, shaders, resources, audio, multiplayer, tilemaps, headless testing) with version-gated gotchas and runnable checks. Use in a repo containing project.godot, .tscn/.gd files or a Godot .csproj when building, debugging, testing, exporting, auditing, or setting up a Godot project. Do not use for pure game-design/balance work with no Godot implementation (use `practice-game-design`), non-Godot engines, or Godot 3.x.
 license: MIT
 ---
 

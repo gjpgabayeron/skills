@@ -2,8 +2,8 @@
   "groups": [
     {
       "name": "game-development",
-      "description": "Game-development skills: engine project operations, development patterns, tooling, and workflow governance.",
-      "skills": ["operate-godot-projects"]
+      "description": "Game-development skills: design and process guidance, Godot engine project operations, development patterns, tooling, and workflow governance.",
+      "skills": ["operate-godot-projects", "practice-game-design"]
     },
     {
       "name": "design-systems",

@@ -4,9 +4,9 @@ This document is the rulebook for authoring and publishing skills in this
 repository. It is written to be read cold by a fresh authoring session (human or
 agent) that has no other context from prior conversations.
 
-**Collection status:** six skills are published and installable from
-GitHub — `operate-godot-projects`, `govern-figma-design-systems`,
-`implement-design-systems`, `init-scaffold`,
+**Collection status:** seven skills are published and installable from
+GitHub — `operate-godot-projects`, `practice-game-design`,
+`govern-figma-design-systems`, `implement-design-systems`, `init-scaffold`,
 `standardize-markdown-docs`, and `audit-system-state-machine`. Skills are published
 incrementally, one at a time, each in its own dedicated session. There is
 no fixed launch date; a skill ships when it passes the gates below.

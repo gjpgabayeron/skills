@@ -11,7 +11,7 @@
 > Claude Code, Codex, Cursor, and 70+ more) behave the same careful way in
 > every repo, instead of improvising per project.
 
-**Status:** 6 skills live and installable today. They ship one at a time,
+**Status:** 7 skills live and installable today. They ship one at a time,
 each passing the gates in [AUTHORING.md](AUTHORING.md); this catalogue
 grows by one entry per release. (When you add a skill, bump this count and
 add its table row — see "Adding a skill" below.)
@@ -44,6 +44,7 @@ catalogue, registry file, and this README always tell the same story.
 | Skill                                                         | Area             | Best for                                                                                                     |
 | ------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
 | [`operate-godot-projects`](#operate-godot-projects)           | Game development | All-in-one Godot 4.x context: project operations and verified engine patterns                                |
+| [`practice-game-design`](#practice-game-design)               | Game development | Game-design practice and process: prototype, playtest, GDD, tuning, scope, with Godot context                |
 | [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries                                                           |
 | [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists                                              |
 | [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos                                               |
@@ -68,7 +69,7 @@ never trusted; logs are grepped for `SCRIPT ERROR`/`ERROR:`.
 Use it in a repo containing `project.godot`, `.tscn`/`.gd` files or a Godot
 `.csproj`, when building, debugging, testing, exporting, auditing, or setting
 up a Godot project. Not for pure game-design/balance work with no Godot
-implementation, non-Godot engines, or Godot 3.x.
+implementation (use `practice-game-design`), non-Godot engines, or Godot 3.x.
 
 Example prompts:
 
@@ -84,6 +85,38 @@ Example prompts:
 
 ```bash
 npx skills add gjpgabayeron/skills --skill operate-godot-projects
+```
+
+#### practice-game-design
+
+Field manual for game-design and process decisions with coding agents: shape
+experience pillars and the core loop, run a question-driven prototype, playtest
+without coaching, keep a one-page GDD and decision log, and tune the matching
+discipline (levels, game feel, UI/UX, accessibility, input, audio, AI, saves,
+assets, performance) plus genre starting points. Includes a thin Godot 4.x
+design-to-engine mapping and verification ladder (read `config/features` first,
+grep logs because Godot can exit 0 after errors, break-test runners, verify on
+device), deferring Godot API/operations to `operate-godot-projects` and
+document formatting to `standardize-markdown-docs`.
+
+Use it when designing, reviewing, prototyping, playtesting or rescoping a game,
+or turning a design decision into Godot scenes, resources, signals, UI or
+export work. Not for store-specific publishing steps, non-Godot engines,
+Godot 3.x, or document formatting rules.
+
+Example prompts:
+
+- "We have a platformer movement prototype. What should we test first, and
+  what would make us kill it?"
+- "Playtesters say the jump feels floaty and they miss the second ledge.
+  Diagnose it and propose one change to test."
+- "Write a one-page GDD for this concept and flag the open questions."
+- "Map the torch-light pickup and save slots to Godot scenes, resources and
+  signals — then tell me how to verify the behavior headlessly."
+- "Triage what we can cut for the last two days before our game jam deadline."
+
+```bash
+npx skills add gjpgabayeron/skills --skill practice-game-design
 ```
 
 ### 🎨 Design systems
