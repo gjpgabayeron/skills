@@ -22,7 +22,7 @@
     },
     {
       "name": "code-audits",
-      "description": "Codebase audits: state-machine and lifecycle behaviour of named systems/subsystems, findings-only.",
+      "description": "Codebase audits: state-machine and lifecycle behaviour of named systems/subsystems, audit-only by default with optional document and fix modes.",
       "skills": ["audit-system-state-machine"]
     }
   ]

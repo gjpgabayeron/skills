@@ -1,30 +1,34 @@
 # Reporting and handoff reference
 
-Workflows C (verdicts), D (Stage-1 chat report), and E (Stage-2 audit
-document) from `SKILL.md`. This file owns: the finding record, severity
-definitions, layer verdicts and overall rollup, the fixed report
-skeleton, and the `standardize-markdown-docs` handoff rules. The skeleton
-itself lives in `assets/audit-report.template.md`; this file defines the
-semantics that template must not reinvent.
+Workflows C (verdicts), D (Stage-1 report), and E (audit document) from
+`SKILL.md`, plus the Mode B/C document lifecycle. This file owns: the
+finding record, severity definitions, layer verdicts and overall rollup,
+the fixed report skeleton, the `standardize-markdown-docs` handoff rules,
+and a summary of Mode C commit grouping (detail in
+`fix-and-reaudit-loop.md`). The skeleton itself lives in
+`assets/audit-report.template.md`; this file defines the semantics that
+template must not reinvent.
 
 ## Finding record
 
 One record per finding. IDs (`SM-001`, `SM-002`, …) are assigned in
 presentation order — layer order, then severity descending — before the
 Stage-1 report is presented, and are never renumbered afterwards
-(Stage 2 preserves them verbatim).
+(Stage 2 preserves them verbatim). Findings discovered by a Mode C
+re-audit append the next IDs in sequence; they never renumber existing
+ones (see `fix-and-reaudit-loop.md`).
 
-| Field          | Content                                                                        |
-| -------------- | ------------------------------------------------------------------------------ |
-| ID             | `SM-NNN`, stable across chat report and document                               |
-| Title          | One line naming the defect in machine terms (states/events), not code smells   |
-| Layer          | structural / semantic / verification                                           |
-| Severity       | critical / high / medium / low / info (definitions below)                      |
-| Confidence     | confirmed / inferred (basis from the truth hierarchy)                          |
-| Evidence       | file:line pointers; spec/doc line for intent; exact command + result where run |
-| Affected       | State(s) and event(s), transition-table row(s) where applicable                |
-| Impact         | Consequence if unaddressed, in system/user terms                               |
-| Recommendation | Cheapest sufficient remedy; prose only — this skill does not design the fix    |
+| Field          | Content                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| ID             | `SM-NNN`, stable across chat report and document                                                                    |
+| Title          | One line naming the defect in machine terms (states/events), not code smells                                        |
+| Layer          | structural / semantic / verification                                                                                |
+| Severity       | critical / high / medium / low / info (definitions below)                                                           |
+| Confidence     | confirmed / inferred (basis from the truth hierarchy)                                                               |
+| Evidence       | file:line pointers; spec/doc line for intent; exact command + result where run                                      |
+| Affected       | State(s) and event(s), transition-table row(s) where applicable                                                     |
+| Impact         | Consequence if unaddressed, in system/user terms                                                                    |
+| Recommendation | Cheapest sufficient remedy; prose in Modes A/B — in Mode C it scopes the Workflow F fix, never a redesign beyond it |
 
 A claim without evidence is not a finding: find the pointer or drop the
 claim. Speculation about intent is labelled _inferred_ in Confidence and
@@ -80,36 +84,54 @@ Both verdict systems are the _machine_ result. If Stage 2 runs a document
 format checklist, its verdict is reported separately and labelled as a
 format result — the two are never merged or substituted (see Handoff).
 
-## Stage-1 report rules
+## Stage-1 report rules (Mode A full chat; Modes B/C summary)
 
-- Use the fixed skeleton (`assets/audit-report.template.md`) adapted to
-  chat. Every section present, or explicitly "none"/N/A with reason.
+- **Mode A:** use the fixed skeleton (`assets/audit-report.template.md`)
+  adapted to chat. Every section present, or explicitly "none"/N/A with
+  reason. The chat report is complete and authoritative on its own.
+- **Modes B/C:** assemble the same skeleton as the document content
+  (Handoff below) and present only a completion summary in chat —
+  overall rollup and counts, document path, and in Mode C also files
+  changed, verification results, residual findings, and loop exit reason.
+  The document is authoritative; the chat summary never adds facts the
+  document lacks. (Explicit no-document Mode C override: chat carries the
+  full report and summaries instead.)
 - Lead with the overall rollup and finding counts by severity, then
-  scope/method (boundary, truth hierarchy, evidence commands run with
-  exact results, searched/not-searched), reconstruction (diagram +
-  table), layer verdicts, findings grouped by layer (severity
-  descending within layer), cross-machine interactions, coverage and
-  limitations (unverified items, inferred-intent assumptions, unrun
-  commands).
-- Presenting the report changes no code. Recommendations inside findings
-  are advice, not applied fixes.
+  scope/method (mode, boundary, truth hierarchy, evidence commands run
+  with exact results, searched/not-searched), reconstruction (diagram +
+  table), layer verdicts, findings grouped by layer (severity descending
+  within layer), cross-machine interactions, coverage and limitations
+  (unverified items, inferred-intent assumptions, unrun commands).
+- Presenting the report changes no code. Recommendations are advice in
+  Modes A/B; in Mode C they scope the Workflow F fixes, applied only
+  after the document exists.
 
-## Stage-2 handoff (audit document)
+## Stage-2 / Modes B/C handoff (audit document)
 
-Trigger: user confirmation after Stage 1, or an upfront request for a
-document. The document is a **rendition** of the Stage-1 report — it
-changes no fact, severity, ID, or caveat.
+Trigger: Mode A — user confirmation after Stage 1, or an upfront request
+for a document. Modes B/C — explicit mode activation (including a named
+document path); no confirmation round-trip. The document is a
+**rendition** of the full audit report (the Stage-1 chat report in Mode A;
+the assembled report in Modes B/C) — it changes no fact, severity, ID, or
+caveat. Mode C exception: after creation the document is the loop record —
+as-found sections stay verbatim while labelled loop sections are appended
+(see `fix-and-reaudit-loop.md`).
 
 ### Path and filename
 
-1. Probe target-repo conventions first: existing `docs/audits/`,
-   `docs/reports/`, or a local audit-report pattern wins over any
-   default here.
+1. A user-named path wins over everything below (and itself activates
+   Mode B, or Mode C when fix is also requested); state it in Step 0.
+   Otherwise probe target-repo conventions first: existing
+   `docs/audits/`, `docs/reports/`, or a local audit-report pattern wins
+   over any default here.
 2. Default: `docs/audits/<machine-slug>-state-machine-audit-<YYYY-MM-DD>.md`
    (lowercase kebab, date = audit run date). One document per audit run.
-3. An existing file at the proposed path is never overwritten — stop and
-   ask (different date or suffix). Re-audits are new dated snapshots;
-   link supersession only if the target repo has that convention.
+3. An existing file at the selected path that this run did not create is
+   never overwritten — stop and ask (different date or suffix), unless the
+   user explicitly said overwrite/replace/update that file. A separate
+   later audit run is a new dated snapshot; link supersession only if the
+   target repo has that convention. Re-audit cycles inside one Mode C run
+   are **not** new snapshots: they update this run's own document.
 
 ### With `standardize-markdown-docs` available
 
@@ -123,7 +145,10 @@ changes no fact, severity, ID, or caveat.
   anything; keep substance verbatim; drop or merge nothing silently.
 - This skill's `assets/audit-report.template.md` remains the audit
   skeleton; the companion governs document mechanics (frontmatter,
-  headings, fences, placement) and the final format check.
+  headings, fences, placement) and the final format check. In Mode C the
+  companion governs initial generation and the closing format check;
+  per-cycle loop appends preserve its document mechanics without a full
+  regeneration.
 
 ### Without the companion (fallback)
 
@@ -140,7 +165,10 @@ is not a degraded format.
   "audit run finished; findings may still be open" (never `accepted`,
   which implies decisions were taken). If the target repo has no status
   convention and a `status` field would mislead its tooling, omit the
-  field and carry the meaning in the body header instead.
+  field and carry the meaning in the body header instead. In Mode C the
+  document is created mid-loop, so status never claims the run is finished
+  or `accepted`; progress and termination live in the body's loop
+  sections.
 - `date` — document creation date (`YYYY-MM-DD`), immutable. The audit
   run date is stated in the body scope header and preserved verbatim
   from Stage 1 even when Stage 2 happens on a later day.
@@ -152,13 +180,30 @@ is not a degraded format.
 
 ### Preservation verification
 
-Before reporting Stage 2 done: search the generated file for every
-finding ID, state/event name set, and severity count from the Stage-1
-inventory, and confirm the diagram and table are present in full. Report
-to the user: the path, which route generated it (companion skill or
-fallback template), and which checks actually ran (preservation search;
-companion format checklist when applicable) — with exact results, and
-unrun checks named as unrun.
+Before reporting document creation done (Mode A Stage 2, Modes B/C, and
+the Mode C initial document): search the generated file for every finding
+ID, state/event name set, and severity count from the report inventory,
+and confirm the diagram and table are present in full. At Mode C loop
+close, verify again: all IDs including appended loop discoveries, loop
+sections, and the final-state diagram/table. Report to the user: the
+path, which route generated it (companion skill or fallback template),
+and which checks actually ran (preservation search; companion format
+checklist when applicable) — with exact results, and unrun checks named
+as unrun.
+
+### Mode C commit grouping (summary)
+
+Detail lives in `fix-and-reaudit-loop.md`; the grouping rule itself:
+
+- Authorized cycle commits group by audit→fix cycle: each commit contains
+  that cycle's document state plus that cycle's fixes (`audit + fixes`,
+  `reaudit + fixes`, …), executed at cycle end after the verification
+  gate.
+- Blocked or unverified cycles never commit; a no-fix SOUND cycle is the
+  sole docs-only closing commit.
+- Without commit authorization, commit nothing and report the prescribed
+  per-cycle file sets and proposed subjects.
+- Never amend, squash, or rebase a cycle commit, and never bypass hooks.
 
 ## Anti-patterns
 
@@ -170,4 +215,10 @@ unrun checks named as unrun.
   caveats during Stage 2.
 - Inventing owners, dates, paths, subsystem names, or intended
   transitions to complete a template field.
-- Applying a fix discovered mid-audit without a separate instruction.
+- Fixing in Mode A/B, fixing an inferred or NOT-VERIFIABLE finding, or
+  bundling a fix into an in-progress audit without Mode C activation or a
+  same-conversation follow-up upgrade.
+- Committing Mode C phases separately (a report commit, then a fixes
+  commit for the same cycle), amending or squashing cycle commits, or
+  committing a blocked/unverified cycle.
+- Letting loop updates rewrite as-found evidence or renumber finding IDs.

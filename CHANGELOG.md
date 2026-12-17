@@ -10,18 +10,24 @@ installs track `main`.
 
 ### Added
 
-- Sixth skill: `audit-system-state-machine` — read-only audit of one named
+- Sixth skill: `audit-system-state-machine` — audit of one named
   machine's state handling within a named system/subsystem: explicit and
   implicit machines (FSM/statechart code, status fields, persisted
   lifecycles, flag clusters) are reconstructed as a mandatory Mermaid
   diagram plus transition table, then audited in structural, semantic,
   and verification (per-transition test coverage) layers with
   severity-graded, evidence-backed findings and an
-  UNSOUND/CONDITIONAL/SOUND rollup. Stage 1 is a comprehensive chat
-  report; Stage 2 generates the audit document via
-  `standardize-markdown-docs` when available (soft dependency — its
-  universal rules only, this skill's template owns the audit skeleton),
-  with an identical built-in fallback template otherwise.
+  UNSOUND/CONDITIONAL/SOUND rollup. Three modes: A — audit-only,
+  read-only chat report (default); B — also automatically creates the
+  audit document; C — creates the document first, then fixes confirmed
+  findings in audit→reaudit cycles until SOUND, grouping each cycle's
+  document with its fixes in one commit when commits are authorized.
+  Mode A presents a comprehensive chat report and generates the audit
+  document on confirmation; Modes B/C make the document authoritative
+  (chat summary only), generated via `standardize-markdown-docs` when
+  available (soft dependency — its universal rules only, this skill's
+  template owns the audit skeleton), with an identical built-in fallback
+  template otherwise.
 - Fifth skill: `implement-design-systems` — creation/completion companion
   to `govern-figma-design-systems`: existence-gated classification per
   locus (none / partial / legacy / code-only), a lightweight adopt-check,

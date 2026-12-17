@@ -41,14 +41,14 @@ Installed copies never auto-update — `npx skills update` is how they move.
 Grouped by workflow area; the groups mirror `skills.sh.json` exactly, so
 catalogue, registry file, and this README always tell the same story.
 
-| Skill                                                         | Area             | Best for                                                        |
-| ------------------------------------------------------------- | ---------------- | --------------------------------------------------------------- |
-| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                    |
-| [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries              |
-| [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists |
-| [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos  |
-| [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                 |
-| [`audit-system-state-machine`](#audit-system-state-machine)   | Code audits      | Auditing a named subsystem's state machine, findings only       |
+| Skill                                                         | Area             | Best for                                                                                                     |
+| ------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                                                                 |
+| [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries                                                           |
+| [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists                                              |
+| [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos                                               |
+| [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                                                              |
+| [`audit-system-state-machine`](#audit-system-state-machine)   | Code audits      | Auditing a named subsystem's state machine — audit-only by default, optional document and fix-to-SOUND modes |
 
 ### 🎮 Game development
 
@@ -206,21 +206,27 @@ npx skills add gjpgabayeron/skills --skill standardize-markdown-docs
 
 #### audit-system-state-machine
 
-Read-only audit of one named machine's state handling within a named
+Audit of one named machine's state handling within a named
 system/subsystem: detects explicit and implicit machines (FSM/statechart
 code, status or enum fields, persisted lifecycles, flag clusters),
 reconstructs each as a mandatory Mermaid diagram plus transition table,
 then audits structural, semantic/safety, and verification layers with
-severity-graded, evidence-backed findings. Stage 1 is always a
-comprehensive chat report; Stage 2 optionally generates the audit
-document, using `standardize-markdown-docs` when available (soft
-dependency) or a built-in template otherwise.
+severity-graded, evidence-backed findings. Three modes: A (default) is
+read-only with a comprehensive chat report; B also automatically creates
+the audit document; C creates the document first, then fixes confirmed
+findings in audit→fix→reaudit cycles until SOUND — when commits are
+authorized, each cycle commits together with its fixes. Documents use
+`standardize-markdown-docs` when available (soft dependency) or a
+built-in template otherwise; in Modes B/C the document is authoritative
+and chat carries a summary only.
 
 Use it when asked to audit, review, or analyze one named machine's state
-handling or lifecycle logic within a subsystem, or to find implicit state
-machines in a named subsystem. Not for designing or implementing a new
-state machine, fixing one known transition bug, formal/TLA+ verification,
-or reviewing code unrelated to state behaviour.
+handling or lifecycle logic within a subsystem, to find implicit state
+machines in a named subsystem, to document such an audit, or to fix its
+findings through reaudit cycles until SOUND. Not for designing or
+implementing a new state machine, fixing one known transition bug
+standalone, formal/TLA+ verification, or reviewing code unrelated to
+state behaviour.
 
 Example prompts:
 
@@ -230,6 +236,9 @@ Example prompts:
   transitions."
 - "Review state handling in the payment lifecycle for dead ends and
   untested transitions."
+- "Audit the order lifecycle state machine and document it."
+- "Audit the payment lifecycle, document it, and fix the findings —
+  reaudit until sound."
 
 ```bash
 npx skills add gjpgabayeron/skills --skill audit-system-state-machine

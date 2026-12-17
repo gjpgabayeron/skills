@@ -2,7 +2,9 @@
      Delete this comment. Fill every placeholder or explicitly mark it
      (none / N/A with reason). Finding IDs are assigned before Stage 1
      and never renumbered. Frontmatter: delete owner/subsystem lines
-     when unknown — never invent them. -->
+     when unknown — never invent them. Modes A/B: delete the Fix loop
+     section. Mode C: preserve all as-found sections verbatim; append
+     loop sections only. -->
 
 ---
 
@@ -26,7 +28,9 @@ subsystem: {exact subsystem name from detection evidence — omit this line if n
 - Boundary — excluded: {neighbouring machines/modules and why}
 - External dependencies: {queues, webhooks, timers, operators, other systems}
 - Source-of-truth hierarchy used: {spec/model > docs/tests > code patterns — as applied}
+- Mode: {A — Audit-only | B — Audit + Document | C — Audit + Document + Fix | C, no-document override (chat record)}
 - Evidence commands run: {exact command → result, or "none run — reason"}
+- Verification baseline (Mode C; delete otherwise): {exact command → pre-fix result, or "none run — reason"}
 - Searched: {directories/modules/artefacts covered}
 - Not searched: {skipped areas and why}
 
@@ -86,6 +90,36 @@ see table Certainty column." Delete this note otherwise.}
 
 - {Emitted/consumed events, ordering assumptions, shared fields — or
   "None found within the audited boundary."}
+
+## Fix loop and re-audit (Mode C only)
+
+{Delete this whole section in Modes A/B. In Mode C, preserve every
+as-found section above verbatim and append only here. In the no-document
+override, this section lives in the chat record instead of the file.}
+
+### Cycle log
+
+| Cycle | Findings addressed | Files changed | Verification (exact command → result) | Delta re-audit result | Commit                                                                                       |
+| ----- | ------------------ | ------------- | ------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
+| 1     | {SM IDs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new IDs}   | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
+| 2     | {SM IDs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new IDs}   | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
+
+{One row per audit→fix cycle. Commit grouping: one commit per cycle
+containing this cycle's document state plus its fixes — never a
+report-only commit followed by a separate fixes commit for the same
+cycle. A no-fix SOUND cycle is the sole docs-only closing commit.}
+
+### Final re-audit
+
+- Loop exit: {SOUND reached after full re-audit | stop exit — reason}
+- Final rollup: {UNSOUND | CONDITIONAL | SOUND within audited scope and evidence — as regenerated}
+- Resolved: {SM IDs fixed, with cycle numbers}
+- Residual findings deferred: {low/info SM IDs + reasons, or "None."}
+- Final-state reconstruction (regenerated and labelled final; the
+  as-found reconstruction above is preserved): {final-state Mermaid
+  stateDiagram-v2 plus transition table, or an explicit statement that
+  the final machine is identical to the as-found reconstruction, with
+  evidence}
 
 ## Coverage and limitations
 

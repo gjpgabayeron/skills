@@ -5,7 +5,10 @@ reconstructed machine (`reconstruction.md`), in layer order. Each check
 ends as: a finding (with evidence), a pass (evidence inspected), or
 NOT-VERIFIABLE (evidence unavailable, with the reason). "No evidence of
 a problem" after not looking is not a pass. Layer verdicts and severities
-follow `reporting-and-handoff.md`; this file defines what to check.
+follow `reporting-and-handoff.md`; this file defines what to check. In
+Mode C re-audits, delta rounds re-run only the affected checks and the
+closing SOUND gate re-runs this catalogue in full (see
+`fix-and-reaudit-loop.md`).
 
 Intent basis matters throughout: a check judged against inferred intent
 produces a finding at inferred confidence. False-positive guardrails are
@@ -129,11 +132,29 @@ against safety invariants the machine must preserve.
    are findings, severity by whether the artefact is load-bearing
    (onboarding, operator runbook) or decorative.
 
+## Re-audit use (Mode C)
+
+- **Delta round:** re-run the checks governing each attempted finding,
+  the checks over neighbouring transitions/writers the changed code
+  touches, and any layer those changes affect. Each check still ends as
+  finding / pass / NOT-VERIFIABLE with evidence; new in-boundary findings
+  append the next `SM-NNN` IDs (never renumbered — see
+  `reporting-and-handoff.md`).
+- **Regression evidence:** Layer 3 check 3 commands are re-run and
+  compared against the pre-fix baseline recorded in
+  `fix-and-reaudit-loop.md`; the evidence standard here is unchanged.
+- **SOUND gate:** the closing re-audit re-runs this entire catalogue
+  fresh over a regenerated reconstruction. No SOUND claim rests on a
+  delta round alone.
+
 ## Recording results
 
 Per check: evidence inspected, result, and — for findings — the record
 fields in `reporting-and-handoff.md`. Per layer: the verdict line
-(`PASS` / `FAIL — SM-003, SM-007` / `NOT-VERIFIABLE — reason`). Checks
+(`PASS` / `FAIL — SM-003, SM-007` / `NOT-VERIFIABLE — reason`).
+Loop-discovered findings append the next `SM-NNN` IDs with their cycle
+context in the evidence; existing records are never renumbered or
+rewritten. Checks
 that do not apply (no persistence, spec-only machine) are recorded N/A
 with the reason, never omitted: in a spec-only audit, Layers 1 and the
 intent half of Layer 2 apply; persistence/concurrency checks are N/A
