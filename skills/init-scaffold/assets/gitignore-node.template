@@ -26,8 +26,11 @@ build/
 .env.*
 !.env.example
 
-# editor / OS
-.vscode/
+# editor / OS (shared VS Code settings are versioned — see
+# references/editor-settings.md; personal editor state stays ignored)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 .DS_Store
 Thumbs.db

@@ -10,8 +10,8 @@ table is updated in the same change.
 
 | Stack                                                                | Status                             | Scope                                                                                                                                                       |
 | -------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node / TypeScript (React web: Vite, Next.js; React Router framework) | **Supported (v1)**                 | Ops baseline per `node-typescript.md`, `react-web.md`, `node-lint-format-hooks.md`                                                                          |
-| Rust                                                                 | **Supported (v1)**                 | Ops baseline only per `rust-operations.md` (no app generation)                                                                                              |
+| Node / TypeScript (React web: Vite, Next.js; React Router framework) | **Supported (v1)**                 | Ops baseline per `node-typescript.md`, `react-web.md`, `node-lint-format-hooks.md`, plus the shared agent-rules/editor/branching modules below              |
+| Rust                                                                 | **Supported (v1)**                 | Ops baseline only per `rust-operations.md` (no app generation), plus the shared agent-rules/editor/branching modules below                                  |
 | Python                                                               | Candidate — evaluate, not promised | Likely shape: `uv`/venv detection, formatter+lint wiring (`ruff`), typecheck, hooks, CI. Tool choices are _not_ settled until the gate procedure below runs |
 | Go                                                                   | Candidate — evaluate, not promised | Likely shape: `gofmt`/`go vet` or `golangci-lint` wiring, module-aware CI. Same caveat                                                                      |
 | JVM, .NET, PHP, Elixir/Erlang, mobile/native toolchains, others      | Unscheduled                        | Revisit only when the maintainer has repeated real projects in the stack                                                                                    |
@@ -20,9 +20,12 @@ table is updated in the same change.
 
 Report the detected stack and its existing ops state, preserve it untouched,
 and offer the stack-agnostic Git baseline (init-if-absent, `.gitignore`
-merge, `.editorconfig` merge) only as an explicitly scoped partial step.
-Never transplant Node/Rust tooling rules onto another stack by analogy, and
-never claim support from this file alone.
+merge, `.editorconfig` merge) only as an explicitly scoped partial step —
+plus the stack-agnostic slice of the new modules where detection supports
+it (branching section, `AGENTS.md` with no invented commands, `.vscode/`
+only with a detectable formatter; license creation stays gated on an
+explicit pick). Never transplant Node/Rust tooling rules onto another
+stack by analogy, and never claim support from this file alone.
 
 ## Expansion gates (all must pass, in order)
 
@@ -38,9 +41,10 @@ Driven by the repository's authoring standard (§1 differentiation gate):
    or narrow further; never build a near-duplicate.
 3. **Differentiation statement.** The new support must fit this skill's
    narrowed scope: detect-first ops baseline (init → hooks → lint/format/
-   typecheck/test wiring → CI running the local commands → verify),
-   greenfield + retrofit, **no application generation**, explicit deferral
-   of what framework generators own. Write the one-paragraph differentiation
+   typecheck/test wiring → CI running the local commands → editor settings
+   → agent rules → verify), greenfield + retrofit, **no application
+   generation**, explicit deferral of what framework generators own. Write
+   the one-paragraph differentiation
    where the maintainer reviews it (session report / PR), not as marketing
    copy inside the skill.
 4. **Primary-source research.** Verify every tool claim against official

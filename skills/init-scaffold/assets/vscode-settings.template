@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": "<PRIMARY-FORMATTER-EXTENSION-ID>",
+  "[<LANGUAGE>]": {
+    "editor.defaultFormatter": "<LANGUAGE-FORMATTER-EXTENSION-ID>"
+  }
+}

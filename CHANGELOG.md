@@ -10,6 +10,20 @@ installs track `main`.
 
 ### Added
 
+- `init-scaffold` expansion: the ops baseline now also covers agent rules
+  (`AGENTS.md` created detection-filled on greenfield, validate-and-merge
+  on retrofit, plus a thin `CLAUDE.md` import shim — never a second copy
+  of the rules), a documented branching strategy (trunk-based short-lived
+  branches with commit-type naming and squash-merge PR discipline as the
+  default; GitFlow only on explicit request; documentation-only, no
+  branch-protection/tooling setup), and VS Code-family editor settings
+  (`.vscode/settings.json` with format-on-save/paste and derived
+  per-language formatters, derived `extensions.json` recommendations, and
+  a gitignore exception so shared settings are versioned). License
+  creation is selection-gated: asked once on greenfield only when public
+  intent is indicated, created from canonical SPDX text only on an
+  affirmative pick with a user-supplied holder. `SECURITY.md`,
+  `CONTRIBUTING.md`, and `AUTHORING.md` creation remains deferred.
 - Sixth skill: `audit-system-state-machine` — audit of one named
   machine's state handling within a named system/subsystem: explicit and
   implicit machines (FSM/statechart code, status fields, persisted

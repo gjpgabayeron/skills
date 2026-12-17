@@ -1,0 +1,83 @@
+<!-- HOW TO USE: fill every <placeholder> from Step-0 detection and the
+     gates this skill wired; delete lines for commands/tools that do not
+     exist in the project (e.g. no test line without a test script).
+     Never hand the project a file still containing "<...>". On retrofit
+     into an existing AGENTS.md, insert only the missing sections.
+     See references/agent-rules.md. -->
+
+# <PROJECT NAME> — agent instructions
+
+## Project & stack
+
+- <STACK SUMMARY: frameworks/languages detected, package manager>
+- Version sources of truth: <e.g. .nvmrc, packageManager field,
+  rust-toolchain.toml, Cargo.toml rust-version>
+
+## Commands
+
+<!-- Only commands that exist after wiring. Use the exact package-manager
+     runner spellings (pnpm run …, npm run …, yarn …, bun run …). -->
+
+```bash
+<install command — frozen/locked form>
+<dev or run command — only if such a script exists>
+<format command>        # write
+<format:check command>  # verify (CI runs this form)
+<lint command>
+<typecheck command>
+<test command — only if a test script exists>
+<build command>
+```
+
+Rust equivalents, when Rust is present: `cargo fmt --all` (write),
+`cargo fmt --all --check` (verify), `cargo clippy … -D warnings`,
+`cargo test`, `cargo build`.
+
+## Working rules
+
+- Preserve existing patterns and deliberate tool choices; smallest change
+  that meets the request. Do not reformat or refactor unrelated code.
+- No new dependencies without disclosing and getting approval first.
+- Never weaken a gate (lint rule, strict flag, hook, CI check) to make
+  it pass. Report pre-existing failures as findings instead.
+
+## Code style & formatting
+
+- `.editorconfig` and the formatter config in this repo are the style
+  authority (<DETECTED FORMATTER>); run the format command rather than
+  hand-adjusting style. Format-on-save/paste is configured in
+  `.vscode/settings.json` for VS Code-family editors.
+
+## Git & branching
+
+- Development is trunk-based: short-lived branches off `<DEFAULT BRANCH>`
+  named `<feat|fix|chore|docs|refactor>/<kebab-description>`.
+- Merge by PR once the commands above and CI pass; update the branch
+  with `<DEFAULT BRANCH>` first; squash merge into a single commit
+  (PR titles follow the commitlint config in this repo); delete the
+  branch after merging.
+- Solo exception: the maintainer may commit directly to
+  `<DEFAULT BRANCH>` for small, low-risk changes, gates run first.
+- Stage specific files only. Commit titles follow the commitlint config
+  in this repo.
+
+## Agent behaviour & ask-before
+
+- Run the relevant commands above before claiming work is done; report
+  any command you did not run. Never bypass hooks (e.g. `--no-verify`).
+- Commit only when explicitly instructed in the conversation; push
+  never without an explicit instruction. (An instruction given in the
+  current conversation overrides this file.)
+- Ask before: installing packages, overwriting or changing tool/CI
+  config, anything touching secrets or `.env*` files, editing lockfiles
+  by hand (they change only via the package manager), changing toolchain
+  pins, and destructive git operations (amend, force-push, deleting
+  branches, reset).
+
+## Verification & handoff
+
+- Verify in order: format check → lint → typecheck → tests (if a test
+  command exists) → build.
+- Hand off with: files changed, gates run with results, anything not
+  run or pre-existing, and — when not committing — one suggested
+  commit title matching this repo's commitlint config.

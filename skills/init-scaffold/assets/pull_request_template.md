@@ -10,6 +10,11 @@
 
 -
 
+## Branching
+
+- [ ] Short-lived branch off the default branch, named per repo convention
+      (e.g. `feat/…`) — or a small direct-to-default change by the maintainer
+
 ## Verification
 
 - [ ] `format:check` passes (or repo equivalent)

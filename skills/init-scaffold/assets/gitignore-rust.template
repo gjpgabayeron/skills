@@ -8,3 +8,9 @@
 /target/
 **/*.rs.bk
 *.pdb
+
+# editor (shared VS Code settings are versioned — see
+# references/editor-settings.md; merge only when a .vscode/ is created)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

@@ -144,17 +144,22 @@ npx skills add gjpgabayeron/skills --skill implement-design-systems
 Initialize repository operations for new or existing Node/TypeScript/React
 and Rust projects: detect the current state first, initialise Git when
 absent, then add only the missing baseline — `.gitignore`/`.editorconfig`,
-commitlint and Git hooks, lint/format/typecheck wiring, and GitHub Actions
-CI that runs the same commands verified locally. Greenfield alongside
-`create-vite`/`create-next-app`/`cargo new`, or retrofit onto an existing
-repo without clobbering its config. A roadmap reference gates future
-support for other stacks/languages on genuine repeated personal use —
-candidates are evaluated, never promised.
+commitlint and Git hooks, lint/format/typecheck wiring, GitHub Actions CI
+that runs the same commands verified locally, `AGENTS.md` agent rules (with
+a thin `CLAUDE.md` shim), a documented branching strategy, and VS Code
+format-on-save/paste settings; a `LICENSE` only for public projects on an
+explicit choice. Greenfield alongside `create-vite`/`create-next-app`/
+`cargo new`, or retrofit onto an existing repo without clobbering its
+config. A roadmap reference gates future support for other stacks/languages
+on genuine repeated personal use — candidates are evaluated, never promised.
 
 Use it when asked to scaffold or set up a new project/repo, initialise Git,
-or add standard CI, commitlint, hooks, linting, formatting, or typecheck
-gates. Not for generating application code or UI, Godot projects (use
-`operate-godot-projects`), or auditing a setup you are not asked to build.
+add agent rules, document a branching strategy, set up format-on-save/paste
+or `.vscode` settings, or add standard CI, commitlint, hooks, linting,
+formatting, or typecheck gates. Not for generating application code or UI,
+Godot projects (use `operate-godot-projects`), audit/advice-only
+agent-rules or branching questions, or auditing a setup you are not asked
+to build.
 
 Example prompts:
 
@@ -164,6 +169,8 @@ Example prompts:
   ops baseline without overwriting my eslint config."
 - "New Rust binary — wire rustfmt/clippy, a toolchain pin, CI, and make
   sure target/ is gitignored."
+- "Just ran create-vite — ops baseline plus AGENTS.md agent rules,
+  format-on-save, and a documented branching strategy; no app code changes."
 
 ```bash
 npx skills add gjpgabayeron/skills --skill init-scaffold
