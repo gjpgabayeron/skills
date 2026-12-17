@@ -75,6 +75,20 @@ Detection: `project.godot` → `config/features` is authoritative; editor
 10. Prior-art hygiene: `scaff-godot` not found Dec 2026; bare `godot-kit`
     conflates ≥2 projects (never cite unqualified); OrbitKit hot-reload
     bridge never published; several MCP "tools" are prompts (tooling ref).
+11. Typing guidance in some pattern collections says "type by default"
+    (annotate members/parameters/returns). Verified form: that is a style
+    preference, not the official default — correction #2 above wins; a
+    stricter project policy applies only via its own `.gdlintrc`
+    (precedence rule 2). (Reconciled 17 Dec 2026 when absorbing the
+    upstream patterns layer.)
+12. Headless verdicts: Godot exit code reflects the runner's `quit()` only —
+    script errors can leave exit 0. Every gate run greps
+    `SCRIPT ERROR|^ERROR:|Parse Error`; `--check-only` false-fails on
+    autoload identifiers (gates ref). (17 Dec 2026.)
+13. Web export headers: COOP (`Cross-Origin-Opener-Policy: same-origin`) +
+    COEP (`Cross-Origin-Embedder-Policy: require-corp`) are required **only**
+    when Thread Support is enabled — off by default since 4.3. File://
+    serving never works for web exports. (17 Dec 2026.)
 
 ## Maintenance note
 

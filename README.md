@@ -43,7 +43,7 @@ catalogue, registry file, and this README always tell the same story.
 
 | Skill                                                         | Area             | Best for                                                                                                     |
 | ------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
-| [`operate-godot-projects`](#operate-godot-projects)           | Game development | Auditing and fixing Godot project operations                                                                 |
+| [`operate-godot-projects`](#operate-godot-projects)           | Game development | All-in-one Godot 4.x context: project operations and verified engine patterns                                |
 | [`govern-figma-design-systems`](#govern-figma-design-systems) | Design systems   | Governing, auditing, and releasing Figma libraries                                                           |
 | [`implement-design-systems`](#implement-design-systems)       | Design systems   | Creating/completing a design system when none or partial exists                                              |
 | [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos                                               |
@@ -54,16 +54,21 @@ catalogue, registry file, and this README always tell the same story.
 
 #### operate-godot-projects
 
-Audit and set up operations for existing Godot 4.x projects: detect engine
-version, layout, language and addons, then fix the repo plumbing — version
-control (Git LFS, `.tscn` merge, `.uid`), quality gates (headless
-import/check, gdformat/gdlint, headless tests), export/CI and
+All-in-one Godot 4.x context for coding agents, in two layers. Operations:
+detect engine version, layout, language and addons, then audit/fix the repo
+plumbing — version control (Git LFS, `.tscn` merge, `.uid`), quality gates
+(headless import/check, gdformat/gdlint, headless tests), export/CI and
 PCK-encryption security, `CODEOWNERS`, project `AGENTS.md`, and MCP/headless
-tool governance.
+tool governance. Patterns: write and debug engine code (GDScript/C#, nodes/
+signals, 2D/3D/physics, UI, animation, shaders, resources, audio,
+multiplayer, tilemaps, headless testing) from version-gated references where
+every pattern ends in a runnable headless check — Godot exit codes alone are
+never trusted; logs are grepped for `SCRIPT ERROR`/`ERROR:`.
 
 Use it in a repo containing `project.godot`, `.tscn`/`.gd` files or a Godot
-`.csproj`, when asked to audit a project or fix its repo/VCS/export/CI/gate
-configuration. Not for designing game systems or code patterns from scratch.
+`.csproj`, when building, debugging, testing, exporting, auditing, or setting
+up a Godot project. Not for pure game-design/balance work with no Godot
+implementation, non-Godot engines, or Godot 3.x.
 
 Example prompts:
 
@@ -73,6 +78,9 @@ Example prompts:
   project."
 - "Our export works on my machine but the GitHub Action can't find the
   templates. Fix the workflow."
+- "My CharacterBody2D loses floor contact on slopes — fix it and prove it
+  with a headless check."
+- "Web export is a black screen. Diagnose the preset and server headers."
 
 ```bash
 npx skills add gjpgabayeron/skills --skill operate-godot-projects

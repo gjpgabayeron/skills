@@ -2,7 +2,8 @@
 
 Loaded for: wiring `gdformat`/`gdlint`, GDScript style-gate config, the C#
 branch decisions, and Input Map / focus audits. This file covers _gates and
-configuration_, not code-pattern teaching.
+configuration_; code patterns themselves live in `patterns/gdscript-patterns.md`
+and `patterns/csharp-patterns.md`.
 
 ## GDScript style — what the official guide actually says
 

@@ -2,9 +2,10 @@
 
 Loaded for: layout/audit questions, scene organisation ops, autoload
 inventory/order, addon inventory, `.gdignore`, `.import`/`.uid` hygiene.
-Game-code patterns (composition design, state machines, event buses) are out
-of scope — cross-reference a pattern skill (e.g. GodotPrompter's
-`scene-organization` / `component-system`) if one is installed.
+Code patterns (node lifecycle, signals, event buses) live in
+`patterns/nodes-scenes-patterns.md` and `patterns/signals-groups-patterns.md`;
+deeper domain patterns (state machines, components) may still cross-reference
+an installed pattern skill (e.g. GodotPrompter) instead of being duplicated.
 
 ## Project layout
 
@@ -24,7 +25,8 @@ of scope — cross-reference a pattern skill (e.g. GodotPrompter's
 
 ## Scene operations audit points
 
-Pattern _teaching_ is out of scope; these are the ops-relevant facts:
+The pattern mechanics are taught in `patterns/nodes-scenes-patterns.md`;
+these are the ops-relevant facts:
 
 - Scenes are the unit of ownership/versioning: one root node per scene file,
   composition via instanced child scenes (call down, signal up). Deep

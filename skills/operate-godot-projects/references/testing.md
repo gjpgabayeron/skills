@@ -1,10 +1,11 @@
-# Testing — gate wiring only
+# Testing — framework wiring and the lightweight runner
 
 Loaded for: detecting/wiring the project's existing test framework into
-pre-commit/CI, headless commands, and result assertions. Teaching TDD
-workflow or assertion patterns is out of scope — if GodotPrompter's
-`godot-testing` skill is installed, cross-reference it instead of
-duplicating it.
+pre-commit/CI, headless commands, and result assertions. Framework-gate
+wiring lives here; the ask-first SceneTree runner (no framework to install)
+lives in `patterns/headless-testing-patterns.md`. Teaching TDD workflow is
+out of scope — if GodotPrompter's `godot-testing` skill is installed,
+cross-reference it instead of duplicating it.
 
 ## Detect first
 
@@ -14,6 +15,10 @@ duplicating it.
   (tables below) before running anything.
 - ⚠ **Never add a test framework unasked** (Q4: follow existing). If the
   project has no tests, report that as a finding and ask before wiring.
+  When the user wants coverage without a framework dependency, offer the
+  SceneTree-prototype runner from `patterns/headless-testing-patterns.md`
+  (ask-first, manual failure counting, verify-the-verifier step) — it does
+  not replace GUT/gdUnit4 where those already exist.
 
 ## GUT (bitwes/Gut) — verified headless recipe
 
@@ -66,6 +71,9 @@ godot --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd \
 - Run the import step before any test command on a fresh clone
   (`global_script_class_cache.cfg` / `class_name` resolution — see gate
   ladder in `gates-and-antipatterns.md`).
-- Gate = tests actually ran (count assertion) **and** exit code 0.
+- Gate = tests actually ran (count assertion) **and** exit code 0 **and**
+  log grep clean (`SCRIPT ERROR|^ERROR:|Parse Error` — see
+  `gates-and-antipatterns.md`; Godot exit 0 with errors in the log is a red
+  gate, not a pass).
 - Pre-commit should run the fast subset only; full suite belongs in CI.
 - Report framework + version + test count in every test-gate result.

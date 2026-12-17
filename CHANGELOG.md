@@ -25,6 +25,18 @@ installs track `main`.
 
 ### Added
 
+- `operate-godot-projects` all-in-one expansion (Dec 2026): a patterns layer
+  (`references/patterns/`, 16 references) condensed and reconciled against
+  the skill's corrections log — the project version is preserved (4.3–4.8
+  matrix, not a single 4.8 baseline), official typing guidance wins over
+  "type by default" folklore, and test frameworks are still never added
+  unasked (the SceneTree runner is offered ask-first). SKILL.md gains
+  intent routing and Workflow G for write/debug tasks; every headless gate
+  now also requires a clean `SCRIPT ERROR|^ERROR:|Parse Error` log grep
+  (Godot exit codes reflect only the runner's `quit()`, and `--check-only`
+  false-fails on autoload identifiers); export gains the no-templates
+  `--export-pack` smoke and Web COOP/COEP header guidance. The skill name
+  is unchanged, so existing installs are unaffected.
 - `init-scaffold` expansion: the ops baseline now also covers agent rules
   (`AGENTS.md` created detection-filled on greenfield, validate-and-merge
   on retrofit, plus a thin `CLAUDE.md` import shim — never a second copy

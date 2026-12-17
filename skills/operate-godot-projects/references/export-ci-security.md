@@ -45,6 +45,30 @@ credentials handling, PCK/script encryption, committed-secret audits.
   importing first is the safest cross-version habit; on 4.0–4.2 exports do
   not auto-import.
 - Export: `godot --headless --path . --export-release "<Preset>" <out/path>`.
+- ⚠ Create the output directory first (`mkdir -p <out>` on Linux/macOS,
+  `New-Item -ItemType Directory -Force <out>` on PowerShell) — export
+  failures for a missing folder look like preset errors.
+
+## Export-pack smoke (no templates needed)
+
+Before a full export (and in CI without templates installed), prove the
+preset ships what the game loads:
+
+```bash
+godot --headless --path . --import
+godot --headless --path . --export-pack "<Preset>" build/game.pck
+godot --headless --main-pack build/game.pck --quit-after 300
+```
+
+Then apply the log grep (`SCRIPT ERROR|^ERROR:`). This catches preset
+include-filter omissions (e.g. an unimported `.txt` data file never ships),
+import-remapped carriers (a `.csv` imported as a translation is absent as a
+raw file unless Keep File is set), and `res://` writes that only fail in
+exported builds. Preset-level gotchas — case-sensitive preset names,
+template flavour matching including beta/rc builds, Web COOP/COEP headers
+when Thread Support is on, Android SDK/keystore and the 4.8 custom
+template path, macOS signing/notarization — live in
+`patterns/export-patterns.md`; credentials/encryption stay here.
 
 ## Platform/feature gating
 

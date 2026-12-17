@@ -26,6 +26,10 @@ config:
     headings: true
     code_blocks: false
     tables: false
+  # Hard tabs are flagged in prose, but GDScript code samples must use
+  # tabs (official Godot style) — code blocks are exempt, as with MD013.
+  MD010:
+    code_blocks: false
   # Tables are formatted by Prettier (aligned style); keep lint in sync.
   MD060:
     style: aligned

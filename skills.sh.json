@@ -2,7 +2,7 @@
   "groups": [
     {
       "name": "game-development",
-      "description": "Game-development skills: engine project operations, tooling, and workflow governance.",
+      "description": "Game-development skills: engine project operations, development patterns, tooling, and workflow governance.",
       "skills": ["operate-godot-projects"]
     },
     {
