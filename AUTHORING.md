@@ -10,9 +10,10 @@ GitHub — `operate-godot-projects`, `govern-figma-design-systems`,
 `standardize-markdown-docs`, and `audit-system-state-machine`. Skills are published
 incrementally, one at a time, each in its own dedicated session. There is
 no fixed launch date; a skill ships when it passes the gates below.
-skills.sh catalogue indexing is still pending: it begins only after first
-installs with telemetry on and lags by days (§9). Keep this status line
-current whenever a skill ships.
+skills.sh catalogue indexing began 15 Dec 2026 after this collection's
+first installs with telemetry on (§9); live install and security-audit
+status is on skills.sh. Keep this status line current whenever a skill
+ships.
 
 ## 1. Before you write anything
 

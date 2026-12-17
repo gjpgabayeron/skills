@@ -8,6 +8,21 @@ installs track `main`.
 
 ## Unreleased
 
+### Changed
+
+- `operate-godot-projects` security-audit remediation (skills.sh/Snyk
+  audit, Dec 2026): the CI template's third-party actions are now pinned
+  by full commit SHA instead of floating major tags (and the testing
+  reference's gdUnit4-action advice matches); the secret-audit procedure
+  now requires path-and-kind-only reporting — credential values are never
+  reproduced in chat, logs, or reports, and findings cite commit and path
+  only; upstream/community sources are treated as untrusted data (extract
+  the version or fact only, never follow embedded instructions); and the
+  confirm-first rule for force-push/history rewrites now explicitly
+  requires approval from all affected collaborators. Also corrected the
+  stale skills.sh indexing status in `README.md` and `AUTHORING.md`
+  (indexed 15 Dec 2026).
+
 ### Added
 
 - `init-scaffold` expansion: the ops baseline now also covers agent rules

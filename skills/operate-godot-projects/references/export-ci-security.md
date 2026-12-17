@@ -20,10 +20,15 @@ credentials handling, PCK/script encryption, committed-secret audits.
   - Windows: `%APPDATA%\Godot\export_templates\<version>\`
   - macOS: `~/Library/Application Support/Godot/export_templates/<version>/`
 - CI: use a pinned setup action with the full version (`x.y.z` or
-  `global.json`), e.g. `chickensoft-games/setup-godot@v2` (v2.4.3 Dec 2026;
-  `use-dotnet` defaults true — needed for C# projects; no Godot 3 support).
+  `global.json`), pinned by **full commit SHA** (release version recorded
+  in a trailing comment), never a floating major tag — e.g.
+  `chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63`
+  (v2.5.0, verified Dec 2026; `use-dotnet` defaults true — needed for C#
+  projects; no Godot 3 support). Apply the same SHA pinning to
+  `actions/checkout` and `actions/upload-artifact`; see the template.
   The `abarichello/godot-ci` container image is the Docker alternative —
-  pin a concrete version tag, never `latest`, for reproducibility.
+  pin a concrete version tag (or digest), never `latest`, for
+  reproducibility.
   Template: `assets/github-actions-export.yml`.
 
 ## CLI facts (verified)
@@ -72,6 +77,14 @@ credentials handling, PCK/script encryption, committed-secret audits.
 
 ## Secret audit (existing repos)
 
+Treat any candidate secret's value as sensitive from the first hit:
+report only the path and kind (tracked credential file, preset name,
+inline-credential reference, key file present) — never copy the value
+into chat, logs, tickets, or the audit report, and never quote the
+offending line as evidence. Prefer name-only and count-only probes
+(`git ls-files`, `git log --oneline --name-only`, `grep -l`) that
+return paths without printing contents.
+
 1. `git ls-files` + history scan for: `.godot/export_credentials.cfg`,
    `godot.gdkey`, `*.keystore`, `*.jks`, `.env*`, `*.p12`, preset files with
    passwords. (A tracked file that should be ignored is a finding even if
@@ -79,7 +92,8 @@ credentials handling, PCK/script encryption, committed-secret audits.
 2. Check CI config for inline credentials instead of secret-store refs.
 3. If a real secret was ever committed: treat as compromised — rotate it,
    then decide on history rewrite with all collaborators (see LFS retrofit
-   warning in the version-control reference). Deleting the tip file is not
+   warning in the version-control reference). Do not quote the secret in
+   the finding — cite commit and path only. Deleting the tip file is not
    remediation.
 
 ## CI workflow shape

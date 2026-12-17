@@ -2,6 +2,8 @@
 # HOW TO USE: copy to .github/workflows/export.yml, then replace EVERY
 # placeholder (version, preset name, output paths). Pin the Godot version
 # exactly — export templates must match version AND flavour (mono/.NET).
+# Third-party actions are pinned by full commit SHA (version in the
+# trailing comment) — update deliberately, never float on a major tag.
 # See references/export-ci-security.md before enabling encryption options.
 name: export
 
@@ -18,11 +20,11 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           lfs: true # TODO: remove if the project does not use Git LFS
 
-      - uses: chickensoft-games/setup-godot@v2
+      - uses: chickensoft-games/setup-godot@669df51f7f4c210f0b1d58fde5dd0a1b0f031c63 # v2.5.0
         with:
           version: ${{ env.GODOT_VERSION }}
           # use-dotnet defaults to true in setup-godot v2 (needed for C#).
@@ -56,7 +58,7 @@ jobs:
           mkdir -p build/linux
           godot --headless --path . --export-release "Linux" build/linux/game.x86_64
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: build-linux
           path: build/linux/

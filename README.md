@@ -265,8 +265,10 @@ No build step, no registry submission, no publish button:
 - **skills.sh listing is downstream.** The catalogue at
   [skills.sh](https://skills.sh) indexes a repo only after its first
   installs with telemetry on, and lags by days — listing affects
-  discoverability (`npx skills find`), never installability. Indexing for
-  this collection is still pending its first installs.
+  discoverability (`npx skills find`), never installability. This
+  collection was indexed on 15 Dec 2026 after its first installs; live
+  install counts and security-audit status are on
+  [skills.sh](https://skills.sh/gjpgabayeron/skills).
 
 ## Adding a skill
 

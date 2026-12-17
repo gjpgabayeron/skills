@@ -57,8 +57,9 @@ godot --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd \
   104 discovery/usage errors. Treat anything non-zero as a red gate.
 - ⚠ **Input-event tests do not work headless** (no real input devices) —
   cover those paths with manual or windowed smoke runs; never fake a pass.
-- CI: official `godot-gdunit-labs/gdUnit4-action@v1` exists; pin the action
-  major and the Godot version together.
+- CI: official `godot-gdunit-labs/gdUnit4-action` exists; pin it by full
+  commit SHA (version in a trailing comment) and the Godot version
+  together — never float it on `@v1`.
 
 ## Wiring rules
 
