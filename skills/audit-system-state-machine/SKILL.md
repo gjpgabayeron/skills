@@ -1,6 +1,6 @@
 ---
 name: audit-system-state-machine
-description: 'Audit the state machines of a named system or subsystem in a codebase: detect explicit and implicit machines (FSM/statechart code, status or enum fields, persisted lifecycles, flag clusters), reconstruct each as a Mermaid stateDiagram-v2 plus transition table, and audit structural, semantic, and verification layers with severity-graded, evidence-backed findings. Use when asked to audit, review, or analyze one named machine state handling or lifecycle logic within a subsystem, or to find implicit state machines in a named subsystem. Read-only by default (Mode A audit-only); explicitly requested modes also create the audit document (Mode B) and fix confirmed findings in a re-audit loop to SOUND (Mode C). Do not use to design or implement a new state machine, fix one known transition bug standalone, run formal/TLA+ verification, or review code unrelated to state behavior.'
+description: 'Audit the state machines of a named system or subsystem in a codebase: detect explicit and implicit machines (FSM/statechart code, status or enum fields, persisted lifecycles, flag clusters), reconstruct each as a Mermaid stateDiagram-v2 plus transition table, and audit structural, semantic, and verification layers with severity-graded, evidence-backed findings. Use when asked to audit, review, or analyze one named machine state handling or lifecycle logic within a subsystem, or to find implicit state machines in a named subsystem. At every audit start, before auditing, the user chooses the mode: A audit-only read-only chat report (recommended when no mode is implied), B audit + document, or C audit + document + fix confirmed findings in a re-audit loop to SOUND (optionally with the document suppressed). Do not use to design or implement a new state machine, fix one known transition bug standalone, run formal/TLA+ verification, or review code unrelated to state behavior.'
 license: MIT
 ---
 
@@ -10,11 +10,12 @@ Audit the state machine of one named machine within a named system or
 subsystem: discover explicit and implicit state behaviour, reconstruct the
 machine from evidence (diagram plus transition table), and audit it in
 three layers — structural, semantic/safety, and verification — producing
-severity-graded, evidence-backed findings. By default (Mode A) this skill
-only diagnoses and edits no target code; on explicit request Mode B also
-writes the audit document and Mode C fixes confirmed findings through a
-re-audit loop to SOUND (see Modes). It never designs a replacement machine
-or runs formal proof (see Refusal and deferral).
+severity-graded, evidence-backed findings. At every audit start, before
+auditing, the user chooses the mode: Mode A only diagnoses in a chat
+report and edits no target code, Mode B also writes the audit document,
+and Mode C fixes confirmed findings through a re-audit loop to SOUND (see
+Modes). It never designs a replacement machine or runs formal proof (see
+Refusal and deferral).
 
 It complements whole-codebase state-machine sweeps and formal-verification
 skills rather than replacing them: the unit here is one named machine (or
@@ -36,7 +37,8 @@ coverage as a first-class layer.
 5. Community conventions — labelled as such, never presented as official.
 
 **Operating rules.** Mode A changes no target code; Modes B/C write only
-what the activated mode authorizes (audit document, then confirmed fixes).
+what the user-selected mode authorizes (audit document, then confirmed
+fixes).
 Every finding
 carries evidence (file:line, spec line, or cited command output); a claim
 without evidence is dropped, not softened into a finding. Never invent
@@ -48,68 +50,113 @@ conventions win over this skill's defaults wherever they exist.
 
 ## Step 0 — Detect before auditing (always)
 
-| Signal               | File / probe                                                                                                                                              | What it decides                                                            |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Request shape        | Wording: "audit/review the state machine of X", "find implicit state machines in Y", "check lifecycle logic"                                              | Audit intent and mode vs. design/implement/standalone-fix deferrals        |
-| Mode                 | Wording: none (→ Mode A), "audit and document…" (→ B), "audit and fix…" or "audit, document and fix…" (→ C); same-conversation follow-up upgrades         | Mode A/B/C, no-document override, named document path, authorization scope |
-| Named target         | The machine, subsystem, path, or entry point the user named (or its absence)                                                                              | Audit unit; whether discovery + a choice question is needed                |
-| Candidate machines   | FSM/statechart libraries or configs; enums/status fields plus transition branches; persisted lifecycle columns; boolean/flag clusters; spec/diagram files | Machine inventory and form per machine (Workflow A)                        |
-| Boundary evidence    | Writers/readers of status fields, event producers/consumers, routes/handlers, ORM hooks, DB constraints/triggers                                          | Provisional boundary, cross-machine links, searched scope                  |
-| Source of truth      | Supplied spec/model/diagram; subsystem docs; test suites; code patterns                                                                                   | Hierarchy rung per claim; inferred vs. confirmed intent                    |
-| Verification surface | Repo-defined test/lint scripts, coverage config, logging of transitions                                                                                   | Evidence commands available; verification inputs; Mode C pre-fix baseline  |
-| Doc conventions      | `docs/audits/`, `docs/reports/`, existing audit reports, doc status vocabulary; target-repo commit conventions (Mode C)                                   | Document placement, filename, frontmatter; per-cycle commit grouping       |
-| Neighbour deferrals  | Greenfield design ask; one known-broken transition; TLA+/formal request; general review                                                                   | Stop and defer per Refusal and deferral                                    |
+| Signal               | File / probe                                                                                                                                                                                                                               | What it decides                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Request shape        | Wording: "audit/review the state machine of X", "find implicit state machines in Y", "check lifecycle logic"                                                                                                                               | Audit intent and mode vs. design/implement/standalone-fix deferrals                          |
+| Mode signals         | Wording sets only the recommended option in the mandatory mode question: none (→ recommend A), "audit and document…" (→ recommend B), "audit and fix…" or "audit, document and fix…" (→ recommend C); same-conversation follow-up upgrades | The user's mode choice (A/B/C, C without document), named document path, authorization scope |
+| Named target         | The machine, subsystem, path, or entry point the user named (or its absence)                                                                                                                                                               | Audit unit; whether discovery + a choice question is needed                                  |
+| Candidate machines   | FSM/statechart libraries or configs; enums/status fields plus transition branches; persisted lifecycle columns; boolean/flag clusters; spec/diagram files                                                                                  | Machine inventory and form per machine (Workflow A)                                          |
+| Boundary evidence    | Writers/readers of status fields, event producers/consumers, routes/handlers, ORM hooks, DB constraints/triggers                                                                                                                           | Provisional boundary, cross-machine links, searched scope                                    |
+| Source of truth      | Supplied spec/model/diagram; subsystem docs; test suites; code patterns                                                                                                                                                                    | Hierarchy rung per claim; inferred vs. confirmed intent                                      |
+| Verification surface | Repo-defined test/lint scripts, coverage config, logging of transitions                                                                                                                                                                    | Evidence commands available; verification inputs; Mode C pre-fix baseline                    |
+| Doc conventions      | `docs/audits/`, `docs/reports/`, existing audit reports, doc status vocabulary; target-repo commit conventions (Mode C)                                                                                                                    | Document placement, filename, frontmatter; per-cycle commit grouping                         |
+| Neighbour deferrals  | Greenfield design ask; one known-broken transition; TLA+/formal request; general review                                                                                                                                                    | Stop and defer per Refusal and deferral                                                      |
 
-_Done when:_ the mode (or the Mode A default) and any document override,
-the named target (or its absence), candidate machines with forms, a
-provisional boundary, the source-of-truth hierarchy, and the evidence
-commands already decided by repo files are stated from file evidence, with
-open ambiguities listed for the decision points below. No decision the repo
-already answers gets re-asked.
+_Done when:_ the mode signals from wording are noted (they only preselect
+the recommended option), the named target (or its absence), candidate
+machines with forms, a provisional boundary, the source-of-truth hierarchy,
+and the evidence commands already decided by repo files are stated from
+file evidence, with open ambiguities listed for the decision points below.
+No decision the repo already answers gets re-asked. The mode question below
+then fixes the selected mode before any workflow runs.
 
-## Modes — select in Step 0, state it in every report
+## Mandatory mode question — ask at every audit start
 
-One skill, three modes. The mode is detected from the request wording in
-Step 0, stated in the report scope, and never silently assumed or upgraded.
+At the end of Step 0, once the request is confirmed in scope (not a
+near-miss deferral), ask the user to choose the mode **before any Workflow
+A–F step**, at every audit start — even when the request wording already
+states a mode. Use the environment's interactive question mechanism when
+available (choices as selectable options), otherwise a plain numbered
+question in chat, and wait for the answer before auditing.
 
-| Mode                                  | Activates on                                                                                            | Behaviour                                                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **A — Audit-only** (default)          | No mode wording                                                                                         | Workflows A–D. Read-only comprehensive chat report. No document, no edits.                                                                             |
-| **B — Audit + Document**              | "audit and document", "…create/write/generate/save the audit report/document", or a named document path | Mode A + Workflow E automatically, with no confirmation round-trip. Document is authoritative; chat gets a completion summary only.                    |
-| **C — Audit + Document + Fix**        | "audit, document and fix", "audit and fix"                                                              | Mode B + Workflow F: fix confirmed findings, then re-audit, repeating until SOUND or a stop exit. Document is created before any fix.                  |
-| **Explicit no-document override (C)** | "audit and fix, but create no document" / "chat only"                                                   | Mode C loop with the document step suppressed; chat carries the full report plus per-round and final summaries. Recorded in Step 0; not a fourth mode. |
+Offer four choices:
+
+| Choice                         | Meaning                                                                                                                                 |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **A — Audit-only**             | Read-only comprehensive chat report. No document, no edits. Recommended when no mode is implied.                                        |
+| **B — Audit + Document**       | Audit plus the audit document created automatically; document authoritative, chat gets a completion summary only.                       |
+| **C — Audit + Document + Fix** | Mode B, then fix confirmed findings in audit→fix→reaudit cycles until SOUND or a stop exit.                                             |
+| **C without document**         | Mode C loop with the document step suppressed (an override of C, not a fourth mode); chat carries the full report plus cycle summaries. |
+
+Request wording only sets the recommended option: no mode wording or
+ambiguous verbs → A; "audit and document" or a named document path → B
+(C when fix is also requested); "audit and fix" or "audit, document and
+fix" → C; C wording plus "no document"/"chat only" → C without document.
+Finding severity and "probably wants edits" never raise the recommendation.
+
+Record the selected mode (and any no-document override or named path) in
+Step 0 and state it in the report scope; never silently assume or upgrade
+it.
+
+- **Non-interactive fallback.** If no answer is possible (subagent or
+  scripted run), the user declines to choose, or says "you pick", use
+  Mode A and state it explicitly — unless the user's own wording
+  explicitly requested B or C (or C without document), in which case use
+  that stated mode. Never block an audit indefinitely on the question.
+- **Scope of the question.** Ask for every in-scope audit start. Requests
+  that are out-of-scope near-misses (greenfield design, a standalone
+  single-transition fix, formal/TLA+ verification) are deferred first and
+  never trigger the mode question.
+- **New start, new question.** The selection governs that audit run;
+  a new audit start (a new target, or a new session) re-asks. Explicit
+  same-conversation follow-up upgrades still work (see Modes).
+
+## Modes — chosen by the user at the start prompt, stated in every report
+
+One skill, three modes plus the C-without-document override. The mode is
+chosen by the user in the mandatory start prompt in Step 0, stated in the
+report scope, and never silently assumed or upgraded.
+
+| Mode                              | Suggested by request wording (only preselects the recommendation)                                       | Behaviour                                                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **A — Audit-only**                | No mode wording, or ambiguous verbs                                                                     | Workflows A–D. Read-only comprehensive chat report. No document, no edits.                                                                             |
+| **B — Audit + Document**          | "audit and document", "…create/write/generate/save the audit report/document", or a named document path | Mode A + Workflow E automatically, with no confirmation round-trip. Document is authoritative; chat gets a completion summary only.                    |
+| **C — Audit + Document + Fix**    | "audit, document and fix", "audit and fix"                                                              | Mode B + Workflow F: fix confirmed findings, then re-audit, repeating until SOUND or a stop exit. Document is created before any fix.                  |
+| **C without document (override)** | C wording plus "audit and fix, but create no document" / "chat only"                                    | Mode C loop with the document step suppressed; chat carries the full report plus per-round and final summaries. Recorded in Step 0; not a fourth mode. |
 
 Rules:
 
-- **Default is A.** Ambiguous verbs ("handle the findings", "deal with
-  it") never upgrade the mode; if intent is genuinely unclear, ask once.
-  Finding severity never implies consent to edit code or write a file.
-- **Authorization.** An explicit mode request authorizes that mode's
+- **Choice, not inference.** Request wording only sets the recommended
+  option in the mandatory start prompt. Only the user's selection (or the
+  recorded non-interactive fallback above) authorizes the mode. Ambiguous
+  verbs ("handle the findings", "deal with it") never preselect above A;
+  finding severity never implies consent to edit code or write a file.
+- **Authorization.** The user's selected mode authorizes that mode's
   routine in-scope writes (document in B/C, confirmed fixes in C) with no
   mid-run confirmation. Stop-and-ask only for escalation: document-path
   collision, scope expansion beyond the audited machine/findings,
   ambiguous intended behaviour, a fix needing redesign/API change/data
   migration, or failed verification.
-- **Conversation scope.** A mode persists for follow-ups in the same
-  conversation until its loop completes or the user explicitly changes it
-  (latest explicit instruction wins); a new session re-detects from the
-  request wording. After a Mode A report in the same conversation, "now
-  create the document" materializes the document from that report without
-  re-auditing, and "now fix them" upgrades to Mode C (document
-  materialized first, then Workflow F) — only when the report is still in
-  context, the scope is unchanged, and no intervening code changes are
-  known. Otherwise run a fresh Mode C audit; never fix from memory or a
-  pasted summary. A standalone first-message request to fix one known
-  transition bug remains a near-miss, not a mode.
+- **Conversation scope.** The selected mode governs that audit run until
+  its loop completes or the user explicitly changes it (latest explicit
+  instruction wins); every new audit start (new target or new session)
+  re-asks the mode question. After a Mode A report in the same
+  conversation, "now create the document" materializes the document from
+  that report without re-auditing, and "now fix them" upgrades to Mode C
+  (document materialized first, then Workflow F) — only when the report
+  is still in context, the scope is unchanged, and no intervening code
+  changes are known. Otherwise run a fresh Mode C audit; never fix from
+  memory or a pasted summary. A standalone first-message request to fix
+  one known transition bug remains a near-miss, not a mode.
 - **Named path.** A user-named document path beats detected convention and
-  the default path, is stated in Step 0, and itself activates Mode B (or C
-  when fix is also requested). A pre-existing file at that path is never
-  overwritten unless the user explicitly said overwrite/replace/update
-  that file.
+  the default path, is stated in Step 0, and preselects Mode B (or C when
+  fix is also requested) as the recommended option in the start prompt.
+  A pre-existing file at that path is never overwritten unless the user
+  explicitly said overwrite/replace/update that file.
 - **Pre-audit aborts.** No machine found, an ambiguous boundary, or several
   uncoupled machines in Modes B/C stop-and-ask with a chat searched-scope
-  report and **no document yet**; the mode carries over if the user picks
-  a target in the same conversation.
+  report and **no document yet**; the selected mode carries over if the
+  user picks a target in the same conversation.
 - **Mode C commits.** When cycle commits are authorized (Workflow F), each
   audit→fix cycle is one commit containing that cycle's document state plus
   its fixes — never a report-only commit followed by a separate fixes
@@ -117,6 +164,8 @@ Rules:
 
 ## Decision points — detect or ask, never silently assume
 
+- Mode not yet chosen → ask the mandatory start prompt before auditing;
+  never infer the mode from wording, finding severity, or convenience.
 - No machine found in scope → report the searched scope and stop-and-ask
   for a named entry point or broader scope; never invent a machine.
 - Several uncoupled machines and no user choice → inventory them and ask
@@ -241,11 +290,12 @@ finding IDs, severities, diagram, and table are all in that report.
 
 1. Select the document path: a user-named path wins; otherwise the
    detected convention, else the default in
-   `references/reporting-and-handoff.md`. Mode A writes only after user
-   confirmation (unless a document was already requested up front);
-   Modes B/C write automatically with no confirmation round-trip. Never
-   overwrite a pre-existing file — collision stops and asks (Modes
-   exception: updates to this run's own Mode C document).
+   `references/reporting-and-handoff.md`. Mode A writes only on a later
+   explicit request in the same conversation (a "now create the document"
+   upgrade, materialized from the Stage 1 report); Modes B/C write
+   automatically with no confirmation round-trip. Never overwrite a
+   pre-existing file — collision stops and asks (Modes exception: updates
+   to this run's own Mode C document).
 2. Inventory the full report (IDs, severities, diagram, table, findings,
    dates, caveats). If `standardize-markdown-docs` is available, follow it
    as Generate-with-preservation for a research/audit report under its
@@ -340,16 +390,21 @@ prescribed grouping was reported.
 Trigger prompts (this skill should load):
 
 - "Audit the state machine of the order subsystem — is the lifecycle
-  sound?" → named subsystem, audit intent.
+  sound?" → named subsystem, audit intent; mode question asks first
+  (A recommended).
 - "Find the implicit state machines in billing and check their
-  transitions." → discovery within a named subsystem.
+  transitions." → discovery within a named subsystem; mode question asks
+  first (A recommended).
 - "Review state handling in the payment lifecycle for dead ends and
-  untested transitions." → state-handling audit with named layers.
-- "Audit the order lifecycle state machine and document it." → Mode B:
-  audit plus automatic audit document, chat summary only.
+  untested transitions." → state-handling audit with named layers; mode
+  question asks first (A recommended).
+- "Audit the order lifecycle state machine and document it." → mode
+  question recommends B from the wording; if B is chosen: audit plus
+  automatic audit document, chat summary only.
 - "Audit the payment lifecycle, document it, and fix the findings —
-  reaudit until sound." → Mode C: document first, then fix→re-audit
-  cycles to SOUND (per-cycle commits when authorized).
+  reaudit until sound." → mode question recommends C from the wording; if
+  C is chosen: document first, then fix→re-audit cycles to SOUND
+  (per-cycle commits when authorized).
 
 Near-miss prompts (this skill should **not** load):
 

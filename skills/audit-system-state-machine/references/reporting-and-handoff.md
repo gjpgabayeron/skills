@@ -108,9 +108,12 @@ format result — the two are never merged or substituted (see Handoff).
 
 ## Stage-2 / Modes B/C handoff (audit document)
 
-Trigger: Mode A — user confirmation after Stage 1, or an upfront request
-for a document. Modes B/C — explicit mode activation (including a named
-document path); no confirmation round-trip. The document is a
+Trigger: Mode A — a later explicit request in the same conversation to
+create the document (materialized from the Stage-1 report without
+re-auditing), or an explicit follow-up upgrade. Modes B/C — the user
+selected B or C in the mandatory start prompt (the C-without-document
+override suppresses the document instead); no confirmation round-trip.
+The document is a
 **rendition** of the full audit report (the Stage-1 chat report in Mode A;
 the assembled report in Modes B/C) — it changes no fact, severity, ID, or
 caveat. Mode C exception: after creation the document is the loop record —
@@ -119,9 +122,10 @@ as-found sections stay verbatim while labelled loop sections are appended
 
 ### Path and filename
 
-1. A user-named path wins over everything below (and itself activates
-   Mode B, or Mode C when fix is also requested); state it in Step 0.
-   Otherwise probe target-repo conventions first: existing
+1. A user-named path wins over everything below; state it in Step 0 and
+   preselect Mode B (or Mode C when fix is also requested) as the
+   recommended option in the start prompt. Otherwise probe target-repo
+   conventions first: existing
    `docs/audits/`, `docs/reports/`, or a local audit-report pattern wins
    over any default here.
 2. Default: `docs/audits/<machine-slug>-state-machine-audit-<YYYY-MM-DD>.md`
@@ -216,8 +220,8 @@ Detail lives in `fix-and-reaudit-loop.md`; the grouping rule itself:
 - Inventing owners, dates, paths, subsystem names, or intended
   transitions to complete a template field.
 - Fixing in Mode A/B, fixing an inferred or NOT-VERIFIABLE finding, or
-  bundling a fix into an in-progress audit without Mode C activation or a
-  same-conversation follow-up upgrade.
+  bundling a fix into an in-progress audit without Mode C selection (or a
+  same-conversation follow-up upgrade).
 - Committing Mode C phases separately (a report commit, then a fixes
   commit for the same cycle), amending or squashing cycle commits, or
   committing a blocked/unverified cycle.

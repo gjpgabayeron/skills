@@ -10,6 +10,17 @@ installs track `main`.
 
 ### Changed
 
+- `audit-system-state-machine`: the audit mode is now chosen by the user
+  in a mandatory start-of-audit prompt before any workflow runs — offering
+  A (audit-only chat report), B (audit + document), C (audit + document +
+  fix loop), and C without document (override, not a fourth mode) — instead
+  of being detected silently from request wording. Wording only preselects
+  the recommended option in the prompt (none/ambiguous → A, "and document"
+  or a named path → B, "and fix" → C); the question is asked at every
+  in-scope audit start even when a mode is worded, every new audit start
+  re-asks, same-conversation follow-up upgrades still work, and the
+  non-interactive fallback is explicit Mode A (or an explicitly worded
+  mode). Commit authorization for Mode C is unchanged.
 - `operate-godot-projects` security-audit remediation (skills.sh/Snyk
   audit, Dec 2026): the CI template's third-party actions are now pinned
   by full commit SHA instead of floating major tags (and the testing

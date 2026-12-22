@@ -13,7 +13,8 @@ records still follow `reporting-and-handoff.md`; checks still follow
 
 All of these are recorded before any target code changes:
 
-- **Mode authority.** Mode C was explicitly requested, or reached by a
+- **Mode authority.** Mode C (including the C-without-document override)
+  was selected by the user in the mandatory start prompt, or reached by a
   same-conversation follow-up upgrade under the Modes rules in `SKILL.md`
   (Stage 1 report in context, scope unchanged, no known intervening code
   changes). A stale or absent report means a fresh Mode C audit first —

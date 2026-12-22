@@ -1,27 +1,34 @@
 # Detection and boundaries reference
 
-Workflow A (and Step 0) from `SKILL.md`. Use it to detect the mode, find
-candidate state machines, classify their form, fix the audit boundary and
-unit, and declare the source-of-truth hierarchy — all from file evidence,
-before any reconstruction or judgement.
+Workflow A (and Step 0) from `SKILL.md`. Use it to detect mode signals
+(which only set the recommended option in the mandatory mode question),
+find candidate state machines, classify their form, fix the audit boundary
+and unit, and declare the source-of-truth hierarchy — all from file
+evidence, before any reconstruction or judgement.
 
-## Mode detection (Step 0)
+## Mode suggestion and selection (Step 0)
 
-The mode is decided here, from request wording and conversation state —
-never from finding severity, report length, or an assumption that the
-user "probably wants" edits. The binding rules live in the Modes section
-of `SKILL.md`; this is the probe table behind it:
+The mode is chosen by the user in the mandatory start prompt at the end of
+Step 0 (four choices: A, B, C, C without document) — never inferred from
+finding severity, report length, or an assumption that the user "probably
+wants" edits. Request wording only preselects the recommended option. The
+binding rules live in the Modes section of `SKILL.md`; this is the probe
+table behind the recommendation:
 
-| Signal in request / conversation                                              | Mode decided                                                                                  |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| No mode wording                                                               | **A — Audit-only** (default, read-only chat report)                                           |
-| "audit and document", "…create/write/generate/save the audit report/document" | **B — Audit + Document** (automatic document)                                                 |
-| A named document path anywhere in the request                                 | **B** (or C when fix is also requested) — naming a path is itself document activation         |
-| "audit and fix", "audit, document and fix"                                    | **C — Audit + Document + Fix** (document included as the loop record, created before any fix) |
-| Mode C wording plus explicit "no document" / "chat only"                      | **C with no-document override** (chat authoritative; not a fourth mode)                       |
-| After a Mode A report in this conversation: "now create the document"         | Mode B materialization from that report, without re-auditing (conditions in `SKILL.md`)       |
-| After a Mode A report in this conversation: "now fix them"                    | Upgrade to Mode C: document materialized first, then Workflow F (conditions in `SKILL.md`)    |
-| Ambiguous verbs ("handle the findings", "deal with it")                       | Stays at the current mode (A by default); ask once if intent is genuinely unclear             |
+| Signal in request / conversation                                              | Recommended option in the start prompt                                                                    |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| No mode wording, or ambiguous verbs ("handle the findings", "deal with it")   | **A — Audit-only** (read-only chat report); never preselect above A                                       |
+| "audit and document", "…create/write/generate/save the audit report/document" | **B — Audit + Document** (automatic document)                                                             |
+| A named document path anywhere in the request                                 | **B** (or C when fix is also requested) — naming a path recommends document mode                          |
+| "audit and fix", "audit, document and fix"                                    | **C — Audit + Document + Fix** (document included as the loop record, created before any fix)             |
+| Mode C wording plus explicit "no document" / "chat only"                      | **C without document** (chat authoritative; not a fourth mode)                                            |
+| After a Mode A report in this conversation: "now create the document"         | Follow-up upgrade: document materialized from that report, without re-auditing (conditions in `SKILL.md`) |
+| After a Mode A report in this conversation: "now fix them"                    | Follow-up upgrade to Mode C: document materialized first, then Workflow F (conditions in `SKILL.md`)      |
+
+The user's answer fixes the mode for that audit run and is recorded in
+Step 0; a new audit start re-asks. Non-interactive fallback (no answer
+possible, declined, or "you pick"): Mode A stated explicitly, unless the
+user's own wording explicitly requested B or C — see `SKILL.md`.
 
 Commit signals (relevant in Mode C only, executed per
 `fix-and-reaudit-loop.md`): record whether the request explicitly asks
@@ -67,7 +74,7 @@ One record per candidate machine, built from evidence only:
   what happens on restart mid-lifecycle.
 - **Tests present** — files that exercise states or transitions, if any.
 - **Certainty** — confirmed from code, or inferred from docs/names only.
-- **Mode and commit signals** — detected mode and any override, named
+- **Mode and commit signals** — user-selected mode and any override, named
   document path, and (Mode C) git-repo presence, commit-wording in the
   request, repo commit-convention evidence, and any recent grouped-cycle
   commit pattern observed.
@@ -139,8 +146,10 @@ Rules:
 
 ## Done checklist
 
-- [ ] Mode (A/B/C, plus any no-document override or named path) and, in
-      Mode C, commit signals stated from request/repo evidence.
+- [ ] Mode chosen by the user in the mandatory start prompt (A/B/C, or C
+      without document), or the recorded non-interactive fallback; any
+      named path stated, and, in Mode C, commit signals stated from
+      request/repo evidence.
 - [ ] Inventory table complete (machine, form, evidence, writers,
       persistence, tests, certainty).
 - [ ] Boundary stated: included, excluded, dependency surfaces;
