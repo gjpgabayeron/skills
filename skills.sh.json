@@ -24,6 +24,11 @@
       "name": "code-audits",
       "description": "Codebase audits: state-machine and lifecycle behaviour of named systems/subsystems, audit-only by default with optional document and fix modes.",
       "skills": ["audit-system-state-machine"]
+    },
+    {
+      "name": "desktop-ui",
+      "description": "Native desktop interface construction: shells, layout, theming, responsiveness, focus and scrolling for Rust/GPUI applications.",
+      "skills": ["construct-gpui-ui"]
     }
   ]
 }

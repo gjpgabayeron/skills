@@ -11,7 +11,7 @@
 > Claude Code, Codex, Cursor, and 70+ more) behave the same careful way in
 > every repo, instead of improvising per project.
 
-**Status:** 7 skills live and installable today. They ship one at a time,
+**Status:** 8 skills live and installable today. They ship one at a time,
 each passing the gates in [AUTHORING.md](AUTHORING.md); this catalogue
 grows by one entry per release. (When you add a skill, bump this count and
 add its table row — see "Adding a skill" below.)
@@ -50,6 +50,7 @@ catalogue, registry file, and this README always tell the same story.
 | [`init-scaffold`](#init-scaffold)                             | Project setup    | Baselines for new/existing Node, TypeScript, React, Rust repos                                                 |
 | [`standardize-markdown-docs`](#standardize-markdown-docs)     | Documentation    | Uniform ADRs, specs, plans, and RFC/design docs                                                                |
 | [`audit-system-state-machine`](#audit-system-state-machine)   | Code audits      | Auditing a named subsystem's state machine — mode chosen at every start: audit-only, document, or fix-to-SOUND |
+| [`construct-gpui-ui`](#construct-gpui-ui)                     | Desktop UI       | Building GPUI/GPUI Kit desktop surfaces: shells, tokens, responsive, focus, scrolling                          |
 
 ### 🎮 Game development
 
@@ -293,6 +294,47 @@ Example prompts:
 
 ```bash
 npx skills add gjpgabayeron/skills --skill audit-system-state-machine
+```
+
+### 🖥️ Desktop UI
+
+#### construct-gpui-ui
+
+Construction guidance for native desktop interfaces in GPUI and
+GPUI Kit (Rust): place features in capability crates, choose a
+stable shell and panel contracts, compose at the smallest correct
+unit (`div()` → `RenderOnce` → retained entity view → custom
+`Element` last), style from theme tokens on one rem zoom scale,
+adapt components with `container_query` (window size only for shell
+decisions), and own focus and scrolling per region. Stack-detecting
+and layer-labelled — plain GPUI, GPUI Kit, and Zed-internal
+reference patterns are never blended — with a stale-pattern register
+for pre-2025 GPUI APIs. Sources: official GPUI docs and GPUI Kit
+Design/Coding Guides (Longbridge, CC BY 4.0, attributed in-skill).
+Defers component catalogue/API mechanics to Longbridge's GPUI Kit
+skills.
+
+Use it when building or changing GPUI screens, views, layouts,
+sidebars, dialogs, panes, theming, zoom or responsive behaviour in
+a repo with `gpui` or `gpui-kit` in `Cargo.toml`. Not for project
+scaffolding/ops (`init-scaffold`), abstract design-system
+governance (`implement-`/`govern-design-systems`), GPUI Kit
+catalogue/API lookup (Longbridge skills), other frameworks
+(egui/iced/Slint/Tauri), Zed editor settings, or standalone audits.
+
+Example prompts:
+
+- "Build a GPUI settings screen with sidebar navigation and
+  resizable panes, following this app's existing theme tokens."
+- "This GPUI app's content won't shrink — restructure it into a
+  master–detail shell with proper panel contracts."
+- "Make this pane adapt when it gets narrow — window size or
+  container size?"
+- "Replace the `px()` and colour literals in this view with theme
+  tokens, and check zoom at larger base-font sizes."
+
+```bash
+npx skills add gjpgabayeron/skills --skill construct-gpui-ui
 ```
 
 ## How publishing works

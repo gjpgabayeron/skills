@@ -36,6 +36,23 @@ installs track `main`.
 
 ### Added
 
+- `construct-gpui-ui` initial skill: construction guidance
+  for native desktop interfaces in GPUI and GPUI Kit (Rust) —
+  capability-crate placement, stable shells and panel contracts,
+  `div()`/`RenderOnce`/entity composition, theme tokens on one rem
+  zoom scale, `container_query` responsiveness, explicit focus and
+  region-owned scrolling, plus a failure table and shipping
+  checklist. Stack-detecting and layer-labelled (plain GPUI /
+  GPUI Kit / Zed-internal reference), version-detecting instead of
+  pinned, with a stale-pattern register (pre-2025 GPUI contexts,
+  old entry points, 0.2.2-era pins) in
+  `references/provenance-and-versions.md`. Sources: official GPUI
+  docs and GPUI Kit Design/Coding Guides (Longbridge, CC BY 4.0,
+  attributed in-skill). Defers catalogue/API
+  mechanics to Longbridge's GPUI Kit skills and scaffolding to
+  `init-scaffold`. Instruction-only: no scripts, assets, or
+  templates. Ships seven references under `references/` and opens
+  the new `desktop-ui` catalogue group.
 - `practice-game-design` initial skill (Dec 2026): an instruction-only
   game-design and process field manual in original prose, with Godot 4.x as the
   sole engine context. Covers
