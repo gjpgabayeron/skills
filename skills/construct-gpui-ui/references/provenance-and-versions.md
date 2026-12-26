@@ -58,15 +58,16 @@ are a baseline, not a substitute:
 Flag, do not copy. Each entry: what old material teaches, why it is
 dead, what replaces it.
 
-| Stale teaching                                                                          | Status                                    | Current form                                       |
-| --------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------- |
-| `ViewContext`/`WindowContext`/`ModelContext`, `cx.new_view(...)`, `View`/`Model` traits | Eliminated Jan 2025 (Zed PR #22632)       | `Entity<T>`, `Context<T>`, `&mut App`              |
-| `App::new().run`, old spawn closures                                                    | Legacy entry points                       | `Application::new().run(...)`, current spawn forms |
-| `Flex`/`Stack`/`Align`/`Container` element taxonomy (2023)                              | Superseded by `div()`                     | `div()` + flex methods, `RenderOnce`               |
-| `gpui = "0.2.2"` pins in tutorials/skills                                               | Predates standalone repo + platform split | Detected project pin; re-verify APIs               |
-| `h_flex`/`v_flex`/`Button`/`cx.theme()` presented as plain GPUI                         | Kit/Zed-internal surfaces                 | Label layer; plain GPUI uses `div()`               |
-| `px()`/raw-colour literals as layout teaching                                           | Contradicts Kit guides at app layer       | Rem helpers + theme tokens (element layer exempt)  |
-| `longbridge/gpui-component` URLs/names                                                  | Redirected/404; renamed GPUI Kit          | gpui-kit.com, `gpui_kit::component`/`::base`       |
+| Stale teaching                                                                          | Status                                        | Current form                                              |
+| --------------------------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------- |
+| `ViewContext`/`WindowContext`/`ModelContext`, `cx.new_view(...)`, `View`/`Model` traits | Eliminated Jan 2025 (Zed PR #22632)           | `Entity<T>`, `Context<T>`, `&mut App`                     |
+| `App::new().run`, old spawn closures                                                    | Legacy entry points                           | `Application::new().run(...)`, current spawn forms        |
+| `Flex`/`Stack`/`Align`/`Container` element taxonomy (2023)                              | Superseded by `div()`                         | `div()` + flex methods, `RenderOnce`                      |
+| `gpui = "0.2.2"` pins in tutorials/skills                                               | Predates standalone repo + platform split     | Detected project pin; re-verify APIs                      |
+| `h_flex`/`v_flex`/`Button`/`cx.theme()` presented as plain GPUI                         | Kit/Zed-internal surfaces                     | Label layer; plain GPUI uses `div()`                      |
+| `px()`/raw-colour literals as layout teaching                                           | Contradicts Kit guides at app layer           | Rem helpers + theme tokens (element layer exempt)         |
+| `viewport_size() / scale_factor()` in layout (older snippets)                           | Double-applies DPI scaling on a logical value | Logical `Pixels` as returned; convert only `DevicePixels` |
+| `longbridge/gpui-component` URLs/names                                                  | Redirected/404; renamed GPUI Kit              | gpui-kit.com, `gpui_kit::component`/`::base`              |
 
 ## Vocabulary map
 

@@ -32,6 +32,38 @@ comparison, the legitimate `px()` use. (In this fragment `v_flex()`/
 `h_flex()` are GPUI Kit helpers; the plain-GPUI spelling is
 `div().flex().flex_col()` / `.flex_row()`.)
 
+## Logical pixels: do not divide layout values by the scale factor
+
+`window.viewport_size()` returns `Size<Pixels>`, and GPUI `Pixels`
+are **logical** pixels — in 0.3.0 the platform layer converts the
+physical content size to logical (`to_pixels(scale_factor)`) before
+handing it over; re-check the pinned version's source. `px(...)`,
+element bounds, and every other layout value are logical too.
+`window.scale_factor()` (device pixels per logical pixel) exists
+for converting at genuine device-pixel boundaries, not layout math.
+
+Dividing a layout value by the scale factor double-applies DPI
+scaling. It is invisible at 100% scaling — the common dev-machine
+default, which is how the bug ships — and breaks at 125%/150%
+(most Windows laptops) and 200% (Retina). The reflex usually comes
+from APIs whose size is physical (winit `physical_size`, raw Win32,
+SDL) or from `DevicePixels` conversion snippets (e.g. sizing a
+rendered image) copied onto a `Pixels` value. Older pre-1.0
+blog/tutorial code may show the division; check the types and
+source of the version you are pinned to, not a snippet.
+
+Rule: reach for `scale_factor()` only at device-pixel boundaries —
+`DevicePixels` values (rendered images, textures) and OS APIs
+(Win32 rects, screenshots). If you are dividing by the scale factor
+inside an element tree and the value is not named `DevicePixels`,
+stop and check the types.
+
+Sizing the root is the same lesson: `.w_full()`/`.h_full()` on the
+root element resolves against an indefinite parent and falls back
+to content size. Size the root with the definite logical viewport
+size instead (`window.viewport_size()`, undivided); GPUI re-renders
+on resize.
+
 ## Component-level: `container_query`
 
 Use `container_query` when a component should change layout to fit
@@ -90,3 +122,11 @@ explicit Rust condition at the owning layer — no hidden global.
 - Defaults are measured, not assumed: if a component's size must
   come from its contents, say so explicitly — `container_query`'s
   fill-parent default will otherwise silently decide for you.
+- Test OS display scaling separately from rem zoom: 125% and 150%
+  (200% where available), plus mixed-DPI multi-monitor if possible.
+  The double-scaling bug class is a no-op at 100%, so passing there
+  proves nothing.
+- Distrust DPI-unaware tooling when validating scaling: e.g.
+  PowerShell 5.1 window rects are virtualized and its screenshots
+  cropped, which fabricates "still broken" captures. Measure with
+  DPI-aware tooling or in-app bounds.

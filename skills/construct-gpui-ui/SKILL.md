@@ -123,6 +123,13 @@ references). "Construct" means one install, not everything loaded.
   uses scale helpers and theme tokens; `px()` is reserved for
   physical/raster boundaries (hairlines, platform insets, bitmap
   sizes, hit-test tolerance).
+- GPUI layout values are logical pixels: `px()`, `Pixels`,
+  `viewport_size()`, and element bounds need no DPI conversion.
+  Reach for `scale_factor()` only at device-pixel boundaries
+  (`DevicePixels` images/textures, OS API rects) — dividing a
+  layout value by it double-applies scaling and passes undetected
+  at 100%. User zoom is the rem axis (`set_rem_size()`), never
+  `scale_factor()` math (see `references/responsive-adaptation.md`).
 - Keep `render` pure: no entity updates, overlay opens/closes, or
   subscriptions created during render; call `cx.notify()` from
   handlers when state changes affect the UI.

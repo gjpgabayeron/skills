@@ -10,6 +10,14 @@ installs track `main`.
 
 ### Changed
 
+- `construct-gpui-ui`: documented the logical-vs-device pixel pitfall —
+  GPUI layout values (`viewport_size()`, `Pixels`, element bounds) are
+  already logical, so dividing by `scale_factor()` double-applies DPI
+  scaling (invisible at 100%, broken at 125%+); `scale_factor()` is only
+  for `DevicePixels`/OS boundaries, and user zoom belongs on the rem
+  axis (`set_rem_size()`), not scale-factor math. Also covers root
+  sizing (no `.w_full()`/`.h_full()` against an indefinite parent) and
+  validating at 125%/150% OS scaling with DPI-aware tooling.
 - `audit-system-state-machine`: the audit mode is now chosen by the user
   in a mandatory start-of-audit prompt before any workflow runs — offering
   A (audit-only chat report), B (audit + document), C (audit + document +

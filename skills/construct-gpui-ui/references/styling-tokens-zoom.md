@@ -54,6 +54,13 @@ surfaces:
 - test at several base-font values, not only the default, and treat
   clipping at any tested value as a construction defect.
 
+User-controlled zoom is the rem axis: set the window rem size
+(`set_rem_size(...)` / the theme's base font size), never manual
+multiplication or division by `scale_factor()`. OS display scaling
+is a different axis again — GPUI already hands layout logical
+pixels (see `responsive-adaptation.md`), so rem zoom must not
+re-apply the OS scale factor a second time.
+
 ## Surfaces and elevation
 
 Elevation explains **stacking, not importance**. The base window
