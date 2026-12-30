@@ -10,6 +10,18 @@ installs track `main`.
 
 ### Changed
 
+- `audit-system-state-machine`: findings are now identified by
+  descriptive kebab slugs (`structural-paid-payment-timeout-dead-end`
+  — layer + affected state/event + defect essence, with a machine
+  segment for multi-machine units) instead of opaque sequential
+  `SM-NNN` IDs. Slugs are assigned in presentation order before
+  Stage 1, are immutable (collisions take `-2`/`-3` suffixes at
+  assignment), and Mode C discoveries append fresh slugs; no
+  `SM-NNN` alias is kept. The sole carve-out: Mode C commit subjects
+  may use short state-event-defect phrases when full slugs would
+  exceed the target repo's header conventions, with full slugs in
+  the same commit's cycle log. Severity, verdict, and loop logic
+  are unchanged.
 - `construct-gpui-ui`: documented the logical-vs-device pixel pitfall —
   GPUI layout values (`viewport_size()`, `Pixels`, element bounds) are
   already logical, so dividing by `scale_factor()` double-applies DPI

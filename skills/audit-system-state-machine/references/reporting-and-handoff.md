@@ -11,24 +11,61 @@ template must not reinvent.
 
 ## Finding record
 
-One record per finding. IDs (`SM-001`, `SM-002`, …) are assigned in
-presentation order — layer order, then severity descending — before the
-Stage-1 report is presented, and are never renumbered afterwards
-(Stage 2 preserves them verbatim). Findings discovered by a Mode C
-re-audit append the next IDs in sequence; they never renumber existing
-ones (see `fix-and-reaudit-loop.md`).
+One record per finding. Each finding is identified by a descriptive
+slug, never an opaque sequential ID:
+`{layer}-{state}-{event}-{defect}` in lowercase kebab built from
+machine terms — e.g. `structural-paid-payment-timeout-dead-end`,
+`semantic-refund-accepted-after-shipped`,
+`verification-paid-shipped-transition-untested`. Slugs are assigned in
+presentation order — layer order, then severity descending — before
+the Stage-1 report is presented, and are never changed afterwards
+(Stage 2 preserves them verbatim; polishing a Title never renames its
+slug). Findings discovered by a Mode C re-audit get fresh slugs
+appended in discovery order; existing slugs are never renamed or
+reused (see `fix-and-reaudit-loop.md`). Presentation order governs
+list order only — it is not encoded in the slug.
 
-| Field          | Content                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| ID             | `SM-NNN`, stable across chat report and document                                                                    |
-| Title          | One line naming the defect in machine terms (states/events), not code smells                                        |
-| Layer          | structural / semantic / verification                                                                                |
-| Severity       | critical / high / medium / low / info (definitions below)                                                           |
-| Confidence     | confirmed / inferred (basis from the truth hierarchy)                                                               |
-| Evidence       | file:line pointers; spec/doc line for intent; exact command + result where run                                      |
-| Affected       | State(s) and event(s), transition-table row(s) where applicable                                                     |
-| Impact         | Consequence if unaddressed, in system/user terms                                                                    |
-| Recommendation | Cheapest sufficient remedy; prose in Modes A/B — in Mode C it scopes the Workflow F fix, never a redesign beyond it |
+Slug construction:
+
+- **Tokens:** layer, then primary affected state (the transition's
+  from-state where applicable), primary event, and a 2–4-word defect
+  essence from the Title, using the machine's own state/event
+  vocabulary. For a multi-machine audit unit, insert the machine slug
+  (lowercase kebab, as in the document filename) after the layer:
+  `{layer}-{machine-slug}-{state}-{event}-{defect}`; single-machine
+  slugs omit it. A finding affecting several states names the primary
+  state/event only. A finding with no single state/event (a global
+  verification or observability gap, an implicit-machine info note)
+  uses layer (+ machine slug when applicable) plus the defect
+  essence or element name, e.g.
+  `verification-transition-observability-missing`.
+- **Normalisation:** split camelCase at lower/digit-to-upper
+  boundaries (`PaymentTimeout` → `payment-timeout`), lowercase, turn
+  every run of characters outside `a-z0-9` into a single hyphen,
+  collapse repeated hyphens, and strip hyphens from either end.
+  Allowed characters are `a-z0-9-` only, so a slug survives headings,
+  tables, and commit subjects.
+- **Length:** target at most ~70 characters. Shorten the defect
+  phrase first; never drop layer/state/event tokens and never
+  truncate mid-token.
+- **Collisions:** if a newly assigned slug already exists, append
+  `-2`, `-3`, … in assignment order. The suffixed slug is then fixed
+  like every other slug.
+- **Never in a slug:** severity, verdict, cycle number, or date —
+  all can change on re-audit, and a changed slug is no longer an
+  identifier.
+
+| Field             | Content                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Identifier (slug) | Descriptive kebab slug (construction above), stable across chat report and document                                 |
+| Title             | One line naming the defect in machine terms (states/events), not code smells                                        |
+| Layer             | structural / semantic / verification                                                                                |
+| Severity          | critical / high / medium / low / info (definitions below)                                                           |
+| Confidence        | confirmed / inferred (basis from the truth hierarchy)                                                               |
+| Evidence          | file:line pointers; spec/doc line for intent; exact command + result where run                                      |
+| Affected          | State(s) and event(s), transition-table row(s) where applicable                                                     |
+| Impact            | Consequence if unaddressed, in system/user terms                                                                    |
+| Recommendation    | Cheapest sufficient remedy; prose in Modes A/B — in Mode C it scopes the Workflow F fix, never a redesign beyond it |
 
 A claim without evidence is not a finding: find the pointer or drop the
 claim. Speculation about intent is labelled _inferred_ in Confidence and
@@ -115,7 +152,7 @@ selected B or C in the mandatory start prompt (the C-without-document
 override suppresses the document instead); no confirmation round-trip.
 The document is a
 **rendition** of the full audit report (the Stage-1 chat report in Mode A;
-the assembled report in Modes B/C) — it changes no fact, severity, ID, or
+the assembled report in Modes B/C) — it changes no fact, severity, slug, or
 caveat. Mode C exception: after creation the document is the loop record —
 as-found sections stay verbatim while labelled loop sections are appended
 (see `fix-and-reaudit-loop.md`).
@@ -144,7 +181,7 @@ as-found sections stay verbatim while labelled loop sections are appended
   "Audit-only" is a _document-format_ checklist — a final verification
   gate for the generated file, never a re-grading of machine findings.)
 - Generate the new file under its preservation discipline, treating the
-  Stage-1 report as the source: inventory IDs, severities, diagram,
+  Stage-1 report as the source: inventory slugs, severities, diagram,
   table, findings, dates, and caveats; map sections before moving
   anything; keep substance verbatim; drop or merge nothing silently.
 - This skill's `assets/audit-report.template.md` remains the audit
@@ -186,9 +223,9 @@ is not a degraded format.
 
 Before reporting document creation done (Mode A Stage 2, Modes B/C, and
 the Mode C initial document): search the generated file for every finding
-ID, state/event name set, and severity count from the report inventory,
+slug, state/event name set, and severity count from the report inventory,
 and confirm the diagram and table are present in full. At Mode C loop
-close, verify again: all IDs including appended loop discoveries, loop
+close, verify again: all slugs including appended loop discoveries, loop
 sections, and the final-state diagram/table. Report to the user: the
 path, which route generated it (companion skill or fallback template),
 and which checks actually ran (preservation search; companion format
@@ -205,6 +242,9 @@ Detail lives in `fix-and-reaudit-loop.md`; the grouping rule itself:
   gate.
 - Blocked or unverified cycles never commit; a no-fix SOUND cycle is the
   sole docs-only closing commit.
+- Subjects name the cycle and its findings descriptively — full slugs
+  when they fit the target repo's conventions, otherwise short
+  state-event-defect phrases (full slugs always in the cycle log).
 - Without commit authorization, commit nothing and report the prescribed
   per-cycle file sets and proposed subjects.
 - Never amend, squash, or rebase a cycle commit, and never bypass hooks.
@@ -215,8 +255,8 @@ Detail lives in `fix-and-reaudit-loop.md`; the grouping rule itself:
 - Merging the machine verdict (UNSOUND/CONDITIONAL/SOUND) with any
   document-format verdict, or letting the companion's PASS/FAIL language
   re-grade findings.
-- Renumbering finding IDs, re-grading severities, or dropping inferred
-  caveats during Stage 2.
+- Renaming or reusing finding slugs, re-grading severities, or dropping
+  inferred caveats during Stage 2.
 - Inventing owners, dates, paths, subsystem names, or intended
   transitions to complete a template field.
 - Fixing in Mode A/B, fixing an inferred or NOT-VERIFIABLE finding, or
@@ -225,4 +265,4 @@ Detail lives in `fix-and-reaudit-loop.md`; the grouping rule itself:
 - Committing Mode C phases separately (a report commit, then a fixes
   commit for the same cycle), amending or squashing cycle commits, or
   committing a blocked/unverified cycle.
-- Letting loop updates rewrite as-found evidence or renumber finding IDs.
+- Letting loop updates rewrite as-found evidence or rename/reuse slugs.

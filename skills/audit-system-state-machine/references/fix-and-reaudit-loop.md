@@ -65,7 +65,7 @@ All of these are recorded before any target code changes:
   breaks; data migrations (stop-and-ask if a fix truly requires one);
   unrelated refactoring, dependency upgrades, or formatting churn; changes
   outside the audited boundary; formal/TLA+ verification.
-- **Record per fix:** finding ID, files changed, one-line change summary,
+- **Record per fix:** finding slug, files changed, one-line change summary,
   and the post-change evidence pointer. This feeds the document cycle log
   and the cycle commit.
 
@@ -94,10 +94,10 @@ either, that is a stop exit — do not spin re-attempting it.
   boundary that the changed code touches, and any layer those changes
   affect. Record each check as usual (finding / pass / NOT-VERIFIABLE).
 - **Loop discoveries:** new in-boundary confirmed findings join the queue
-  with the next `SM-NNN` IDs appended — existing IDs are never renumbered
-  and as-found evidence is never rewritten. A discovery that expands the
-  scope beyond the audited machine stops-and-asks before any audit or fix
-  expands.
+  with fresh descriptive slugs appended — existing slugs are never
+  renamed or reused, and as-found evidence is never rewritten. A
+  discovery that expands the scope beyond the audited machine
+  stops-and-asks before any audit or fix expands.
 - **SOUND gate (full):** the round that first reaches SOUND is followed by
   a full fresh Workflows A–C re-audit: reconstruction regenerated from
   current code, every applicable catalogue check, fresh layer verdicts and
@@ -147,7 +147,7 @@ Each cycle appends or updates only labelled loop material:
 - **Final section (at termination):** the full re-audit result, the
   final-state diagram and transition table regenerated and labelled as
   final state (never silently replacing the as-found reconstruction), the
-  final rollup, resolved finding IDs, residual low/info deferrals with
+  final rollup, resolved finding slugs, residual low/info deferrals with
   reasons, and the loop exit (SOUND reached, or the stop-exit reason).
 
 Frontmatter status keeps its `reporting-and-handoff.md` semantics; loop
@@ -187,10 +187,14 @@ Rules:
   shape when none are detected: one consistent scope token per run (the
   audited subsystem/machine slug, kebab-case), type `fix` for cycles with
   fixes and `docs` for a no-fix closing cycle, subject naming the cycle
-  and the finding IDs it addresses or closes — e.g.
-  `fix(order-lifecycle): audit fixes for SM-001, SM-004`, then
-  `fix(order-lifecycle): reaudit fixes for SM-002`, then
-  `docs(order-lifecycle): record reaudit SOUND, SM-003 residual low`.
+  and the findings it addresses or closes descriptively — full finding
+  slugs when they fit the target repo's header conventions, otherwise
+  short state-event-defect phrases (no layer prefix), never bare
+  sequential numbers. The full canonical slugs always appear in that
+  cycle's log entry in the same commit. E.g.
+  `fix(order-lifecycle): fix paid payment-timeout dead end, refund guard`,
+  then `fix(order-lifecycle): reaudit fixes for callback replay`, then
+  `docs(order-lifecycle): record reaudit SOUND, logging gap residual`.
 - **Forbidden:** amending, squashing, or rebasing a cycle commit (a new
   cycle is a new commit, never folded into an earlier one); bypassing
   commit hooks; branching, pushing, tagging, or opening a PR unless

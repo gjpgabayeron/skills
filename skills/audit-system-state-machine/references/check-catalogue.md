@@ -138,8 +138,8 @@ against safety invariants the machine must preserve.
   the checks over neighbouring transitions/writers the changed code
   touches, and any layer those changes affect. Each check still ends as
   finding / pass / NOT-VERIFIABLE with evidence; new in-boundary findings
-  append the next `SM-NNN` IDs (never renumbered — see
-  `reporting-and-handoff.md`).
+  get fresh descriptive slugs appended (existing slugs never renamed
+  or reused — see `reporting-and-handoff.md`).
 - **Regression evidence:** Layer 3 check 3 commands are re-run and
   compared against the pre-fix baseline recorded in
   `fix-and-reaudit-loop.md`; the evidence standard here is unchanged.
@@ -151,10 +151,11 @@ against safety invariants the machine must preserve.
 
 Per check: evidence inspected, result, and — for findings — the record
 fields in `reporting-and-handoff.md`. Per layer: the verdict line
-(`PASS` / `FAIL — SM-003, SM-007` / `NOT-VERIFIABLE — reason`).
-Loop-discovered findings append the next `SM-NNN` IDs with their cycle
-context in the evidence; existing records are never renumbered or
-rewritten. Checks
+(`PASS` / `FAIL — structural-paid-payment-timeout-dead-end` /
+`NOT-VERIFIABLE — reason`), citing finding slugs. Loop-discovered
+findings get fresh descriptive slugs appended with their cycle
+context in the evidence; existing records are never renamed,
+reused, or rewritten. Checks
 that do not apply (no persistence, spec-only machine) are recorded N/A
 with the reason, never omitted: in a spec-only audit, Layers 1 and the
 intent half of Layer 2 apply; persistence/concurrency checks are N/A

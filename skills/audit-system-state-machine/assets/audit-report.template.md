@@ -1,7 +1,8 @@
 <!-- Audit report template — adapt after detection, never copy blind.
      Delete this comment. Fill every placeholder or explicitly mark it
-     (none / N/A with reason). Finding IDs are assigned before Stage 1
-     and never renumbered. Frontmatter: delete owner/subsystem lines
+     (none / N/A with reason). Finding slugs are assigned before Stage 1
+     and never renamed or reused (construction in
+     references/reporting-and-handoff.md). Frontmatter: delete owner/subsystem lines
      when unknown — never invent them. Modes A/B: delete the Fix loop
      section. Mode C: preserve all as-found sections verbatim; append
      loop sections only. -->
@@ -57,17 +58,17 @@ see table Certainty column." Delete this note otherwise.}
 
 ## Layer verdicts
 
-| Layer             | Verdict                      | Basis                                              |
-| ----------------- | ---------------------------- | -------------------------------------------------- |
-| Structural        | PASS / FAIL / NOT-VERIFIABLE | {one line: finding IDs or the unverifiable reason} |
-| Semantic / safety | PASS / FAIL / NOT-VERIFIABLE | {one line}                                         |
-| Verification      | PASS / FAIL / NOT-VERIFIABLE | {one line}                                         |
+| Layer             | Verdict                      | Basis                                                  |
+| ----------------- | ---------------------------- | ------------------------------------------------------ |
+| Structural        | PASS / FAIL / NOT-VERIFIABLE | {one line: finding slug(s) or the unverifiable reason} |
+| Semantic / safety | PASS / FAIL / NOT-VERIFIABLE | {one line}                                             |
+| Verification      | PASS / FAIL / NOT-VERIFIABLE | {one line}                                             |
 
 ## Findings
 
 ### Structural findings
 
-#### SM-001: {defect title in machine terms}
+#### structural-paid-payment-timeout-dead-end: {defect title in machine terms}
 
 - Severity: {critical | high | medium | low | info}
 - Confidence: {confirmed | inferred — basis}
@@ -99,10 +100,10 @@ override, this section lives in the chat record instead of the file.}
 
 ### Cycle log
 
-| Cycle | Findings addressed | Files changed | Verification (exact command → result) | Delta re-audit result | Commit                                                                                       |
-| ----- | ------------------ | ------------- | ------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
-| 1     | {SM IDs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new IDs}   | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
-| 2     | {SM IDs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new IDs}   | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
+| Cycle | Findings addressed        | Files changed | Verification (exact command → result) | Delta re-audit result | Commit                                                                                       |
+| ----- | ------------------------- | ------------- | ------------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- |
+| 1     | {finding slugs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new slugs} | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
+| 2     | {finding slugs attempted} | {paths}       | {command → result vs. baseline}       | {verdict / new slugs} | {hash if executed; else prescribed grouping + proposed subject; or "not committed — reason"} |
 
 {One row per audit→fix cycle. Commit grouping: one commit per cycle
 containing this cycle's document state plus its fixes — never a
@@ -113,8 +114,8 @@ cycle. A no-fix SOUND cycle is the sole docs-only closing commit.}
 
 - Loop exit: {SOUND reached after full re-audit | stop exit — reason}
 - Final rollup: {UNSOUND | CONDITIONAL | SOUND within audited scope and evidence — as regenerated}
-- Resolved: {SM IDs fixed, with cycle numbers}
-- Residual findings deferred: {low/info SM IDs + reasons, or "None."}
+- Resolved: {finding slugs fixed, with cycle numbers}
+- Residual findings deferred: {low/info finding slugs + reasons, or "None."}
 - Final-state reconstruction (regenerated and labelled final; the
   as-found reconstruction above is preserved): {final-state Mermaid
   stateDiagram-v2 plus transition table, or an explicit statement that

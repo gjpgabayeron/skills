@@ -254,10 +254,12 @@ gap); diagram and table agree; uncertainties are enumerated.
    rejections; run repo-defined read-only test/lint commands when they
    add evidence, citing exact command and result; check transition
    observability (logged old→new state, event, actor).
-5. Record findings with stable IDs (`SM-001`…, assigned in presentation
-   order), severity, confidence, evidence, affected states/events,
-   impact, recommendation. Assign each layer its verdict
-   (`PASS | FAIL | NOT-VERIFIABLE`, precedence FAIL >
+5. Record findings with stable descriptive slugs
+   (`structural-paid-payment-timeout-dead-end`…, assigned in
+   presentation order; construction, collision, and stability rules
+   in `references/reporting-and-handoff.md`), severity, confidence,
+   evidence, affected states/events, impact, recommendation. Assign each
+   layer its verdict (`PASS | FAIL | NOT-VERIFIABLE`, precedence FAIL >
    NOT-VERIFIABLE > PASS) and the overall rollup per
    `references/reporting-and-handoff.md`.
 
@@ -284,7 +286,7 @@ commands actually run are cited exactly and unrun ones are not claimed.
 
 _Done when:_ every skeleton section is present in the chat report (Mode A)
 or the document (Modes B/C), or explicitly marked none/N/A with reason;
-finding IDs, severities, diagram, and table are all in that report.
+finding slugs, severities, diagram, and table are all in that report.
 
 ### E. Generate the audit document (Stage 2; Modes B/C automatic)
 
@@ -296,7 +298,7 @@ finding IDs, severities, diagram, and table are all in that report.
    automatically with no confirmation round-trip. Never overwrite a
    pre-existing file — collision stops and asks (Modes exception: updates
    to this run's own Mode C document).
-2. Inventory the full report (IDs, severities, diagram, table, findings,
+2. Inventory the full report (slugs, severities, diagram, table, findings,
    dates, caveats). If `standardize-markdown-docs` is available, follow it
    as Generate-with-preservation for a research/audit report under its
    universal rules only; otherwise apply
@@ -305,7 +307,7 @@ finding IDs, severities, diagram, and table are all in that report.
    drop nothing silently. In Mode C this initial document is created
    **before any fix** and its as-found sections are preserved verbatim
    through the loop (see Workflow F).
-3. Verify preservation (key-term search over IDs, state/event names,
+3. Verify preservation (key-term search over slugs, state/event names,
    severity counts) and, when the companion ran, its document-format
    checklist as a format gate only — never re-grade the machine findings
    with it.
@@ -344,9 +346,9 @@ Load `references/fix-and-reaudit-loop.md`.
    round counts as progress.
 5. **Re-audit (delta):** re-check fixed findings, neighbouring
    transitions/writers inside the boundary, and any layer the changed code
-   touches. New in-boundary confirmed findings join the queue with the
-   next `SM-NNN` IDs appended (never renumbered); scope-expanding
-   discoveries stop-and-ask.
+   touches. New in-boundary confirmed findings join the queue with
+   fresh descriptive slugs appended (existing slugs never renamed or
+   reused); scope-expanding discoveries stop-and-ask.
 6. **Repeat until SOUND** — no critical/high/medium confirmed findings
    remain (low/info residuals are listed as deferred, not looped on) —
    then a full fresh Workflows A–C re-audit gates any SOUND claim. Stop
